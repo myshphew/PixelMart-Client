@@ -1,9 +1,10 @@
 "use client";
 
-import { Button, SearchField } from "@heroui/react";
+import { Button } from "@heroui/react";
 import { useState } from "react";
 import { DataTable } from "@/components/dashboard/DataTable";
 import { FilterSelect } from "@/components/dashboard/FilterSelect";
+import { SearchBox } from "@/components/dashboard/SearchBox";
 import { StatusChip } from "@/components/dashboard/StatusChip";
 import { usePagedList } from "@/hooks/usePagedList";
 import { formatLocalDate } from "@/lib/format";
@@ -18,18 +19,11 @@ export function UsersTable() {
   return (
     <>
       <div className="mb-6 flex flex-wrap items-end gap-4">
-        <SearchField
-          aria-label="Search users by name or email"
-          onSubmit={(value) => setFilter("search", value)}
-          onClear={() => setFilter("search", undefined)}
-          className="w-full sm:w-72"
-        >
-          <SearchField.Group className="h-11 rounded-xl">
-            <SearchField.SearchIcon />
-            <SearchField.Input placeholder="Name or email, then Enter" />
-            <SearchField.ClearButton />
-          </SearchField.Group>
-        </SearchField>
+        <SearchBox
+          label="Search users by name or email"
+          placeholder="Name or email, then Enter"
+          onSearch={(value) => setFilter("search", value)}
+        />
         <FilterSelect
           label="Role"
           value={filters.role}
