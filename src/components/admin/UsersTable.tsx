@@ -5,14 +5,14 @@ import { useState } from "react";
 import { DataTable } from "@/components/dashboard/DataTable";
 import { FilterSelect } from "@/components/dashboard/FilterSelect";
 import { StatusChip } from "@/components/dashboard/StatusChip";
+import { usePagedList } from "@/hooks/usePagedList";
 import { formatLocalDate } from "@/lib/format";
 import { roleLabels, ROLES } from "@/lib/roles";
 import type { UserRow } from "@/types/account";
 import { ManageUserDialog } from "./ManageUserDialog";
-import { useAdminPage } from "./useAdminPage";
 
 export function UsersTable() {
-  const { query, filters, setFilter, setPage } = useAdminPage<UserRow>("/users");
+  const { query, filters, setFilter, setPage } = usePagedList<UserRow>("admin", "/users");
   const [selected, setSelected] = useState<UserRow>();
 
   return (

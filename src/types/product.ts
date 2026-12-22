@@ -6,6 +6,7 @@ export type ProductSummary = {
   name: string;
   thumbnail: string;
   category: Category;
+  sellerId: string;
   sellerName: string;
   regularPrice: number;
   /** The discount price if there is one, otherwise the regular price. */
@@ -16,7 +17,6 @@ export type ProductSummary = {
 
 /** Everything the product page shows. */
 export type ProductDetails = ProductSummary & {
-  sellerId: string;
   /** Extra images, shown after the thumbnail. */
   previews: string[];
   shortDescription: string;

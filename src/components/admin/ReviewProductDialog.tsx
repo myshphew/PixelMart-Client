@@ -9,7 +9,7 @@ import { StatusChip } from "@/components/dashboard/StatusChip";
 import { api } from "@/lib/api";
 import { formatFileSize, formatPrice } from "@/lib/format";
 import type { AdminProductRow } from "@/types/product";
-import { AdminDialog } from "./AdminDialog";
+import { Dialog } from "@/components/ui/Dialog";
 import { RejectForm } from "./RejectForm";
 
 type Change =
@@ -68,7 +68,7 @@ export function ReviewProductDialog({
   ].filter(([, value]) => value);
 
   return (
-    <AdminDialog title={product.name} onClose={onClose}>
+    <Dialog title={product.name} onClose={onClose}>
       <StatusChip status={status} />
       <ul className="mt-4 grid grid-cols-2 gap-2">
         {[product.thumbnail, ...product.previewImages].map((src, index) => (
@@ -159,6 +159,6 @@ export function ReviewProductDialog({
             </Button>
           ))}
       </div>
-    </AdminDialog>
+    </Dialog>
   );
 }

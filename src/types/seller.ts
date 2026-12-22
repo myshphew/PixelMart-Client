@@ -2,7 +2,7 @@
 export type SellerSummary = {
   id: string;
   name: string;
-  photo: string;
+  photo: string | null;
   productCount: number;
 };
 

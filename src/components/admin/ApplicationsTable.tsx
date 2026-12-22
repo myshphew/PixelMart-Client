@@ -5,14 +5,13 @@ import { useState } from "react";
 import { DataTable } from "@/components/dashboard/DataTable";
 import { FilterSelect } from "@/components/dashboard/FilterSelect";
 import { StatusChip } from "@/components/dashboard/StatusChip";
+import { usePagedList } from "@/hooks/usePagedList";
 import { formatLocalDate } from "@/lib/format";
 import type { ApplicationRow } from "@/types/account";
 import { ReviewApplicationDialog } from "./ReviewApplicationDialog";
-import { useAdminPage } from "./useAdminPage";
 
 export function ApplicationsTable() {
-  const { query, filters, setFilter, setPage } = useAdminPage<ApplicationRow>(
-    "/seller-applications",
+  const { query, filters, setFilter, setPage } = usePagedList<ApplicationRow>("admin", "/seller-applications",
     { status: "pending" },
   );
   const [selected, setSelected] = useState<ApplicationRow>();

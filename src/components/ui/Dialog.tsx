@@ -3,14 +3,14 @@
 import { Modal } from "@heroui/react";
 import type { ReactNode } from "react";
 
-type AdminDialogProps = {
+type DialogProps = {
   title: string;
   onClose: () => void;
   children: ReactNode;
 };
 
 /** Open for as long as it is rendered. */
-export function AdminDialog({ title, onClose, children }: AdminDialogProps) {
+export function Dialog({ title, onClose, children }: DialogProps) {
   return (
     <Modal.Backdrop isOpen onOpenChange={(isOpen) => !isOpen && onClose()}>
       <Modal.Container scroll="inside">

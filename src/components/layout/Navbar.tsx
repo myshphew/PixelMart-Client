@@ -1,6 +1,7 @@
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { AccountActions } from "./AccountActions";
+import { CartLink } from "./CartLink";
 import { MobileMenu } from "./MobileMenu";
 import { NavList } from "./NavList";
 
@@ -14,11 +15,13 @@ export function Navbar() {
           <NavList className="flex items-center gap-8" />
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
-          <AccountActions />
+        <div className="flex items-center gap-2">
+          <CartLink />
+          <div className="hidden items-center gap-2 lg:flex">
+            <AccountActions />
+          </div>
+          <MobileMenu />
         </div>
-
-        <MobileMenu />
       </Container>
     </header>
   );

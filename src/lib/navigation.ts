@@ -19,7 +19,13 @@ export const mainNav: NavItem[] = [
 
 /** Add each dashboard page here when it is built. */
 export const dashboardNav: Record<Role, NavItem[]> = {
-  buyer: [{ label: "Overview", href: "/dashboard/buyer" }],
+  buyer: [
+    { label: "Overview", href: "/dashboard/buyer" },
+    { label: "My Purchases", href: "/dashboard/buyer/purchases" },
+    { label: "My Reviews", href: "/dashboard/buyer/reviews" },
+    { label: "Wishlist", href: "/dashboard/buyer/wishlist" },
+    { label: "Profile", href: "/dashboard/buyer/profile" },
+  ],
   seller: [{ label: "Overview", href: "/dashboard/seller" }],
   admin: [
     { label: "Overview", href: "/dashboard/admin" },

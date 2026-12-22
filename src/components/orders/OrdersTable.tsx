@@ -1,0 +1,67 @@
+"use client";
+
+import { DataTable } from "@/components/dashboard/DataTable";
+import { StatusChip } from "@/components/dashboard/StatusChip";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { usePagedList } from "@/hooks/usePagedList";
+import { formatLocalDate, formatOrderId, formatPrice } from "@/lib/format";
+import type { OrderRow } from "@/types/order";
+
+/** The signed-in user's purchases. Each row links to `${basePath}/<id>`. */
+export function OrdersTable({ basePath }: { basePath: string }) {
+  const { query, setPage } = usePagedList<OrderRow>("buyer", "/orders/me");
+
+  return (
+    <DataTable
+      label="Purchases"
+      query={query}
+      getId={(order) => order.id}
+      emptyTitle="No purchases yet"
+      emptyAction={<ButtonLink href="/products">Explore products</ButtonLink>}
+      onPageChange={setPage}
+      columns={[
+        {
+          label: "Order ID",
+          render: ({ id }) => (
+            <span className="font-semibold">{formatOrderId(id)}</span>
+          ),
+        },
+        {
+          label: "Purchase date",
+          render: ({ createdAt }) => formatLocalDate(createdAt),
+        },
+        {
+          label: "Products",
+          render: ({ productNames: [first, ...others] }) => (
+            <span className="line-clamp-2 max-w-64 min-w-40">
+              {first}
+              {others.length > 0 && ` and ${others.length} more`}
+            </span>
+          ),
+        },
+        { label: "Total", render: ({ total }) => formatPrice(total) },
+        {
+          label: "Payment",
+          render: ({ paymentStatus }) => <StatusChip status={paymentStatus} />,
+        },
+        {
+          label: "Order",
+          render: ({ orderStatus }) => <StatusChip status={orderStatus} />,
+        },
+        {
+          label: "Actions",
+          render: ({ id }) => (
+            <ButtonLink
+              href={`${basePath}/${id}`}
+              size="sm"
+              variant="outline"
+              aria-label={`View order ${formatOrderId(id)}`}
+            >
+              View
+            </ButtonLink>
+          ),
+        },
+      ]}
+    />
+  );
+}

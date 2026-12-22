@@ -49,10 +49,7 @@ export function PurchasePanel({ product }: { product: ProductDetails }) {
           isLarge
         />
       </div>
-      <PurchaseButtons productId={product.id} />
-      <p className="mt-3 text-sm text-pretty text-muted">
-        Your download unlocks as soon as the payment is confirmed.
-      </p>
+      <PurchaseButtons product={{ id: product.id, name: product.name }} />
       <p className="mt-5">
         <Link
           href={compareHref([product.id])}

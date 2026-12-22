@@ -1,7 +1,7 @@
 import { Skeleton } from "@heroui/react";
-import Image from "next/image";
 import { ProductRating } from "@/components/products/ProductRating";
 import type { SellerProfile } from "@/types/seller";
+import { SellerPhoto } from "./SellerPhoto";
 
 const layoutClass = "flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8";
 const photoClass = "size-28 shrink-0 rounded-xl sm:size-40";
@@ -10,13 +10,11 @@ export function SellerHeader({ seller }: { seller: SellerProfile }) {
   return (
     <header className={layoutClass}>
       <div className={`relative overflow-hidden bg-default ${photoClass}`}>
-        <Image
-          src={seller.photo}
-          alt=""
-          fill
+        <SellerPhoto
+          name={seller.name}
+          photo={seller.photo}
           preload
           sizes="(min-width: 640px) 160px, 112px"
-          className="object-cover"
         />
       </div>
       <div className="min-w-0">

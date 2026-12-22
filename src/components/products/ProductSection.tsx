@@ -62,7 +62,17 @@ async function Products({
   getProducts,
   emptyMessage,
 }: Pick<ProductSectionProps, "getProducts" | "emptyMessage">) {
-  const products = await getProducts();
+  const products = await getProducts().catch(() => null);
+
+  // One part failing shouldn't take down the whole page.
+  if (!products) {
+    return (
+      <EmptyState
+        title="We couldn’t load this."
+        description="This is usually temporary. Please try again soon."
+      />
+    );
+  }
 
   if (products.length === 0) {
     return (

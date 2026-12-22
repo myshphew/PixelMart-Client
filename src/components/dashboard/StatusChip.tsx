@@ -1,5 +1,6 @@
 import { Chip } from "@heroui/react";
 import type { AccountStatus, ApplicationStatus } from "@/types/account";
+import type { OrderStatus, PaymentStatus } from "@/types/order";
 import type { ProductStatus } from "@/types/product";
 
 const styles = {
@@ -9,13 +10,22 @@ const styles = {
   archived: { label: "Archived", color: "default" },
   active: { label: "Active", color: "success" },
   blocked: { label: "Blocked", color: "danger" },
+  paid: { label: "Paid", color: "success" },
+  failed: { label: "Failed", color: "danger" },
+  completed: { label: "Completed", color: "success" },
+  cancelled: { label: "Cancelled", color: "default" },
 } as const;
 
 /** One colour per status, everywhere. */
 export function StatusChip({
   status,
 }: {
-  status: AccountStatus | ApplicationStatus | ProductStatus;
+  status:
+    | AccountStatus
+    | ApplicationStatus
+    | ProductStatus
+    | PaymentStatus
+    | OrderStatus;
 }) {
   const { label, color } = styles[status];
   return (
