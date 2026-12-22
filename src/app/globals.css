@@ -26,6 +26,8 @@
   --background: #f6f5f2;
   --foreground: #171717;
   --surface: #ffffff;
+  --surface-secondary: #f1efea;
+  --surface-tertiary: #e8e5de;
   --muted: #5e5c57;
   --border: #dedbd4;
   --default: #eae8e2;
@@ -36,6 +38,8 @@
   --background: #171717;
   --foreground: #ffffff;
   --surface: #262626;
+  --surface-secondary: #303030;
+  --surface-tertiary: #434343;
   --overlay: #262626;
   --field-background: #262626;
   --muted: #aaaaaa;
