@@ -11,12 +11,18 @@ function Grid({ children }: { children: ReactNode }) {
   );
 }
 
-export function ProductGrid({ products }: { products: ProductSummary[] }) {
+type ProductGridProps = {
+  products: ProductSummary[];
+  /** Why each product was recommended, by product ID. */
+  reasons?: Record<string, string>;
+};
+
+export function ProductGrid({ products, reasons }: ProductGridProps) {
   return (
     <Grid>
       {products.map((product) => (
         <li key={product.id}>
-          <ProductCard product={product} />
+          <ProductCard product={product} reason={reasons?.[product.id]} />
         </li>
       ))}
     </Grid>

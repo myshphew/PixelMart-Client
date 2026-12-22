@@ -5,7 +5,13 @@ import type { ProductSummary } from "@/types/product";
 import { ProductPrice } from "./ProductPrice";
 import { ProductRating } from "./ProductRating";
 
-export function ProductCard({ product }: { product: ProductSummary }) {
+type ProductCardProps = {
+  product: ProductSummary;
+  /** Shown when the product was recommended. */
+  reason?: string;
+};
+
+export function ProductCard({ product, reason }: ProductCardProps) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-surface shadow-surface transition-[translate,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-overlay has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-focus motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <div className="relative aspect-4/3 bg-default">
@@ -39,6 +45,11 @@ export function ProductCard({ product }: { product: ProductSummary }) {
         <p className="mt-1 truncate text-sm text-muted">
           by {product.sellerName}
         </p>
+        {reason && (
+          <p className="mt-3 border-l-3 border-sunshine pl-3 text-sm">
+            {reason}
+          </p>
+        )}
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
           <ProductPrice

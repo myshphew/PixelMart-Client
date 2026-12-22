@@ -17,7 +17,8 @@
 }
 
 /* Brand values for HeroUI's theme tokens. */
-:root {
+:root,
+.light {
   /* Pixel Violet, deepened so white labels pass WCAG AA (4.8:1 instead of 4.2:1). */
   --accent: #7058f0;
   --accent-hover: #5f47dc;
