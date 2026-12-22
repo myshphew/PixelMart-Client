@@ -38,3 +38,27 @@ export type ProductPage = {
   totalPages: number;
   limit: number;
 };
+
+export type ProductStatus = "pending" | "approved" | "rejected" | "archived";
+
+/** A row of the admin's product table. Prices are integer cents. */
+export type AdminProductRow = {
+  id: string;
+  name: string;
+  thumbnail: string;
+  previewImages: string[];
+  shortDescription: string;
+  description: string;
+  category: string;
+  tags: string[];
+  software: string[];
+  fileType: string;
+  fileSize: number;
+  regularPrice: number;
+  finalPrice: number;
+  sellerName: string;
+  status: ProductStatus;
+  rejectionReason: string | null;
+  totalSales: number;
+  submittedAt: string;
+};

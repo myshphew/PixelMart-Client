@@ -19,6 +19,17 @@ export function formatDate(iso: string) {
   return date.format(new Date(iso));
 }
 
+const month = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+/** "2026-12" -> "Dec 2026" */
+export function formatMonth(isoMonth: string) {
+  return month.format(new Date(`${isoMonth}-01`));
+}
+
 const localDate = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
 
 /**

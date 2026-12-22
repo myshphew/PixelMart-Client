@@ -32,7 +32,7 @@ async function getToken() {
   return token;
 }
 
-type ApiOptions = { method?: "GET" | "POST" | "PATCH"; body?: object };
+type ApiOptions = { method?: "GET" | "POST" | "PATCH" | "DELETE"; body?: object };
 
 async function send(path: string, { method = "GET", body }: ApiOptions) {
   const authorization = `Bearer ${await getToken()}`;
