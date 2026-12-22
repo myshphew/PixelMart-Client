@@ -3,6 +3,7 @@
 import { Button, Skeleton } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
 import { StatusChip } from "@/components/dashboard/StatusChip";
+import { ReviewButton } from "@/components/reviews/ReviewButton";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api, ApiError } from "@/lib/api";
@@ -89,11 +90,17 @@ function Order({ order }: { order: OrderDetails }) {
               details={`${item.fileType.toUpperCase()}, ${formatFileSize(item.fileSize)}`}
               actions={
                 isPaid && (
-                  <DownloadButton
-                    orderId={order.id}
-                    productId={item.productId}
-                    productName={item.name}
-                  />
+                  <>
+                    <DownloadButton
+                      orderId={order.id}
+                      productId={item.productId}
+                      productName={item.name}
+                    />
+                    <ReviewButton
+                      product={{ id: item.productId, name: item.name }}
+                      review={item.review}
+                    />
+                  </>
                 )
               }
             />

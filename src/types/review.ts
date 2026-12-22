@@ -30,3 +30,23 @@ export type ProductReviewPage = {
   /** How many reviews gave each number of stars. */
   ratingCounts: Record<1 | 2 | 3 | 4 | 5, number>;
 };
+
+/** What a buyer can change about their review. */
+export type OwnReview = { id: string; rating: number; comment: string };
+
+/** A row of GET /reviews/me */
+export type MyReview = OwnReview & {
+  createdAt: string;
+  /** Set when an admin removed the review. */
+  removalReason: string | null;
+  product: { id: string; name: string; thumbnail: string | null };
+};
+
+/** A row of GET /reviews/eligible */
+export type ProductToReview = {
+  productId: string;
+  name: string;
+  thumbnail: string;
+  sellerName: string;
+  purchasedAt: string;
+};

@@ -5,11 +5,15 @@ import { authClient } from "@/lib/auth-client";
 import { BuyerButtons } from "./BuyerButtons";
 
 /** Guests go to login and come back. Sellers and admins can't buy. */
-export function PurchaseButtons({ productId }: { productId: string }) {
+export function PurchaseButtons({
+  product,
+}: {
+  product: { id: string; name: string };
+}) {
   const { data: session, isPending } = authClient.useSession();
 
   if (session?.user.role === "buyer") {
-    return <BuyerButtons productId={productId} />;
+    return <BuyerButtons product={product} />;
   }
   if (session) {
     return (
@@ -19,7 +23,7 @@ export function PurchaseButtons({ productId }: { productId: string }) {
     );
   }
 
-  const loginHref = `/login?redirect=${encodeURIComponent(`/products/${productId}`)}`;
+  const loginHref = `/login?redirect=${encodeURIComponent(`/products/${product.id}`)}`;
 
   return (
     // Hidden until we know who this is, but it keeps its space.
@@ -36,6 +40,15 @@ export function PurchaseButtons({ productId }: { productId: string }) {
       >
         Add to cart
       </ButtonLink>
+      <DownloadNote />
     </div>
+  );
+}
+
+export function DownloadNote() {
+  return (
+    <p className="text-sm text-pretty text-muted">
+      Your download unlocks as soon as the payment is confirmed.
+    </p>
   );
 }

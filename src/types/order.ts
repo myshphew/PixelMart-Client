@@ -1,3 +1,5 @@
+import type { OwnReview } from "./review";
+
 export type PaymentStatus = "pending" | "paid" | "failed";
 export type OrderStatus = "pending" | "completed" | "cancelled";
 
@@ -21,6 +23,7 @@ export type OrderItem = {
   sellerName: string;
   regularPrice: number;
   price: number;
+  review: OwnReview | null;
 };
 
 /** What a set of products costs. */
