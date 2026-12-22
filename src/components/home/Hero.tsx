@@ -1,8 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
+import { SearchBar } from "@/components/products/SearchBar";
 import { AssetMosaic } from "./AssetMosaic";
-import { HeroSearch } from "./HeroSearch";
 
 export function Hero() {
   return (
@@ -19,7 +19,7 @@ export function Hero() {
             Find UI kits, fonts, templates and more from independent creators,
             ready to download as soon as you buy.
           </p>
-          <HeroSearch />
+          <SearchBar className="mt-8 max-w-xl" />
           <ButtonLink
             href="/products"
             variant="outline"

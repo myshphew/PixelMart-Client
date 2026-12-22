@@ -3,11 +3,36 @@
 import { Button, SearchField } from "@heroui/react";
 import Form from "next/form";
 
+type SearchBarProps = {
+  defaultValue?: string;
+  /** Other URL parameters to keep when searching. */
+  keep?: Record<string, string>;
+  className?: string;
+};
+
 /** Submitting opens /products?search=<keyword>. */
-export function HeroSearch() {
+export function SearchBar({
+  defaultValue = "",
+  keep = {},
+  className = "",
+}: SearchBarProps) {
   return (
-    <Form action="/products" role="search" className="relative mt-8 max-w-xl">
-      <SearchField name="search" aria-label="Search products" fullWidth>
+    <Form
+      action="/products"
+      role="search"
+      className={`relative ${className}`}
+    >
+      {Object.entries(keep).map(([name, value]) => (
+        <input key={name} type="hidden" name={name} value={value} />
+      ))}
+      <SearchField
+        // Remounts when the URL changes, so the back button updates the text.
+        key={defaultValue}
+        name="search"
+        aria-label="Search products"
+        defaultValue={defaultValue}
+        fullWidth
+      >
         <SearchField.Group className="h-15 rounded-2xl pr-28">
           <SearchField.SearchIcon className="ms-5 size-5" />
           <SearchField.Input
