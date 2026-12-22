@@ -1,4 +1,4 @@
-import { ArtSvg } from "./ArtSvg";
+import { ArtSvg } from "@/components/ui/ArtSvg";
 
 export function TemplatesArt() {
   return (

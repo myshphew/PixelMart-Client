@@ -24,7 +24,7 @@ export function SectionHeading({
           {title}
         </h2>
         {description && (
-          <p className="mt-2 text-muted sm:text-lg">{description}</p>
+          <p className="mt-2 text-pretty text-muted sm:text-lg">{description}</p>
         )}
       </div>
       {action}

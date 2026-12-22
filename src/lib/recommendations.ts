@@ -3,6 +3,7 @@ import { sampleProducts } from "./sample-products";
 
 /** The server enforces the same limit. */
 export const MAX_NEED_LENGTH = 300;
+const MAX_RESULTS = 6;
 
 const sampleKeywords: Record<string, string[]> = {
   "ui-kits": ["ui", "kit", "dashboard", "app", "figma", "finance"],
@@ -24,7 +25,7 @@ export async function recommendProducts(
 
   const words = need.toLowerCase().split(/[^a-z0-9]+/);
 
-  return sampleProducts.flatMap((product) => {
+  const matches = sampleProducts.flatMap((product) => {
     const match = sampleKeywords[product.category.slug]?.find((keyword) =>
       words.includes(keyword),
     );
@@ -32,4 +33,6 @@ export async function recommendProducts(
       ? [{ product, reason: `Matches “${match}” in your description.` }]
       : [];
   });
+
+  return matches.slice(0, MAX_RESULTS);
 }

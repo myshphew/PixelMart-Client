@@ -1,4 +1,4 @@
-import { ArtSvg } from "./ArtSvg";
+import { ArtSvg } from "@/components/ui/ArtSvg";
 
 /** Isometric cube size: half width, half depth, height. */
 const W = 30;

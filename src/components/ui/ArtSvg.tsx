@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 type ArtSvgProps = { width: number; height: number; children: ReactNode };
 
-/** Decorative tile artwork. One grid cell is 150 units, with a 10-unit gap. */
+/** Decorative artwork that fills its parent. Hidden from screen readers. */
 export function ArtSvg({ width, height, children }: ArtSvgProps) {
   return (
     <svg

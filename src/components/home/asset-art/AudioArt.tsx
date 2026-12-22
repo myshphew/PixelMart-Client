@@ -1,4 +1,4 @@
-import { ArtSvg } from "./ArtSvg";
+import { ArtSvg } from "@/components/ui/ArtSvg";
 
 const barHeights = [18, 38, 62, 30, 78, 50, 66, 34, 20];
 
