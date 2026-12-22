@@ -8,6 +8,8 @@ type FilterSelectProps<T extends string> = {
   value: T | undefined;
   onChange: (value: T | undefined) => void;
   options: { value: T; label: string }[];
+  /** Its width. */
+  className?: string;
 };
 
 const ALL = "all";
@@ -17,12 +19,13 @@ export function FilterSelect<T extends string>({
   value,
   onChange,
   options,
+  className = "w-40",
 }: FilterSelectProps<T>) {
   return (
     <Select
       value={value ?? ALL}
       onChange={(key) => onChange(key === ALL ? undefined : (key as T))}
-      className="w-40"
+      className={className}
     >
       <Label className="text-sm font-semibold">{label}</Label>
       <Select.Trigger className="min-h-11 items-center rounded-xl">

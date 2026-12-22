@@ -5,6 +5,7 @@ import type { UseQueryResult } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { EmptyState } from "@/components/ui/EmptyState";
 import type { Page } from "@/types/account";
+import { PageControls } from "./PageControls";
 
 type Column<T> = { label: string; render: (row: T) => ReactNode };
 
@@ -45,8 +46,6 @@ export function DataTable<T extends object>({
     return <EmptyState title={emptyTitle} action={emptyAction} />;
   }
 
-  const { page, totalPages, total } = data;
-
   return (
     <div className={isPlaceholderData ? "opacity-60" : undefined}>
       <Table className="rounded-xl">
@@ -74,29 +73,7 @@ export function DataTable<T extends object>({
         </Table.ScrollContainer>
       </Table>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-        <p aria-live="polite" className="text-sm text-muted">
-          {total} in total, page {page} of {totalPages}
-        </p>
-        {totalPages > 1 && (
-          <div className="flex gap-2">
-            <Button
-              variant="outline"
-              isDisabled={page <= 1}
-              onPress={() => onPageChange(page - 1)}
-            >
-              Previous
-            </Button>
-            <Button
-              variant="outline"
-              isDisabled={page >= totalPages}
-              onPress={() => onPageChange(page + 1)}
-            >
-              Next
-            </Button>
-          </div>
-        )}
-      </div>
+      <PageControls data={data} onPageChange={onPageChange} />
     </div>
   );
 }

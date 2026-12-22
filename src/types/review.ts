@@ -19,6 +19,12 @@ export type ReviewSummary = {
   product: { id: string; name: string };
 };
 
+/** A row of GET /reviews/seller */
+export type SellerReview = ReviewSummary & {
+  /** ISO date. */
+  createdAt: string;
+};
+
 /** What GET /products/:id/reviews returns. */
 export type ProductReviewPage = {
   items: ProductReview[];
