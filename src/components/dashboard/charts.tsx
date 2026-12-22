@@ -78,6 +78,40 @@ export function TrendChart({ data, unit, format }: TrendChartProps) {
   );
 }
 
+/** One count per month, for amounts that stand alone. */
+export function MonthlyBarChart({ data, unit }: ChartProps) {
+  return (
+    <ResponsiveContainer width="100%" height="100%">
+      <BarChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
+        <CartesianGrid vertical={false} stroke="var(--border)" />
+        <XAxis
+          dataKey="label"
+          tick={tick}
+          tickLine={false}
+          axisLine={{ stroke: "var(--border)" }}
+          minTickGap={16}
+        />
+        <YAxis
+          width={32}
+          allowDecimals={false}
+          tick={tick}
+          tickLine={false}
+          axisLine={false}
+        />
+        <Tooltip {...tooltip} cursor={{ fill: "var(--default)" }} />
+        <Bar
+          dataKey="value"
+          name={unit}
+          fill="var(--accent)"
+          maxBarSize={24}
+          radius={[4, 4, 0, 0]}
+          isAnimationActive={false}
+        />
+      </BarChart>
+    </ResponsiveContainer>
+  );
+}
+
 /** One value per category, with the names on the left. */
 export function CategoryChart({ data, unit }: ChartProps) {
   return (
