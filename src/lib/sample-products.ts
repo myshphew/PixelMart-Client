@@ -1,7 +1,15 @@
 import type { ProductSummary } from "@/types/product";
+import type { FileType } from "./product-query";
+
+export type SampleProduct = ProductSummary & {
+  fileType: FileType;
+  totalSales: number;
+  /** ISO date. */
+  createdAt: string;
+};
 
 /** Made-up products for building the UI. Remove once the API is connected. */
-export const sampleProducts: ProductSummary[] = [
+export const sampleProducts: SampleProduct[] = [
   {
     id: "sample-1",
     name: "Ledger: Finance Dashboard UI Kit for Figma",
@@ -12,6 +20,9 @@ export const sampleProducts: ProductSummary[] = [
     finalPrice: 3600,
     ratingAverage: 4.8,
     ratingCount: 24,
+    fileType: "fig",
+    totalSales: 88,
+    createdAt: "2026-10-04",
   },
   {
     id: "sample-2",
@@ -23,6 +34,9 @@ export const sampleProducts: ProductSummary[] = [
     finalPrice: 3200,
     ratingAverage: 4.9,
     ratingCount: 41,
+    fileType: "otf",
+    totalSales: 131,
+    createdAt: "2026-10-11",
   },
   {
     id: "sample-3",
@@ -34,6 +48,9 @@ export const sampleProducts: ProductSummary[] = [
     finalPrice: 2400,
     ratingAverage: 4.6,
     ratingCount: 18,
+    fileType: "zip",
+    totalSales: 64,
+    createdAt: "2026-10-19",
   },
   {
     id: "sample-4",
@@ -45,6 +62,9 @@ export const sampleProducts: ProductSummary[] = [
     finalPrice: 2950,
     ratingAverage: 4.5,
     ratingCount: 12,
+    fileType: "zip",
+    totalSales: 47,
+    createdAt: "2026-10-27",
   },
   {
     id: "sample-5",
@@ -56,6 +76,9 @@ export const sampleProducts: ProductSummary[] = [
     finalPrice: 4500,
     ratingAverage: 0,
     ratingCount: 0,
+    fileType: "zip",
+    totalSales: 12,
+    createdAt: "2026-11-05",
   },
   {
     id: "sample-6",
@@ -67,6 +90,9 @@ export const sampleProducts: ProductSummary[] = [
     finalPrice: 1800,
     ratingAverage: 4.7,
     ratingCount: 9,
+    fileType: "mp3",
+    totalSales: 31,
+    createdAt: "2026-11-12",
   },
   {
     id: "sample-7",
@@ -78,6 +104,9 @@ export const sampleProducts: ProductSummary[] = [
     finalPrice: 4200,
     ratingAverage: 4.7,
     ratingCount: 63,
+    fileType: "fig",
+    totalSales: 212,
+    createdAt: "2026-11-18",
   },
   {
     id: "sample-8",
@@ -89,6 +118,9 @@ export const sampleProducts: ProductSummary[] = [
     finalPrice: 1900,
     ratingAverage: 4.8,
     ratingCount: 52,
+    fileType: "fig",
+    totalSales: 176,
+    createdAt: "2026-11-24",
   },
   {
     id: "sample-9",
@@ -100,5 +132,106 @@ export const sampleProducts: ProductSummary[] = [
     finalPrice: 1500,
     ratingAverage: 4.6,
     ratingCount: 37,
+    fileType: "mp3",
+    totalSales: 119,
+    createdAt: "2026-11-30",
+  },
+  {
+    id: "sample-10",
+    name: "Grid Mono Typeface",
+    thumbnail: "/sample/grid-mono.svg",
+    category: { name: "Fonts", slug: "fonts" },
+    sellerName: "Sample Type Co.",
+    regularPrice: 2600,
+    finalPrice: 2600,
+    ratingAverage: 4.4,
+    ratingCount: 16,
+    fileType: "ttf",
+    totalSales: 42,
+    createdAt: "2026-12-02",
+  },
+  {
+    id: "sample-11",
+    name: "Forecast Weather Icons",
+    thumbnail: "/sample/forecast.svg",
+    category: { name: "Icons", slug: "icons" },
+    sellerName: "Sample Icons",
+    regularPrice: 1600,
+    finalPrice: 1200,
+    ratingAverage: 4.8,
+    ratingCount: 21,
+    fileType: "ai",
+    totalSales: 58,
+    createdAt: "2026-12-05",
+  },
+  {
+    id: "sample-12",
+    name: "Storefront: Online Shop Template",
+    thumbnail: "/sample/storefront.svg",
+    category: { name: "Templates", slug: "templates" },
+    sellerName: "Sample Slides",
+    regularPrice: 5400,
+    finalPrice: 5400,
+    ratingAverage: 4.3,
+    ratingCount: 8,
+    fileType: "zip",
+    totalSales: 19,
+    createdAt: "2026-12-08",
+  },
+  {
+    id: "sample-13",
+    name: "Streak: Habit Tracker UI Kit",
+    thumbnail: "/sample/streak.svg",
+    category: { name: "UI kits", slug: "ui-kits" },
+    sellerName: "Sample Studio",
+    regularPrice: 3400,
+    finalPrice: 3400,
+    ratingAverage: 0,
+    ratingCount: 0,
+    fileType: "fig",
+    totalSales: 6,
+    createdAt: "2026-12-11",
+  },
+  {
+    id: "sample-14",
+    name: "Terrain 3D Landscape Pack",
+    thumbnail: "/sample/terrain.svg",
+    category: { name: "3D", slug: "3d" },
+    sellerName: "Sample Meshes",
+    regularPrice: 3900,
+    finalPrice: 3100,
+    ratingAverage: 4.6,
+    ratingCount: 7,
+    fileType: "zip",
+    totalSales: 15,
+    createdAt: "2026-12-14",
+  },
+  {
+    id: "sample-15",
+    name: "Tape Deck: Lo-fi Beats",
+    thumbnail: "/sample/tape-deck.svg",
+    category: { name: "Audio", slug: "audio" },
+    sellerName: "Sample Sounds",
+    regularPrice: 2200,
+    finalPrice: 2200,
+    ratingAverage: 3.8,
+    ratingCount: 5,
+    fileType: "mp3",
+    totalSales: 11,
+    createdAt: "2026-12-17",
+  },
+  {
+    id: "sample-16",
+    name: "Recipe Book Page Layouts",
+    thumbnail: "/sample/recipe-book.svg",
+    category: { name: "Templates", slug: "templates" },
+    sellerName: "Sample Slides",
+    regularPrice: 900,
+    finalPrice: 900,
+    ratingAverage: 0,
+    ratingCount: 0,
+    fileType: "pdf",
+    totalSales: 3,
+    createdAt: "2026-12-20",
   },
 ];

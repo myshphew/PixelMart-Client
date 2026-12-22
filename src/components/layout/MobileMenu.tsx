@@ -2,8 +2,8 @@
 
 import { Button, Drawer, useOverlayState } from "@heroui/react";
 import { Menu } from "lucide-react";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { mainNav } from "@/lib/navigation";
+import { AccountActions } from "./AccountActions";
 import { NavLink } from "./NavLink";
 
 export function MobileMenu() {
@@ -38,23 +38,7 @@ export function MobileMenu() {
               </nav>
             </Drawer.Body>
             <Drawer.Footer className="flex-col">
-              <ButtonLink
-                href="/login"
-                variant="outline"
-                size="lg"
-                fullWidth
-                onClick={menu.close}
-              >
-                Login
-              </ButtonLink>
-              <ButtonLink
-                href="/register"
-                size="lg"
-                fullWidth
-                onClick={menu.close}
-              >
-                Register
-              </ButtonLink>
+              <AccountActions isStacked onNavigate={menu.close} />
             </Drawer.Footer>
           </Drawer.Dialog>
         </Drawer.Content>
