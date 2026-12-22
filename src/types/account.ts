@@ -42,3 +42,27 @@ export type Page<T> = {
   totalPages: number;
   limit: number;
 };
+
+export type Profile = {
+  id: string;
+  name: string;
+  email: string;
+  image: string | null;
+  phone: string | null;
+  bio: string | null;
+  role: Role;
+  status: AccountStatus;
+};
+
+/** GET /stats/admin */
+export type AdminStatsData = {
+  users: number;
+  buyers: number;
+  sellers: number;
+  products: number;
+  pendingProducts: number;
+  pendingApplications: number;
+  /** The last 12 months, oldest first. Months look like "2026-12". */
+  registrations: { month: string; count: number }[];
+  productsByCategory: { category: string; count: number }[];
+};
