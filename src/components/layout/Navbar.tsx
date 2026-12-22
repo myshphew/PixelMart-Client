@@ -1,7 +1,7 @@
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { mainNav } from "@/lib/navigation";
+import { AccountActions } from "./AccountActions";
 import { MobileMenu } from "./MobileMenu";
 import { NavLink } from "./NavLink";
 
@@ -22,10 +22,7 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <ButtonLink href="/login" variant="ghost">
-            Login
-          </ButtonLink>
-          <ButtonLink href="/register">Register</ButtonLink>
+          <AccountActions />
         </div>
 
         <MobileMenu />
