@@ -19,6 +19,16 @@ export function formatDate(iso: string) {
   return date.format(new Date(iso));
 }
 
+const localDate = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
+
+/**
+ * The date something happened, in the reader's own time zone. Only for data
+ * loaded in the browser: the server doesn't know the reader's time zone.
+ */
+export function formatLocalDate(iso: string) {
+  return localDate.format(new Date(iso));
+}
+
 /** 25_600_000 -> "25.6 MB" */
 export function formatFileSize(bytes: number) {
   const units = ["B", "KB", "MB", "GB"];

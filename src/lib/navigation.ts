@@ -1,8 +1,29 @@
-export type NavItem = { label: string; href: string };
+import type { Role } from "./roles";
 
-/** Links a signed-out visitor sees. Role-specific items come with auth. */
+export type NavItem = {
+  label: string;
+  href: string;
+  /** Signed-in roles that don't need this link. */
+  hiddenFor?: Role[];
+};
+
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Explore Products", href: "/products" },
-  { label: "Become a Seller", href: "/become-a-seller" },
+  {
+    label: "Become a Seller",
+    href: "/become-a-seller",
+    hiddenFor: ["seller", "admin"],
+  },
 ];
+
+/** Add each dashboard page here when it is built. */
+export const dashboardNav: Record<Role, NavItem[]> = {
+  buyer: [{ label: "Overview", href: "/dashboard/buyer" }],
+  seller: [{ label: "Overview", href: "/dashboard/seller" }],
+  admin: [
+    { label: "Overview", href: "/dashboard/admin" },
+    { label: "Users", href: "/dashboard/admin/users" },
+    { label: "Seller Applications", href: "/dashboard/admin/sellers" },
+  ],
+};

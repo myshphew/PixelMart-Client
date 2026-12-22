@@ -1,0 +1,90 @@
+"use client";
+
+import { Button } from "@heroui/react";
+import { useState } from "react";
+import { DataTable } from "@/components/dashboard/DataTable";
+import { FilterSelect } from "@/components/dashboard/FilterSelect";
+import { StatusChip } from "@/components/dashboard/StatusChip";
+import { formatLocalDate } from "@/lib/format";
+import type { ApplicationRow } from "@/types/account";
+import { ReviewApplicationDialog } from "./ReviewApplicationDialog";
+import { useAdminPage } from "./useAdminPage";
+
+export function ApplicationsTable() {
+  const { query, filters, setFilter, setPage } = useAdminPage<ApplicationRow>(
+    "/seller-applications",
+    { status: "pending" },
+  );
+  const [selected, setSelected] = useState<ApplicationRow>();
+
+  return (
+    <>
+      <div className="mb-6">
+        <FilterSelect
+          label="Status"
+          value={filters.status}
+          onChange={(status) => setFilter("status", status)}
+          options={[
+            { value: "pending", label: "Pending" },
+            { value: "approved", label: "Approved" },
+            { value: "rejected", label: "Rejected" },
+          ]}
+        />
+      </div>
+
+      <DataTable
+        label="Seller applications"
+        query={query}
+        getId={(row) => row.userId}
+        emptyTitle={
+          filters.status === "pending"
+            ? "No applications to review"
+            : "No applications match"
+        }
+        onPageChange={setPage}
+        columns={[
+          {
+            label: "Applicant",
+            render: ({ name, email }) => (
+              <>
+                <span className="block font-semibold">{name}</span>
+                <span className="text-muted">{email}</span>
+              </>
+            ),
+          },
+          { label: "Store", render: ({ application }) => application.storeName },
+          {
+            label: "Submitted",
+            render: ({ application }) => formatLocalDate(application.submittedAt),
+          },
+          {
+            label: "Status",
+            render: ({ application }) => (
+              <StatusChip status={application.status} />
+            ),
+          },
+          {
+            label: "Actions",
+            render: (row) => (
+              <Button
+                size="sm"
+                variant="outline"
+                aria-label={`View ${row.application.storeName}`}
+                onPress={() => setSelected(row)}
+              >
+                {row.application.status === "pending" ? "Review" : "View"}
+              </Button>
+            ),
+          },
+        ]}
+      />
+
+      {selected && (
+        <ReviewApplicationDialog
+          row={selected}
+          onClose={() => setSelected(undefined)}
+        />
+      )}
+    </>
+  );
+}

@@ -1,9 +1,8 @@
 "use client";
 
-import { Button, toast } from "@heroui/react";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { Button } from "@heroui/react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { useLogout } from "@/hooks/useLogout";
 import { authClient } from "@/lib/auth-client";
 
 type AccountActionsProps = {
@@ -12,28 +11,14 @@ type AccountActionsProps = {
   onNavigate?: () => void;
 };
 
-/** Login and Register for guests, Logout for everyone else. */
+/** Login and Register for guests, Dashboard and Logout for everyone else. */
 export function AccountActions({
   isStacked = false,
   onNavigate,
 }: AccountActionsProps) {
-  const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
-  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const { logout, isLoggingOut } = useLogout(onNavigate);
   const layout = isStacked ? ({ size: "lg", fullWidth: true } as const) : {};
-
-  async function handleLogout() {
-    setIsLoggingOut(true);
-    const { error } = await authClient.signOut();
-    setIsLoggingOut(false);
-    if (error) {
-      toast.danger("We couldn’t log you out. Please try again.");
-      return;
-    }
-    onNavigate?.();
-    router.push("/");
-    router.refresh();
-  }
 
   if (session) {
     return (
@@ -41,11 +26,19 @@ export function AccountActions({
         <span className="max-w-40 truncate px-2 text-sm font-semibold">
           {session.user.name}
         </span>
+        <ButtonLink
+          {...layout}
+          href="/dashboard"
+          variant={isStacked ? "primary" : "ghost"}
+          onClick={onNavigate}
+        >
+          Dashboard
+        </ButtonLink>
         <Button
           {...layout}
           variant="outline"
           isPending={isLoggingOut}
-          onPress={handleLogout}
+          onPress={logout}
         >
           Log out
         </Button>

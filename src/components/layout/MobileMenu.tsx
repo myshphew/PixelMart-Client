@@ -2,9 +2,8 @@
 
 import { Button, Drawer, useOverlayState } from "@heroui/react";
 import { Menu } from "lucide-react";
-import { mainNav } from "@/lib/navigation";
 import { AccountActions } from "./AccountActions";
-import { NavLink } from "./NavLink";
+import { NavList } from "./NavList";
 
 export function MobileMenu() {
   const menu = useOverlayState();
@@ -28,13 +27,10 @@ export function MobileMenu() {
             </Drawer.Header>
             <Drawer.Body>
               <nav aria-label="Mobile" className="py-6">
-                <ul className="flex flex-col gap-3">
-                  {mainNav.map((item) => (
-                    <li key={item.href}>
-                      <NavLink item={item} onNavigate={menu.close} />
-                    </li>
-                  ))}
-                </ul>
+                <NavList
+                  className="flex flex-col gap-3"
+                  onNavigate={menu.close}
+                />
               </nav>
             </Drawer.Body>
             <Drawer.Footer className="flex-col">
