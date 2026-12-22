@@ -50,6 +50,8 @@ export type Profile = {
   image: string | null;
   phone: string | null;
   bio: string | null;
+  /** Null for everyone but sellers. */
+  storeName: string | null;
   role: Role;
   status: AccountStatus;
 };
