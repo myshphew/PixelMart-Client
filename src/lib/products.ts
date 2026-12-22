@@ -4,6 +4,7 @@ import type {
   ProductPage,
   ProductSummary,
 } from "@/types/product";
+import type { SellerSummary } from "@/types/seller";
 import type { ProductQuery } from "./product-query";
 import { getSampleDetails } from "./sample-product-details";
 import { sampleProducts, type SampleProduct } from "./sample-products";
@@ -25,6 +26,19 @@ const sorters: Record<
   "price-desc": (a, b) => b.finalPrice - a.finalPrice,
 };
 
+function paginate(products: SampleProduct[], requestedPage: number): ProductPage {
+  const totalPages = Math.max(1, Math.ceil(products.length / PAGE_SIZE));
+  const page = Math.min(requestedPage, totalPages);
+
+  return {
+    items: products.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE),
+    total: products.length,
+    page,
+    totalPages,
+    limit: PAGE_SIZE,
+  };
+}
+
 /** GET /products */
 export async function getProducts(query: ProductQuery): Promise<ProductPage> {
   const { search, category, minPrice, maxPrice, rating, fileType } = query;
@@ -45,16 +59,7 @@ export async function getProducts(query: ProductQuery): Promise<ProductPage> {
     })
     .sort(sorters[query.sort]);
 
-  const totalPages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
-  const page = Math.min(query.page, totalPages);
-
-  return {
-    items: matches.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE),
-    total: matches.length,
-    page,
-    totalPages,
-    limit: PAGE_SIZE,
-  };
+  return paginate(matches, query.page);
 }
 
 /** GET /products/featured */
@@ -70,6 +75,17 @@ export async function getTrendingProducts(): Promise<ProductSummary[]> {
 /** GET /products?sort=newest&limit=6 */
 export async function getNewestProducts(): Promise<ProductSummary[]> {
   return sampleProducts.toSorted(sorters.newest).slice(0, 6);
+}
+
+/** The products in GET /sellers/:id?page=<page>, newest first. */
+export async function getSellerProducts(
+  seller: SellerSummary,
+  page: number,
+): Promise<ProductPage> {
+  const products = sampleProducts
+    .filter(({ sellerName }) => sellerName === seller.name)
+    .sort(sorters.newest);
+  return paginate(products, page);
 }
 
 /**
