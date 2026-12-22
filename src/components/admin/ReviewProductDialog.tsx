@@ -13,7 +13,8 @@ import { Dialog } from "@/components/ui/Dialog";
 import { RejectForm } from "./RejectForm";
 
 type Change =
-  | { status: "approved" | "archived" }
+  | { status: "approved"; submittedAt: string }
+  | { status: "archived" }
   | { status: "rejected"; reason: string }
   | "delete";
 
@@ -100,7 +101,10 @@ export function ReviewProductDialog({
           <Button
             fullWidth
             isDisabled={update.isPending}
-            onPress={() => update.mutate({ status: "approved" })}
+            onPress={() => update.mutate({
+                status: "approved",
+                submittedAt: product.submittedAt,
+              })}
           >
             {status === "archived" ? "Put back on sale" : "Approve"}
           </Button>

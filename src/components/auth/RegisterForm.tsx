@@ -73,7 +73,7 @@ export function RegisterForm({ redirectTo }: { redirectTo: string }) {
           type="email"
           autoComplete="email"
         />
-        {/* TODO: add an upload option once Express can send images to imgbb. */}
+        {/* TODO: add an upload option once Express accepts profile photos. */}
         <FormField
           control={control}
           name="image"

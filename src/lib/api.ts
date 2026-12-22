@@ -35,11 +35,15 @@ type ApiOptions = { method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE"; body?:
 
 async function send(path: string, { method = "GET", body }: ApiOptions) {
   const authorization = `Bearer ${await getToken()}`;
+  const isFormData = body instanceof FormData;
   try {
     return await fetch(API_URL + path, {
       method,
-      headers: { authorization, "content-type": "application/json" },
-      body: body && JSON.stringify(body),
+      // The browser sets the type of form data itself.
+      headers: isFormData
+        ? { authorization }
+        : { authorization, "content-type": "application/json" },
+      body: isFormData ? body : body && JSON.stringify(body),
     });
   } catch {
     throw new ApiError(0, "We couldn’t reach the server. Please try again.");

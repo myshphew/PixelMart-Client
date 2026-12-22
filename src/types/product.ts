@@ -62,3 +62,51 @@ export type AdminProductRow = {
   totalSales: number;
   submittedAt: string;
 };
+
+/** A row of the seller's own products. Prices are integer cents. */
+export type SellerProductRow = {
+  id: string;
+  name: string;
+  thumbnail: string;
+  category: string;
+  regularPrice: number;
+  finalPrice: number;
+  totalSales: number;
+  ratingAverage: number;
+  ratingCount: number;
+  status: ProductStatus;
+  rejectionReason: string | null;
+  createdAt: string;
+};
+
+/** Everything a seller sees and edits about one of their products. */
+export type SellerProduct = Omit<SellerProductRow, "category"> & {
+  category: Category;
+  shortDescription: string;
+  description: string;
+  tags: string[];
+  software: string[];
+  previewImages: string[];
+  fileType: string;
+  /** Bytes. */
+  fileSize: number;
+  discountPrice: number | null;
+  updatedAt: string;
+};
+
+/** What POST and PATCH /products expect. Prices are integer cents. */
+export type ProductInput = {
+  name: string;
+  /** The category's slug. */
+  category: string;
+  shortDescription: string;
+  description: string;
+  tags: string[];
+  software: string[];
+  thumbnail: string;
+  previewImages: string[];
+  /** Left out when an edited product keeps its file. */
+  uploadId?: string;
+  regularPrice: number;
+  discountPrice: number | null;
+};
