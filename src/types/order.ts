@@ -33,6 +33,19 @@ export type OrderTotals = {
   total: number;
 };
 
+/** POST /orders/preview */
+export type CheckoutPreview = OrderTotals & {
+  items: Pick<
+    OrderItem,
+    | "productId"
+    | "name"
+    | "thumbnail"
+    | "sellerName"
+    | "regularPrice"
+    | "price"
+  >[];
+};
+
 /** GET /orders/me/:id */
 export type OrderDetails = OrderTotals & {
   id: string;
