@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DashboardPage } from "@/components/dashboard/DashboardPage";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EmptyState } from "@/components/ui/EmptyState";
 
 export const metadata: Metadata = { title: "Seller dashboard" };
@@ -11,6 +12,11 @@ export default function SellerOverviewPage() {
       <EmptyState
         title="No products yet"
         description="Your products, sales and earnings will appear here."
+        action={
+          <ButtonLink href="/dashboard/seller/products/add">
+            Add a product
+          </ButtonLink>
+        }
       />
     </DashboardPage>
   );

@@ -5,9 +5,6 @@ import {
   Button,
   Checkbox,
   FieldError,
-  Label,
-  ListBox,
-  Select,
   toast,
 } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -16,6 +13,7 @@ import { useState } from "react";
 import { Controller, useForm, type FieldPath } from "react-hook-form";
 import { FormMessage } from "@/components/auth/FormMessage";
 import { FormField } from "@/components/ui/FormField";
+import { SelectField } from "@/components/ui/SelectField";
 import { api, ApiError } from "@/lib/api";
 import {
   sellerApplicationSchema,
@@ -88,42 +86,14 @@ export function SellerApplicationForm({
         placeholder="What do you make, and who is it for?"
         isMultiline
       />
-      <Controller
+      <SelectField
         control={control}
         name="category"
-        render={({ field, fieldState }) => (
-          <Select
-            fullWidth
-            placeholder="Choose one"
-            value={field.value || null}
-            onChange={field.onChange}
-            onBlur={field.onBlur}
-            isInvalid={fieldState.invalid}
-            validationBehavior="aria"
-          >
-            <Label className="font-semibold">Main category</Label>
-            <Select.Trigger
-              ref={field.ref}
-              className="min-h-12 items-center rounded-xl border border-foreground/25 px-4 text-base shadow-none"
-            >
-              <Select.Value />
-              <Select.Indicator />
-            </Select.Trigger>
-            <FieldError className="text-sm">
-              {fieldState.error?.message}
-            </FieldError>
-            <Select.Popover>
-              <ListBox>
-                {categories.map(({ name, slug }) => (
-                  <ListBox.Item key={slug} id={slug} textValue={name}>
-                    {name}
-                    <ListBox.ItemIndicator />
-                  </ListBox.Item>
-                ))}
-              </ListBox>
-            </Select.Popover>
-          </Select>
-        )}
+        label="Main category"
+        options={categories.map(({ name, slug }) => ({
+          value: slug,
+          label: name,
+        }))}
       />
       <FormField
         control={control}

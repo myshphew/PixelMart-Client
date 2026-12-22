@@ -62,3 +62,19 @@ export type AdminProductRow = {
   totalSales: number;
   submittedAt: string;
 };
+
+/** What POST /products expects. Prices are integer cents. */
+export type ProductInput = {
+  name: string;
+  /** The category's slug. */
+  category: string;
+  shortDescription: string;
+  description: string;
+  tags: string[];
+  software: string[];
+  thumbnail: string;
+  previewImages: string[];
+  uploadId: string;
+  regularPrice: number;
+  discountPrice: number | null;
+};
