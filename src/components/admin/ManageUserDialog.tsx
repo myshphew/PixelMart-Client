@@ -9,7 +9,7 @@ import { api } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import { roleLabels, ROLES, type Role } from "@/lib/roles";
 import type { UserRow } from "@/types/account";
-import { AdminDialog } from "./AdminDialog";
+import { Dialog } from "@/components/ui/Dialog";
 
 type ManageUserDialogProps = { user: UserRow; onClose: () => void };
 type Change = { role: Role } | { status: UserRow["status"] };
@@ -41,7 +41,7 @@ export function ManageUserDialog({ user, onClose }: ManageUserDialogProps) {
   });
 
   return (
-    <AdminDialog title={user.name} onClose={onClose}>
+    <Dialog title={user.name} onClose={onClose}>
       <p className="break-words text-muted">{user.email}</p>
       <div className="mt-5 space-y-6">
         {update.error && <FormMessage message={update.error.message} />}
@@ -103,6 +103,6 @@ export function ManageUserDialog({ user, onClose }: ManageUserDialogProps) {
           </Button>
         </div>
       </div>
-    </AdminDialog>
+    </Dialog>
   );
 }

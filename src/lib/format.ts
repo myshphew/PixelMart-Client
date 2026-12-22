@@ -51,3 +51,8 @@ export function formatFileSize(bytes: number) {
   }
   return `${Number(size.toFixed(1))} ${units[unit]}`;
 }
+
+/** The end of an order's ID, short enough to read out: "#1A2B3C4D" */
+export function formatOrderId(id: string) {
+  return `#${id.slice(-8).toUpperCase()}`;
+}

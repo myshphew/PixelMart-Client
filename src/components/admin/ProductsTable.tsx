@@ -6,14 +6,13 @@ import { useState } from "react";
 import { DataTable } from "@/components/dashboard/DataTable";
 import { FilterSelect } from "@/components/dashboard/FilterSelect";
 import { StatusChip } from "@/components/dashboard/StatusChip";
+import { usePagedList } from "@/hooks/usePagedList";
 import { formatLocalDate, formatPrice } from "@/lib/format";
 import type { AdminProductRow } from "@/types/product";
 import { ReviewProductDialog } from "./ReviewProductDialog";
-import { useAdminPage } from "./useAdminPage";
 
 export function ProductsTable() {
-  const { query, filters, setFilter, setPage } = useAdminPage<AdminProductRow>(
-    "/products/admin",
+  const { query, filters, setFilter, setPage } = usePagedList<AdminProductRow>("admin", "/products/admin",
     { status: "pending" },
   );
   const [selected, setSelected] = useState<AdminProductRow>();

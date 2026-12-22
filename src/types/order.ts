@@ -1,0 +1,43 @@
+export type PaymentStatus = "pending" | "paid" | "failed";
+export type OrderStatus = "pending" | "completed" | "cancelled";
+
+/** A row of GET /orders/me. Money is integer cents. */
+export type OrderRow = {
+  id: string;
+  productNames: string[];
+  total: number;
+  paymentStatus: PaymentStatus;
+  orderStatus: OrderStatus;
+  createdAt: string;
+};
+
+export type OrderItem = {
+  productId: string;
+  name: string;
+  thumbnail: string;
+  fileType: string;
+  /** Bytes. */
+  fileSize: number;
+  sellerName: string;
+  regularPrice: number;
+  price: number;
+};
+
+/** What a set of products costs. */
+export type OrderTotals = {
+  subtotal: number;
+  discount: number;
+  total: number;
+};
+
+/** GET /orders/me/:id */
+export type OrderDetails = OrderTotals & {
+  id: string;
+  items: OrderItem[];
+  paymentStatus: PaymentStatus;
+  orderStatus: OrderStatus;
+  gateway: "stripe";
+  transactionId: string | null;
+  paidAt: string | null;
+  createdAt: string;
+};

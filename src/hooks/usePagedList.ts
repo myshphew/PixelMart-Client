@@ -7,8 +7,15 @@ import type { Page } from "@/types/account";
 
 type Filters = Record<string, string | undefined>;
 
-/** Loads one page of an admin list. Changing a filter returns to page 1. */
-export function useAdminPage<T>(path: string, initialFilters: Filters = {}) {
+/**
+ * Loads one page of a list. Changing a filter returns to page 1. The scope is
+ * the start of the query key, so related lists can be refreshed together.
+ */
+export function usePagedList<T>(
+  scope: "admin" | "buyer",
+  path: string,
+  initialFilters: Filters = {},
+) {
   const [filters, setFilters] = useState(initialFilters);
   const [page, setPage] = useState(1);
 
@@ -18,7 +25,7 @@ export function useAdminPage<T>(path: string, initialFilters: Filters = {}) {
   }
 
   const query = useQuery({
-    queryKey: ["admin", path, params.toString()],
+    queryKey: [scope, path, params.toString()],
     queryFn: () => api<Page<T>>(`${path}?${params}`),
     placeholderData: keepPreviousData,
   });

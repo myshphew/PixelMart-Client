@@ -5,7 +5,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { FormMessage } from "@/components/auth/FormMessage";
 import { api } from "@/lib/api";
 import type { ApplicationRow } from "@/types/account";
-import { AdminDialog } from "./AdminDialog";
+import { Dialog } from "@/components/ui/Dialog";
 import { RejectForm } from "./RejectForm";
 
 type Review = { status: "approved" } | { status: "rejected"; reason: string };
@@ -36,7 +36,7 @@ export function ReviewApplicationDialog({ row, onClose }: ReviewDialogProps) {
   ];
 
   return (
-    <AdminDialog title={application.storeName} onClose={onClose}>
+    <Dialog title={application.storeName} onClose={onClose}>
       <dl className="space-y-3">
         {details.map(([label, value]) => (
           <div key={label}>
@@ -83,6 +83,6 @@ export function ReviewApplicationDialog({ row, onClose }: ReviewDialogProps) {
           />
         </div>
       )}
-    </AdminDialog>
+    </Dialog>
   );
 }

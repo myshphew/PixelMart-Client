@@ -15,6 +15,7 @@ type DataTableProps<T> = {
   query: UseQueryResult<Page<T>>;
   getId: (row: T) => string;
   emptyTitle: string;
+  emptyAction?: ReactNode;
   onPageChange: (page: number) => void;
 };
 
@@ -25,6 +26,7 @@ export function DataTable<T extends object>({
   query,
   getId,
   emptyTitle,
+  emptyAction,
   onPageChange,
 }: DataTableProps<T>) {
   const { data, error, isPlaceholderData, refetch } = query;
@@ -39,7 +41,9 @@ export function DataTable<T extends object>({
     );
   }
   if (!data) return <Skeleton className="h-80 rounded-xl" />;
-  if (data.items.length === 0) return <EmptyState title={emptyTitle} />;
+  if (data.items.length === 0) {
+    return <EmptyState title={emptyTitle} action={emptyAction} />;
+  }
 
   const { page, totalPages, total } = data;
 
