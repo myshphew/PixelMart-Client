@@ -4,21 +4,24 @@ import { Button, SearchField } from "@heroui/react";
 import Form from "next/form";
 
 type SearchBarProps = {
+  /** The page that shows the results. */
+  action?: string;
   defaultValue?: string;
   /** Other URL parameters to keep when searching. */
   keep?: Record<string, string>;
   className?: string;
 };
 
-/** Submitting opens /products?search=<keyword>. */
+/** Submitting opens <action>?search=<keyword>. */
 export function SearchBar({
+  action = "/products",
   defaultValue = "",
   keep = {},
   className = "",
 }: SearchBarProps) {
   return (
     <Form
-      action="/products"
+      action={action}
       role="search"
       className={`relative ${className}`}
     >

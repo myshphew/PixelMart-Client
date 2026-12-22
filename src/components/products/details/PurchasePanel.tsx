@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ProductPrice } from "@/components/products/ProductPrice";
 import { ProductRating } from "@/components/products/ProductRating";
+import { compareHref } from "@/lib/compare";
 import { formatDate, formatFileSize } from "@/lib/format";
 import type { ProductDetails } from "@/types/product";
 import { PurchaseButtons } from "./PurchaseButtons";
@@ -51,6 +52,14 @@ export function PurchasePanel({ product }: { product: ProductDetails }) {
       <PurchaseButtons productId={product.id} />
       <p className="mt-3 text-sm text-pretty text-muted">
         Your download unlocks as soon as the payment is confirmed.
+      </p>
+      <p className="mt-5">
+        <Link
+          href={compareHref([product.id])}
+          className={`font-semibold ${linkClass}`}
+        >
+          Compare with other products
+        </Link>
       </p>
 
       <dl className="mt-7 divide-y divide-border border-y border-border text-sm">
