@@ -1,7 +1,6 @@
+import { API_URL } from "./api-url";
 import { authClient } from "./auth-client";
 import { ACCOUNT_BLOCKED } from "./auth-errors";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api";
 
 /** An error answer from Express. Its message is safe to show. */
 export class ApiError extends Error {
