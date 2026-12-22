@@ -1,16 +1,29 @@
-import { ButtonLink } from "@/components/ui/ButtonLink";
+"use client";
 
-/**
- * What a guest sees: both buttons lead to login, then back to the product.
- *
- * TODO: once login exists, buyers get working buttons and a wishlist heart,
- * owners get Download and a review link, and sellers and admins get nothing.
- */
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { authClient } from "@/lib/auth-client";
+import { BuyerButtons } from "./BuyerButtons";
+
+/** Guests go to login and come back. Sellers and admins can't buy. */
 export function PurchaseButtons({ productId }: { productId: string }) {
+  const { data: session, isPending } = authClient.useSession();
+
+  if (session?.user.role === "buyer") {
+    return <BuyerButtons productId={productId} />;
+  }
+  if (session) {
+    return (
+      <p className="rounded-xl bg-default px-4 py-3 text-sm">
+        Only buyer accounts can purchase products.
+      </p>
+    );
+  }
+
   const loginHref = `/login?redirect=${encodeURIComponent(`/products/${productId}`)}`;
 
   return (
-    <div className="grid gap-3">
+    // Hidden until we know who this is, but it keeps its space.
+    <div className={`grid gap-3 ${isPending ? "invisible" : ""}`}>
       <ButtonLink href={loginHref} size="lg" fullWidth className="h-12 md:h-12">
         Buy now
       </ButtonLink>

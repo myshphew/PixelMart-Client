@@ -21,6 +21,7 @@ export const mainNav: NavItem[] = [
 export const dashboardNav: Record<Role, NavItem[]> = {
   buyer: [
     { label: "Overview", href: "/dashboard/buyer" },
+    { label: "Wishlist", href: "/dashboard/buyer/wishlist" },
     { label: "Profile", href: "/dashboard/buyer/profile" },
   ],
   seller: [{ label: "Overview", href: "/dashboard/seller" }],
