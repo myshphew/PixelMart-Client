@@ -3,6 +3,7 @@ import type { NavItem } from "./navigation";
 /** TODO: placeholder contact details. Replace before launch. */
 export const contact = {
   email: "hello@pixelmart.example",
+  phone: "+1 (202) 555-0100",
   location: "Your address here",
 };
 

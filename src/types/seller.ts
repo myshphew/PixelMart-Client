@@ -5,3 +5,11 @@ export type SellerSummary = {
   photo: string;
   productCount: number;
 };
+
+/** The top of a seller's public page. */
+export type SellerProfile = SellerSummary & {
+  bio: string;
+  /** Across all reviews of the seller's products. */
+  ratingAverage: number;
+  ratingCount: number;
+};

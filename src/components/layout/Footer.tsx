@@ -1,17 +1,11 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { FaGithub, FaInstagram, FaXTwitter } from "react-icons/fa6";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import type { NavItem } from "@/lib/navigation";
-import { contact, footerNav, legalNav, socialLinks } from "@/lib/site";
-
-const social = [
-  { label: "PixelMart on X", href: socialLinks.x, Icon: FaXTwitter },
-  { label: "PixelMart on Instagram", href: socialLinks.instagram, Icon: FaInstagram },
-  { label: "PixelMart on GitHub", href: socialLinks.github, Icon: FaGithub },
-];
+import { contact, footerNav, legalNav } from "@/lib/site";
 
 const linkClass =
   "rounded-sm text-muted outline-offset-4 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus";
@@ -26,21 +20,9 @@ export function Footer() {
             <p className="mt-4 max-w-xs text-pretty text-muted">
               A marketplace for digital products made by independent creators.
             </p>
-            <ul className="mt-5 -ml-2.5 flex gap-1">
-              {social.map(({ label, href, Icon }) => (
-                <li key={href}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    className={`grid size-10 place-items-center ${linkClass}`}
-                  >
-                    <Icon aria-hidden className="size-5" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-5">
+              <SocialLinks />
+            </div>
           </div>
 
           <FooterColumn title="Quick links">
