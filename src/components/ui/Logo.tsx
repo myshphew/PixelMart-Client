@@ -1,0 +1,29 @@
+import Image from "next/image";
+import Link from "next/link";
+
+const size = { width: 145, height: 28 };
+
+export function Logo() {
+  return (
+    <Link
+      href="/"
+      aria-label="PixelMart home"
+      className="shrink-0 rounded-sm outline-offset-4 focus-visible:outline-2 focus-visible:outline-focus"
+    >
+      <Image
+        {...size}
+        src="/brand/pixelmart-primary-color.svg"
+        alt=""
+        loading="eager"
+        className="dark:hidden"
+      />
+      <Image
+        {...size}
+        src="/brand/pixelmart-primary-reversed.svg"
+        alt=""
+        loading="eager"
+        className="hidden dark:block"
+      />
+    </Link>
+  );
+}
