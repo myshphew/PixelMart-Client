@@ -19,6 +19,11 @@ type ChartProps = {
   unit: string;
 };
 
+type TrendChartProps = ChartProps & {
+  /** How to write a value, such as money. */
+  format?: (value: number) => string;
+};
+
 const tick = { fill: "var(--muted)", fontSize: 12 };
 
 const tooltip = {
@@ -32,7 +37,7 @@ const tooltip = {
 };
 
 /** One value over time. */
-export function TrendChart({ data, unit }: ChartProps) {
+export function TrendChart({ data, unit, format }: TrendChartProps) {
   return (
     <ResponsiveContainer width="100%" height="100%">
       <LineChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
@@ -45,13 +50,18 @@ export function TrendChart({ data, unit }: ChartProps) {
           minTickGap={16}
         />
         <YAxis
-          width={32}
+          width={format ? 64 : 32}
           allowDecimals={false}
+          tickFormatter={format}
           tick={tick}
           tickLine={false}
           axisLine={false}
         />
-        <Tooltip {...tooltip} cursor={{ stroke: "var(--muted)" }} />
+        <Tooltip
+          {...tooltip}
+          cursor={{ stroke: "var(--muted)" }}
+          formatter={format && ((value) => format(Number(value)))}
+        />
         <Line
           dataKey="value"
           name={unit}

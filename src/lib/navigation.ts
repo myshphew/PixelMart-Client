@@ -31,6 +31,7 @@ export const dashboardNav: Record<Role, NavItem[]> = {
     { label: "Add Product", href: "/dashboard/seller/products/add" },
     { label: "My Products", href: "/dashboard/seller/products" },
     { label: "Sales", href: "/dashboard/seller/sales" },
+    { label: "Earnings", href: "/dashboard/seller/earnings" },
   ],
   admin: [
     { label: "Overview", href: "/dashboard/admin" },
