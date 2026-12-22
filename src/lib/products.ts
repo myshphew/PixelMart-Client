@@ -18,3 +18,8 @@ export async function getTrendingProducts(): Promise<ProductSummary[]> {
     .sort((a, b) => b.ratingCount - a.ratingCount)
     .slice(0, 6);
 }
+
+/** GET /products?sort=newest&limit=6 */
+export async function getNewestProducts(): Promise<ProductSummary[]> {
+  return sampleProducts.slice(-6).reverse();
+}
