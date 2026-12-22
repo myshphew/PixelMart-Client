@@ -6,7 +6,15 @@ import { SellerPhoto } from "./SellerPhoto";
 const layoutClass = "flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8";
 const photoClass = "size-28 shrink-0 rounded-xl sm:size-40";
 
-export function SellerHeader({ seller }: { seller: SellerProfile }) {
+type SellerHeaderProps = {
+  seller: SellerProfile;
+  headingLevel?: "h1" | "h3";
+};
+
+export function SellerHeader({
+  seller,
+  headingLevel: Heading = "h1",
+}: SellerHeaderProps) {
   return (
     <header className={layoutClass}>
       <div className={`relative overflow-hidden bg-default ${photoClass}`}>
@@ -18,9 +26,9 @@ export function SellerHeader({ seller }: { seller: SellerProfile }) {
         />
       </div>
       <div className="min-w-0">
-        <h1 className="text-3xl leading-tight font-bold tracking-[-0.025em] text-balance wrap-anywhere sm:text-4xl">
+        <Heading className="text-3xl leading-tight font-bold tracking-[-0.025em] text-balance wrap-anywhere sm:text-4xl">
           {seller.name}
-        </h1>
+        </Heading>
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-muted">
           <span>
             {seller.productCount}{" "}

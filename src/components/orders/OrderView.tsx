@@ -12,9 +12,15 @@ type OrderViewProps = {
   orderId: string;
   /** The list this order belongs to. */
   backHref: string;
+  /** Only buyers can write reviews. */
+  canReview?: boolean;
 };
 
-export function OrderView({ orderId, backHref }: OrderViewProps) {
+export function OrderView({
+  orderId,
+  backHref,
+  canReview = true,
+}: OrderViewProps) {
   const { data, error, refetch } = useQuery({
     queryKey: ["buyer", "order", orderId],
     queryFn: () => api<OrderDetails>(`/orders/me/${orderId}`),
@@ -50,7 +56,7 @@ export function OrderView({ orderId, backHref }: OrderViewProps) {
 
   return (
     <div className="space-y-6">
-      <OrderCard order={data} />
+      <OrderCard order={data} canReview={canReview} />
       {back}
     </div>
   );

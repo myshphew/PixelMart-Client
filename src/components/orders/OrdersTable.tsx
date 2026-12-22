@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { DataTable } from "@/components/dashboard/DataTable";
 import { StatusChip } from "@/components/dashboard/StatusChip";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -7,8 +8,17 @@ import { usePagedList } from "@/hooks/usePagedList";
 import { formatLocalDate, formatOrderId, formatPrice } from "@/lib/format";
 import type { OrderRow } from "@/types/order";
 
-/** The signed-in user's purchases. Each row links to `${basePath}/<id>`. */
-export function OrdersTable({ basePath }: { basePath: string }) {
+type OrdersTableProps = {
+  /** Each row links to `${basePath}/<id>`. */
+  basePath: string;
+  emptyAction?: ReactNode;
+};
+
+/** The signed-in user's purchases. */
+export function OrdersTable({
+  basePath,
+  emptyAction = <ButtonLink href="/products">Explore products</ButtonLink>,
+}: OrdersTableProps) {
   const { query, setPage } = usePagedList<OrderRow>("buyer", "/orders/me");
 
   return (
@@ -17,7 +27,7 @@ export function OrdersTable({ basePath }: { basePath: string }) {
       query={query}
       getId={(order) => order.id}
       emptyTitle="No purchases yet"
-      emptyAction={<ButtonLink href="/products">Explore products</ButtonLink>}
+      emptyAction={emptyAction}
       onPageChange={setPage}
       columns={[
         {

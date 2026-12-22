@@ -13,6 +13,20 @@ export type OrderRow = {
   createdAt: string;
 };
 
+/** A row of GET /sales/me: one product sold. Money is integer cents. */
+export type SaleRow = {
+  orderId: string;
+  productId: string;
+  productName: string;
+  paidAt: string;
+  quantity: number;
+  gross: number;
+  /** PixelMart's 10%. */
+  commission: number;
+  /** What the seller keeps. */
+  net: number;
+};
+
 export type OrderItem = {
   productId: string;
   name: string;

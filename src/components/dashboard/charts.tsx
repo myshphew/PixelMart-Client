@@ -19,6 +19,11 @@ type ChartProps = {
   unit: string;
 };
 
+type TrendChartProps = ChartProps & {
+  /** How to write a value, such as money. */
+  format?: (value: number) => string;
+};
+
 const tick = { fill: "var(--muted)", fontSize: 12 };
 
 const tooltip = {
@@ -32,10 +37,52 @@ const tooltip = {
 };
 
 /** One value over time. */
-export function TrendChart({ data, unit }: ChartProps) {
+export function TrendChart({ data, unit, format }: TrendChartProps) {
   return (
     <ResponsiveContainer width="100%" height="100%">
       <LineChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
+        <CartesianGrid vertical={false} stroke="var(--border)" />
+        <XAxis
+          dataKey="label"
+          tick={tick}
+          tickLine={false}
+          axisLine={{ stroke: "var(--border)" }}
+          minTickGap={16}
+        />
+        <YAxis
+          width={format ? 64 : 32}
+          allowDecimals={false}
+          tickFormatter={format}
+          tick={tick}
+          tickLine={false}
+          axisLine={false}
+        />
+        <Tooltip
+          {...tooltip}
+          cursor={{ stroke: "var(--muted)" }}
+          formatter={format && ((value) => format(Number(value)))}
+        />
+        <Line
+          dataKey="value"
+          name={unit}
+          stroke="var(--accent)"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          dot={false}
+          activeDot={{ r: 5, stroke: "var(--surface)", strokeWidth: 2 }}
+          isAnimationActive={false}
+        />
+      </LineChart>
+    </ResponsiveContainer>
+  );
+}
+
+/** One count per month, for amounts that stand alone. */
+export function MonthlyBarChart({ data, unit }: ChartProps) {
+  return (
+    <ResponsiveContainer width="100%" height="100%">
+      <BarChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
         <CartesianGrid vertical={false} stroke="var(--border)" />
         <XAxis
           dataKey="label"
@@ -51,19 +98,16 @@ export function TrendChart({ data, unit }: ChartProps) {
           tickLine={false}
           axisLine={false}
         />
-        <Tooltip {...tooltip} cursor={{ stroke: "var(--muted)" }} />
-        <Line
+        <Tooltip {...tooltip} cursor={{ fill: "var(--default)" }} />
+        <Bar
           dataKey="value"
           name={unit}
-          stroke="var(--accent)"
-          strokeWidth={2}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          dot={false}
-          activeDot={{ r: 5, stroke: "var(--surface)", strokeWidth: 2 }}
+          fill="var(--accent)"
+          maxBarSize={24}
+          radius={[4, 4, 0, 0]}
           isAnimationActive={false}
         />
-      </LineChart>
+      </BarChart>
     </ResponsiveContainer>
   );
 }

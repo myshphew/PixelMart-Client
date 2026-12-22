@@ -2,27 +2,23 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, Skeleton, toast } from "@heroui/react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useForm, type FieldPath } from "react-hook-form";
 import { FormMessage } from "@/components/auth/FormMessage";
 import { StatusChip } from "@/components/dashboard/StatusChip";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { FormField } from "@/components/ui/FormField";
+import { profileKey, useProfile } from "@/hooks/useProfile";
 import { api, ApiError } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import { profileSchema, type ProfileValues } from "@/lib/profile-schema";
 import { roleLabels } from "@/lib/roles";
 import type { Profile } from "@/types/account";
 
-const profileKey = ["profile"];
-
 /** The signed-in user's own details, for every role. */
 export function ProfileForm() {
-  const { data, error, refetch } = useQuery({
-    queryKey: profileKey,
-    queryFn: () => api<Profile>("/users/me"),
-  });
+  const { data, error, refetch } = useProfile();
 
   if (data) return <EditProfile profile={data} />;
   if (error) {
@@ -37,8 +33,15 @@ export function ProfileForm() {
   return <Skeleton className="h-96 max-w-xl rounded-xl" />;
 }
 
-const toValues = ({ name, image, phone, bio }: Profile): ProfileValues => ({
+const toValues = ({
   name,
+  storeName,
+  image,
+  phone,
+  bio,
+}: Profile): ProfileValues => ({
+  name,
+  storeName: storeName ?? undefined,
   image: image ?? "",
   phone: phone ?? "",
   bio: bio ?? "",
@@ -64,6 +67,8 @@ function EditProfile({ profile }: { profile: Profile }) {
       queryClient.setQueryData(profileKey, updated);
       reset(toValues(updated));
       toast.success("Your profile was saved");
+      // A seller's name and photo are on their other pages too.
+      queryClient.invalidateQueries({ queryKey: ["seller"] });
       // The navbar shows the name from the session.
       await refetchSession();
     } catch (error) {
@@ -74,6 +79,8 @@ function EditProfile({ profile }: { profile: Profile }) {
       }
     }
   }
+
+  const isSeller = profile.storeName !== null;
 
   return (
     <div className="max-w-xl rounded-xl border border-border bg-surface p-6 sm:p-8">
@@ -102,6 +109,9 @@ function EditProfile({ profile }: { profile: Profile }) {
       >
         {message && <FormMessage message={message} />}
         <FormField control={control} name="name" label="Name" autoComplete="name" />
+        {isSeller && (
+          <FormField control={control} name="storeName" label="Store name" />
+        )}
         <FormField
           control={control}
           name="image"
@@ -117,8 +127,20 @@ function EditProfile({ profile }: { profile: Profile }) {
           isOptional
           type="tel"
           autoComplete="tel"
+        >
+          {isSeller && (
+            <p className="text-sm text-muted">
+              Buyers never see your phone or email.
+            </p>
+          )}
+        </FormField>
+        <FormField
+          control={control}
+          name="bio"
+          label={isSeller ? "Store bio" : "Bio"}
+          isOptional
+          isMultiline
         />
-        <FormField control={control} name="bio" label="Bio" isOptional isMultiline />
         <Button
           type="submit"
           isDisabled={!formState.isDirty}

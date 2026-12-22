@@ -8,8 +8,14 @@ import { DownloadButton } from "./DownloadButton";
 import { OrderItemRow } from "./OrderItemRow";
 import { OrderTotals } from "./OrderTotals";
 
+type OrderCardProps = {
+  order: OrderDetails;
+  /** Only buyers can write reviews. */
+  canReview?: boolean;
+};
+
 /** What was bought, with downloads once it is paid. */
-export function OrderCard({ order }: { order: OrderDetails }) {
+export function OrderCard({ order, canReview = true }: OrderCardProps) {
   const isPaid = order.paymentStatus === "paid";
   const facts = [
     ["Order ID", formatOrderId(order.id)],
@@ -40,10 +46,12 @@ export function OrderCard({ order }: { order: OrderDetails }) {
                       productId={item.productId}
                       productName={item.name}
                     />
-                    <ReviewButton
-                      product={{ id: item.productId, name: item.name }}
-                      review={item.review}
-                    />
+                    {canReview && (
+                      <ReviewButton
+                        product={{ id: item.productId, name: item.name }}
+                        review={item.review}
+                      />
+                    )}
                   </>
                 )
               }

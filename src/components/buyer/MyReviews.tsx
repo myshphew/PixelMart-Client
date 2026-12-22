@@ -4,6 +4,7 @@ import { Button, Skeleton, toast } from "@heroui/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { FormMessage } from "@/components/auth/FormMessage";
+import { PageControls } from "@/components/dashboard/PageControls";
 import { RatingStars } from "@/components/reviews/RatingStars";
 import { ReviewButton } from "@/components/reviews/ReviewButton";
 import { Dialog } from "@/components/ui/Dialog";
@@ -38,7 +39,7 @@ export function MyReviews() {
     );
   }
 
-  const { items, page, totalPages } = data;
+  const { items, page } = data;
 
   return (
     <>
@@ -82,29 +83,7 @@ export function MyReviews() {
         ))}
       </ul>
 
-      {totalPages > 1 && (
-        <div className="mt-4 flex items-center justify-between gap-4">
-          <p aria-live="polite" className="text-sm text-muted">
-            Page {page} of {totalPages}
-          </p>
-          <div className="flex gap-2">
-            <Button
-              variant="outline"
-              isDisabled={page <= 1}
-              onPress={() => setPage(page - 1)}
-            >
-              Previous
-            </Button>
-            <Button
-              variant="outline"
-              isDisabled={page >= totalPages}
-              onPress={() => setPage(page + 1)}
-            >
-              Next
-            </Button>
-          </div>
-        </div>
-      )}
+      <PageControls data={data} onPageChange={setPage} />
 
       {deleting && (
         <DeleteReviewDialog

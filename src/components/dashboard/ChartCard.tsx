@@ -7,7 +7,7 @@ type ChartCardProps = {
   title: string;
   description?: string;
   /** The same numbers as the chart: [label, value] per row. */
-  rows: [string, number][];
+  rows: [string, number | string][];
   columns: [string, string];
   isEmpty: boolean;
   emptyText: string;
