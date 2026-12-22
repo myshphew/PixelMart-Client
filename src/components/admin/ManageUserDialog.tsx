@@ -91,6 +91,10 @@ export function ManageUserDialog({ user, onClose }: ManageUserDialogProps) {
             {isBlocked
               ? "Unblocking lets this person log in again."
               : "Blocking signs this person out everywhere and stops them from logging in."}
+            {user.role === "seller" &&
+              (isBlocked
+                ? " Their approved products go back on sale."
+                : " Their products leave the shop. Buyers keep their downloads.")}
           </p>
           <Button
             variant={isBlocked ? "outline" : "danger"}
