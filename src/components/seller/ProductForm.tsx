@@ -16,12 +16,13 @@ import { SelectField } from "@/components/ui/SelectField";
 import { ApiError } from "@/lib/api";
 import { formatPrice } from "@/lib/format";
 import {
-  productSchema,
+  getProductSchema,
   splitWords,
   toCents,
+  toDollars,
   type ProductValues,
 } from "@/lib/product-schema";
-import type { Category, ProductInput } from "@/types/product";
+import type { Category, ProductInput, SellerProduct } from "@/types/product";
 import { ImagesField } from "./ImagesField";
 import { ProductFileField } from "./ProductFileField";
 
@@ -39,25 +40,50 @@ const emptyValues: ProductValues = {
   discountPrice: "",
 };
 
+const toValues = (product: SellerProduct): ProductValues => ({
+  name: product.name,
+  category: product.category.slug,
+  shortDescription: product.shortDescription,
+  description: product.description,
+  tags: product.tags.join(", "),
+  software: product.software.join(", "),
+  thumbnail: product.thumbnail,
+  previewImages: product.previewImages,
+  uploadId: "",
+  regularPrice: toDollars(product.regularPrice),
+  discountPrice:
+    product.discountPrice === null ? "" : toDollars(product.discountPrice),
+});
+
 type ProductFormProps = {
   categories: Category[];
-  submitLabel: string;
+  /** Fills the form in, to edit a saved product. */
+  product?: SellerProduct;
   /** Saves the product. ApiErrors are shown in the form. */
   onSave: (input: ProductInput) => Promise<void>;
 };
 
 export function ProductForm({
   categories,
-  submitLabel,
+  product,
   onSave,
 }: ProductFormProps) {
   const [message, setMessage] = useState<string>();
   const [uploads, setUploads] = useState(0);
   const { control, handleSubmit, setError, setValue, getValues, formState } =
     useForm<ProductValues>({
-      resolver: zodResolver(productSchema),
-      defaultValues: emptyValues,
+      resolver: zodResolver(getProductSchema(Boolean(product))),
+      defaultValues: product ? toValues(product) : emptyValues,
     });
+
+  // The server decides in the same way.
+  const needsReview =
+    product?.status !== "approved" ||
+    Object.entries(formState.dirtyFields).some(
+      ([name, isDirty]) =>
+        !["tags", "software"].includes(name) && [isDirty].flat().some(Boolean),
+    );
+  const leavesShop = product?.status === "approved" && needsReview;
 
   const trackUpload = (isUploading: boolean) =>
     setUploads((count) => count + (isUploading ? 1 : -1));
@@ -67,6 +93,7 @@ export function ProductForm({
     try {
       await onSave({
         ...values,
+        uploadId: values.uploadId || undefined,
         tags: splitWords(values.tags),
         software: splitWords(values.software),
         regularPrice: toCents(values.regularPrice),
@@ -182,6 +209,7 @@ export function ProductForm({
           name="uploadId"
           render={({ field, fieldState }) => (
             <ProductFileField
+              current={product}
               error={fieldState.error?.message}
               buttonRef={field.ref}
               onChange={field.onChange}
@@ -212,6 +240,17 @@ export function ProductForm({
         <Earnings control={control} />
       </Group>
 
+      <div role="status">
+        {leavesShop && (
+          <p className="rounded-xl border border-warning/50 bg-warning/10 px-4 py-3 text-sm text-pretty">
+            <span className="font-semibold">
+              Saving takes this product off sale.
+            </span>{" "}
+            These changes need a review. It returns to the shop once an admin
+            approves them.
+          </p>
+        )}
+      </div>
       <FormMessage message={message} />
       <Button
         type="submit"
@@ -224,7 +263,9 @@ export function ProductForm({
           ? "Waiting for uploads…"
           : formState.isSubmitting
             ? "Saving…"
-            : submitLabel}
+            : needsReview
+              ? "Send for review"
+              : "Save changes"}
       </Button>
     </form>
   );

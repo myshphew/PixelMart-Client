@@ -6,10 +6,13 @@ import { FileCheck } from "lucide-react";
 import { useId, useState } from "react";
 import { formatFileSize } from "@/lib/format";
 import { FILE_ACCEPT, uploadProductFile } from "@/lib/uploads";
+import type { SellerProduct } from "@/types/product";
 import { FilePicker } from "./FilePicker";
 import { UploadField } from "./UploadField";
 
 type ProductFileFieldProps = {
+  /** The file a saved product already has. */
+  current?: Pick<SellerProduct, "fileType" | "fileSize">;
   error?: string;
   buttonRef: (button: HTMLButtonElement | null) => void;
   onChange: (uploadId: string) => void;
@@ -20,6 +23,7 @@ const LABEL = "Product file";
 
 /** The file buyers download. Its type and size are read from the file. */
 export function ProductFileField({
+  current,
   error,
   buttonRef,
   onChange,
@@ -42,6 +46,14 @@ export function ProductFileField({
     onSettled: () => onUploading(false),
   });
 
+  const shown = file
+    ? {
+        name: file.name,
+        fileType: file.name.split(".").pop() ?? "",
+        fileSize: file.size,
+      }
+    : current && { ...current, name: "Current file" };
+
   return (
     <UploadField
       label={LABEL}
@@ -49,15 +61,14 @@ export function ProductFileField({
       messageId={messageId}
       error={upload.error?.message ?? error}
     >
-      {file && !upload.isPending && (
+      {shown && !upload.isPending && (
         <div className="flex items-center gap-3 rounded-xl bg-default px-4 py-3">
           <FileCheck aria-hidden className="size-5 shrink-0" />
           <p className="min-w-0 text-sm">
             <span className="block font-semibold wrap-anywhere">
-              {file.name}
+              {shown.name}
             </span>
-            {file.name.split(".").pop()?.toUpperCase()},{" "}
-            {formatFileSize(file.size)}
+            {shown.fileType.toUpperCase()}, {formatFileSize(shown.fileSize)}
           </p>
         </div>
       )}
@@ -71,7 +82,7 @@ export function ProductFileField({
       )}
       <FilePicker
         label={LABEL}
-        action={file ? "Replace" : "Upload"}
+        action={shown ? "Replace" : "Upload"}
         accept={FILE_ACCEPT}
         isPending={upload.isPending}
         buttonRef={buttonRef}

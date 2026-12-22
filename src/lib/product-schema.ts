@@ -32,6 +32,10 @@ const isPrice = (value: string) => /^\d+(\.\d{1,2})?$/.test(value);
 /** "12.50" -> 1250 */
 export const toCents = (dollars: string) => Math.round(Number(dollars) * 100);
 
+/** 1250 -> "12.50", 1200 -> "12" */
+export const toDollars = (cents: number) =>
+  (cents / 100).toFixed(cents % 100 === 0 ? 0 : 2);
+
 const price = z
   .string()
   .trim()
@@ -43,7 +47,7 @@ const price = z
   );
 
 /** Express checks the same rules in product.validation.ts. */
-export const productSchema = z
+const newProductSchema = z
   .object({
     name: text(3, 100),
     category: z.string().min(1, "Choose a category."),
@@ -69,4 +73,10 @@ export const productSchema = z
     },
   );
 
-export type ProductValues = z.infer<typeof productSchema>;
+export type ProductValues = z.infer<typeof newProductSchema>;
+
+/** A saved product already has a file, so uploading one is optional. */
+const savedProductSchema = newProductSchema.safeExtend({ uploadId: z.string() });
+
+export const getProductSchema = (isSaved: boolean) =>
+  isSaved ? savedProductSchema : newProductSchema;

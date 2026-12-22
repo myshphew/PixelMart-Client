@@ -12,7 +12,7 @@ type Filters = Record<string, string | undefined>;
  * the start of the query key, so related lists can be refreshed together.
  */
 export function usePagedList<T>(
-  scope: "admin" | "buyer",
+  scope: "admin" | "buyer" | "seller",
   path: string,
   initialFilters: Filters = {},
 ) {

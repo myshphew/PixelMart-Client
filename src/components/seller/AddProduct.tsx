@@ -1,19 +1,23 @@
 "use client";
 
 import { Button } from "@heroui/react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api } from "@/lib/api";
 import type { Category, ProductInput } from "@/types/product";
 import { ProductForm } from "./ProductForm";
 
 export function AddProduct({ categories }: { categories: Category[] }) {
+  const queryClient = useQueryClient();
   const [added, setAdded] = useState<string>();
 
   async function save(input: ProductInput) {
     await api("/products", { method: "POST", body: input });
     setAdded(input.name);
     window.scrollTo({ top: 0 });
+    await queryClient.invalidateQueries({ queryKey: ["seller"] });
   }
 
   if (added) {
@@ -23,9 +27,14 @@ export function AddProduct({ categories }: { categories: Category[] }) {
           title={`${added} was sent for review`}
           description="It appears in the shop once an admin approves it."
           action={
-            <Button onPress={() => setAdded(undefined)}>
-              Add another product
-            </Button>
+            <div className="flex flex-wrap justify-center gap-2">
+              <ButtonLink href="/dashboard/seller/products">
+                See my products
+              </ButtonLink>
+              <Button variant="outline" onPress={() => setAdded(undefined)}>
+                Add another product
+              </Button>
+            </div>
           }
         />
       </div>
@@ -35,7 +44,6 @@ export function AddProduct({ categories }: { categories: Category[] }) {
   return (
     <ProductForm
       categories={categories}
-      submitLabel="Send for review"
       onSave={save}
     />
   );
