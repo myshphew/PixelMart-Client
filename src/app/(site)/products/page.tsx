@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import { AiFinderModal } from "@/components/ai/AiFinderModal";
 import { FiltersDrawer } from "@/components/products/filters/FiltersDrawer";
 import { ProductFilters } from "@/components/products/filters/ProductFilters";
-import { Pagination } from "@/components/products/Pagination";
 import {
   ProductGrid,
   ProductGridSkeleton,
@@ -13,6 +12,7 @@ import { SortSelect } from "@/components/products/SortSelect";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { Pagination } from "@/components/ui/Pagination";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getCategories } from "@/lib/categories";
 import {
@@ -119,7 +119,8 @@ async function Results({ query }: { query: ProductQuery }) {
       </p>
       <ProductGrid products={items} layout="sidebar" />
       <Pagination
-        query={query}
+        pathname="/products"
+        params={Object.fromEntries(toSearchParams({ ...query, page: 1 }))}
         page={page}
         totalPages={totalPages}
         scrollTargetId={RESULTS_ID}

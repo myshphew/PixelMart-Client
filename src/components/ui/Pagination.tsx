@@ -4,10 +4,13 @@ import { buttonVariants } from "@heroui/styles";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { productsHref, type ProductQuery } from "@/lib/product-query";
 
 type PaginationProps = {
-  query: ProductQuery;
+  pathname: string;
+  /** Other URL parameters to keep. */
+  params?: Record<string, string>;
+  /** Name of the URL parameter that holds the page number. */
+  pageParam?: string;
   page: number;
   totalPages: number;
   /** ID of the element to scroll to when the page changes. */
@@ -25,16 +28,24 @@ function getVisiblePages(page: number, totalPages: number) {
 }
 
 export function Pagination({
-  query,
+  pathname,
+  params = {},
+  pageParam = "page",
   page,
   totalPages,
   scrollTargetId,
 }: PaginationProps) {
   if (totalPages <= 1) return null;
 
+  const getHref = (target: number) => {
+    const search = new URLSearchParams(params);
+    if (target > 1) search.set(pageParam, String(target));
+    return search.size > 0 ? `${pathname}?${search}` : pathname;
+  };
+
   const renderLink = (target: number, label: string, content: ReactNode) => (
     <Link
-      href={productsHref(query, { page: target })}
+      href={getHref(target)}
       scroll={false}
       onClick={() => document.getElementById(scrollTargetId)?.scrollIntoView()}
       aria-label={label}

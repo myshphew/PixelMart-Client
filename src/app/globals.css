@@ -1,9 +1,6 @@
 /* HeroUI's stylesheet already includes Tailwind CSS, so it is not imported again. */
 @import "@heroui/styles";
 
-/* Names the folder to scan, so the dev server notices classes in new files. */
-@source "../";
-
 /* Brand palette. These stay the same in both themes. */
 @theme {
   --color-pixel-violet: #7965f5;

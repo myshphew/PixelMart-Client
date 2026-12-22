@@ -1,5 +1,11 @@
-import type { ProductPage, ProductSummary } from "@/types/product";
+import { cache } from "react";
+import type {
+  ProductDetails,
+  ProductPage,
+  ProductSummary,
+} from "@/types/product";
 import type { ProductQuery } from "./product-query";
+import { getSampleDetails } from "./sample-product-details";
 import { sampleProducts, type SampleProduct } from "./sample-products";
 
 /*
@@ -64,4 +70,27 @@ export async function getTrendingProducts(): Promise<ProductSummary[]> {
 /** GET /products?sort=newest&limit=6 */
 export async function getNewestProducts(): Promise<ProductSummary[]> {
   return sampleProducts.toSorted(sorters.newest).slice(0, 6);
+}
+
+/**
+ * GET /products/:id. Undefined when the product doesn't exist or isn't
+ * approved. Cached per request, as the page and its metadata both need it.
+ */
+export const getProduct = cache(
+  async (id: string): Promise<ProductDetails | undefined> => {
+    const product = sampleProducts.find((product) => product.id === id);
+    return product && getSampleDetails(product);
+  },
+);
+
+/** GET /products?category=<slug>, without the product itself. */
+export async function getRelatedProducts({
+  id,
+  category,
+}: ProductSummary): Promise<ProductSummary[]> {
+  return sampleProducts
+    .filter(
+      (product) => product.category.slug === category.slug && product.id !== id,
+    )
+    .slice(0, 3);
 }

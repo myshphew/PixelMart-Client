@@ -14,6 +14,22 @@ export type ProductSummary = {
   ratingCount: number;
 };
 
+/** Everything the product page shows. */
+export type ProductDetails = ProductSummary & {
+  sellerId: string;
+  /** Extra images, shown after the thumbnail. */
+  previews: string[];
+  shortDescription: string;
+  /** Plain text. Blank lines separate paragraphs. */
+  description: string;
+  tags: string[];
+  fileType: string;
+  /** Bytes. */
+  fileSize: number;
+  /** ISO date. */
+  updatedAt: string;
+};
+
 /** One page of results, in the shape GET /products returns. */
 export type ProductPage = {
   items: ProductSummary[];
