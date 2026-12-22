@@ -10,7 +10,7 @@ import { api } from "@/lib/api";
 import { formatFileSize, formatPrice } from "@/lib/format";
 import type { AdminProductRow } from "@/types/product";
 import { Dialog } from "@/components/ui/Dialog";
-import { RejectForm } from "./RejectForm";
+import { ReasonForm } from "./ReasonForm";
 
 type Change =
   | { status: "approved"; submittedAt: string }
@@ -125,9 +125,9 @@ export function ReviewProductDialog({
           </div>
         )}
         {(status === "pending" || status === "approved") && (
-          <RejectForm
+          <ReasonForm
             isDisabled={update.isPending}
-            onReject={(reason) => update.mutate({ status: "rejected", reason })}
+            onSubmit={(reason) => update.mutate({ status: "rejected", reason })}
           />
         )}
         {product.totalSales === 0 &&

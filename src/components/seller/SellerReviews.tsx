@@ -10,12 +10,8 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { usePagedList } from "@/hooks/usePagedList";
 import { api } from "@/lib/api";
 import { formatLocalDate } from "@/lib/format";
+import { ratingOptions } from "@/lib/ratings";
 import type { SellerReview } from "@/types/review";
-
-const ratings = ["5", "4", "3", "2", "1"].map((value) => ({
-  value,
-  label: value === "1" ? "1 star" : `${value} stars`,
-}));
 
 /** Read-only: only buyers can change what they wrote. */
 export function SellerReviews() {
@@ -43,7 +39,7 @@ export function SellerReviews() {
           label="Rating"
           value={filters.rating}
           onChange={(rating) => setFilter("rating", rating)}
-          options={ratings}
+          options={ratingOptions}
         />
       </div>
       <ReviewList
