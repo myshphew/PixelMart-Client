@@ -40,6 +40,16 @@ export function formatLocalDate(iso: string) {
   return localDate.format(new Date(iso));
 }
 
+const localDateTime = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "medium",
+  timeStyle: "short",
+});
+
+/** Like formatLocalDate, with the time. */
+export function formatLocalDateTime(iso: string) {
+  return localDateTime.format(new Date(iso));
+}
+
 /** 25_600_000 -> "25.6 MB" */
 export function formatFileSize(bytes: number) {
   const units = ["B", "KB", "MB", "GB"];

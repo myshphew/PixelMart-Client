@@ -1,0 +1,92 @@
+"use client";
+
+import { Button } from "@heroui/react";
+import { useState } from "react";
+import { BuyerCell } from "@/components/dashboard/BuyerCell";
+import { DataTable } from "@/components/dashboard/DataTable";
+import { SearchBox } from "@/components/dashboard/SearchBox";
+import { StatusChip } from "@/components/dashboard/StatusChip";
+import { usePagedList } from "@/hooks/usePagedList";
+import { formatLocalDate, formatOrderId, formatPrice } from "@/lib/format";
+import type { PaymentRow } from "@/types/payment";
+import { PaymentDialog } from "./PaymentDialog";
+
+export function PaymentsTable() {
+  const { query, filters, setFilter, setPage } = usePagedList<PaymentRow>(
+    "admin",
+    "/payments",
+  );
+  const [selectedId, setSelectedId] = useState<string>();
+
+  return (
+    <>
+      <div className="mb-6">
+        <SearchBox
+          label="Search payments by transaction ID"
+          placeholder="Transaction ID, then Enter"
+          onSearch={(value) => setFilter("search", value)}
+        />
+      </div>
+
+      <DataTable
+        label="Payments"
+        query={query}
+        getId={({ id }) => id}
+        emptyTitle={filters.search ? "No payments match" : "No payments yet"}
+        onPageChange={setPage}
+        columns={[
+          {
+            label: "Transaction ID",
+            render: ({ transactionId }) => (
+              <span className="block max-w-40 font-semibold wrap-anywhere">
+                {transactionId}
+              </span>
+            ),
+          },
+          {
+            label: "Order ID",
+            render: ({ orderId }) => formatOrderId(orderId),
+          },
+          {
+            label: "Buyer",
+            render: ({ buyer }) => <BuyerCell buyer={buyer} />,
+          },
+          { label: "Gateway", render: () => "Stripe" },
+          { label: "Amount", render: ({ amount }) => formatPrice(amount) },
+          {
+            label: "Status",
+            render: ({ status }) => <StatusChip status={status} />,
+          },
+          {
+            label: "Confirmed",
+            render: ({ validatedAt }) => (
+              <span className="whitespace-nowrap">
+                {formatLocalDate(validatedAt)}
+              </span>
+            ),
+          },
+          {
+            label: "Actions",
+            render: ({ id, transactionId }) => (
+              <Button
+                size="sm"
+                variant="outline"
+                aria-label={`View payment ${transactionId}`}
+                onPress={() => setSelectedId(id)}
+              >
+                View
+              </Button>
+            ),
+          },
+        ]}
+      />
+
+      {selectedId && (
+        <PaymentDialog
+          paymentId={selectedId}
+          onClose={() => setSelectedId(undefined)}
+        />
+      )}
+    </>
+  );
+}
