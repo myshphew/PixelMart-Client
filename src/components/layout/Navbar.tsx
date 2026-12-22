@@ -1,9 +1,8 @@
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
-import { mainNav } from "@/lib/navigation";
 import { AccountActions } from "./AccountActions";
 import { MobileMenu } from "./MobileMenu";
-import { NavLink } from "./NavLink";
+import { NavList } from "./NavList";
 
 export function Navbar() {
   return (
@@ -12,13 +11,7 @@ export function Navbar() {
         <Logo />
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-8">
-            {mainNav.map((item) => (
-              <li key={item.href}>
-                <NavLink item={item} />
-              </li>
-            ))}
-          </ul>
+          <NavList className="flex items-center gap-8" />
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">

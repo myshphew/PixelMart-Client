@@ -1,9 +1,7 @@
 const BASE = "https://pixelmart.invalid";
 
-/**
- * TODO: send people to their own dashboard once dashboards exist.
- */
-const DEFAULT_PATH = "/";
+/** Sends each person on to the dashboard for their role. */
+export const DEFAULT_PATH = "/dashboard";
 
 /**
  * Returns the path only if it stays on this site. Otherwise a crafted login

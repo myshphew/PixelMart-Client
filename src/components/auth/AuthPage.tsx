@@ -1,7 +1,7 @@
 import { Skeleton } from "@heroui/react";
 import { redirect } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
-import { getSafeRedirect } from "@/lib/safe-redirect";
+import { DEFAULT_PATH, getSafeRedirect } from "@/lib/safe-redirect";
 import { getSession } from "@/lib/session";
 import { AuthShell } from "./AuthShell";
 
@@ -56,7 +56,9 @@ async function AuthContent({ page, searchParams, renderForm }: AuthPageProps) {
 
   const { title, description, switchTo, otherPath } = pages[page];
   const query =
-    redirectTo === "/" ? "" : `?redirect=${encodeURIComponent(redirectTo)}`;
+    redirectTo === DEFAULT_PATH
+      ? ""
+      : `?redirect=${encodeURIComponent(redirectTo)}`;
 
   return (
     <AuthShell
