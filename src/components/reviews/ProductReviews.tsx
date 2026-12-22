@@ -23,7 +23,7 @@ export async function ProductReviews({
 }: ProductReviewsProps) {
   const reviews = await getProductReviews(productId, requestedPage);
 
-  if (reviews.total === 0) {
+  if (!reviews || reviews.total === 0) {
     return (
       <EmptyState
         title="No reviews yet."

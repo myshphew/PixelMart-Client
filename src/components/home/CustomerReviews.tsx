@@ -29,7 +29,16 @@ export function CustomerReviews() {
 }
 
 async function Reviews() {
-  const reviews = await getLatestReviews();
+  const reviews = await getLatestReviews().catch(() => null);
+
+  if (!reviews) {
+    return (
+      <EmptyState
+        title="We couldn’t load this."
+        description="This is usually temporary. Please try again soon."
+      />
+    );
+  }
 
   if (reviews.length === 0) {
     return (

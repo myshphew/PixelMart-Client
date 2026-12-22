@@ -79,7 +79,7 @@ async function Products({
 }: { seller: SellerProfile } & Pick<Props, "searchParams">) {
   const requestedPage = Math.floor(Number((await searchParams).page));
   const { items, total, page, totalPages } = await getSellerProducts(
-    seller,
+    seller.id,
     requestedPage >= 1 ? requestedPage : 1,
   );
 

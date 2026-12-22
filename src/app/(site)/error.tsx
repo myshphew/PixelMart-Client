@@ -5,11 +5,11 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { EmptyState } from "@/components/ui/EmptyState";
 
-export default function ProductsError({ retry }: { retry: () => void }) {
+export default function SiteError({ retry }: { retry: () => void }) {
   return (
     <Container className="py-16 sm:py-24">
       <EmptyState
-        title="We couldn’t load the products."
+        title="We couldn’t load this page."
         description="This is usually temporary. Please try again."
         action={
           <div className="flex flex-wrap justify-center gap-3">

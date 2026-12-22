@@ -27,7 +27,16 @@ export function FeaturedCreators() {
 }
 
 async function Creators() {
-  const sellers = await getFeaturedSellers();
+  const sellers = await getFeaturedSellers().catch(() => null);
+
+  if (!sellers) {
+    return (
+      <EmptyState
+        title="We couldn’t load this."
+        description="This is usually temporary. Please try again soon."
+      />
+    );
+  }
 
   if (sellers.length === 0) {
     return (
