@@ -3,6 +3,7 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { authClient } from "@/lib/auth-client";
 import { BuyerButtons } from "./BuyerButtons";
+import { DownloadNote } from "./DownloadNote";
 
 /** Guests go to login and come back. Sellers and admins can't buy. */
 export function PurchaseButtons({
@@ -42,13 +43,5 @@ export function PurchaseButtons({
       </ButtonLink>
       <DownloadNote />
     </div>
-  );
-}
-
-export function DownloadNote() {
-  return (
-    <p className="text-sm text-pretty text-muted">
-      Your download unlocks as soon as the payment is confirmed.
-    </p>
   );
 }

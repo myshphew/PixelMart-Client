@@ -6,6 +6,7 @@ import { ProductCard } from "@/components/products/ProductCard";
 import { ProductGridSkeleton } from "@/components/products/ProductGrid";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { useCartChange } from "@/hooks/useCart";
 import { useWishlist } from "@/hooks/useWishlist";
 import { api } from "@/lib/api";
 import type { ProductSummary } from "@/types/product";
@@ -16,6 +17,7 @@ export function WishlistItems() {
     queryFn: () => api<ProductSummary[]>("/wishlist"),
   });
   const wishlist = useWishlist();
+  const cartChange = useCartChange();
 
   if (!data) {
     if (!error) return <ProductGridSkeleton count={3} />;
@@ -45,17 +47,29 @@ export function WishlistItems() {
           <div className="flex-1">
             <ProductCard product={product} />
           </div>
-          <Button
-            variant="outline"
-            fullWidth
-            aria-label={`Remove ${product.name} from your wishlist`}
-            isDisabled={wishlist.isPending}
-            onPress={() =>
-              wishlist.mutate({ productId: product.id, isSaved: false })
-            }
-          >
-            Remove
-          </Button>
+          <div className="grid grid-cols-2 gap-2">
+            <Button
+              fullWidth
+              aria-label={`Add ${product.name} to your cart`}
+              isDisabled={cartChange.isPending}
+              onPress={() =>
+                cartChange.mutate({ productId: product.id, isInCart: true })
+              }
+            >
+              Add to cart
+            </Button>
+            <Button
+              variant="outline"
+              fullWidth
+              aria-label={`Remove ${product.name} from your wishlist`}
+              isDisabled={wishlist.isPending}
+              onPress={() =>
+                wishlist.mutate({ productId: product.id, isSaved: false })
+              }
+            >
+              Remove
+            </Button>
+          </div>
         </li>
       ))}
     </ul>
