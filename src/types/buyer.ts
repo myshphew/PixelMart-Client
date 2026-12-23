@@ -1,3 +1,4 @@
+import type { OrderRow } from "./order";
 import type { OwnReview } from "./review";
 
 /** GET /products/:id/buyer-state */
@@ -7,4 +8,24 @@ export type BuyerState = {
   /** The order they bought it in. */
   orderId: string | null;
   review: OwnReview | null;
+};
+
+export type RecentDownload = {
+  orderId: string;
+  productId: string;
+  name: string;
+  downloadedAt: string;
+};
+
+/** GET /stats/buyer. Totals only count paid orders. */
+export type BuyerStatsData = {
+  purchases: number;
+  /** Cents. */
+  spent: number;
+  /** Different products they can download. */
+  products: number;
+  reviews: number;
+  /** In every status, newest first. */
+  recentOrders: OrderRow[];
+  recentDownloads: RecentDownload[];
 };

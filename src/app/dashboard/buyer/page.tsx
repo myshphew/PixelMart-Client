@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BuyerOverview } from "@/components/buyer/BuyerOverview";
 import { DashboardPage } from "@/components/dashboard/DashboardPage";
-import { OrdersTable } from "@/components/orders/OrdersTable";
 
 export const metadata: Metadata = { title: "Your dashboard" };
 
-/** TODO: add totals and recent downloads once GET /stats/buyer exists. */
 export default function BuyerOverviewPage() {
   return (
     <DashboardPage role="buyer" title="Overview">
-      <h2 className="mb-4 text-xl font-bold">Your purchases</h2>
-      <OrdersTable basePath="/dashboard/buyer/purchases" />
+      <BuyerOverview />
       <p className="mt-6 text-muted">
         Do you make digital products?{" "}
         <Link

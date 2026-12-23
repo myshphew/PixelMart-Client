@@ -1,7 +1,7 @@
 "use client";
 
 import { Button, toast } from "@heroui/react";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Download } from "lucide-react";
 import type { ComponentProps } from "react";
 import { api } from "@/lib/api";
@@ -19,6 +19,7 @@ export function DownloadButton({
   productName,
   ...buttonProps
 }: DownloadButtonProps) {
+  const queryClient = useQueryClient();
   const download = useMutation({
     mutationFn: () =>
       api<{ url: string }>(
@@ -26,7 +27,10 @@ export function DownloadButton({
         { method: "POST" },
       ),
     // The link is sent as a file, so this page stays open.
-    onSuccess: ({ url }) => window.location.assign(url),
+    onSuccess: ({ url }) => {
+      window.location.assign(url);
+      return queryClient.invalidateQueries({ queryKey: ["buyer", "stats"] });
+    },
     onError: (error) => toast.danger(error.message),
   });
 
