@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@heroui/react";
+import Link from "next/link";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { useLogout } from "@/hooks/useLogout";
 import { authClient } from "@/lib/auth-client";
@@ -23,9 +24,15 @@ export function AccountActions({
   if (session) {
     return (
       <>
-        <span className="max-w-40 truncate px-2 text-sm font-semibold">
+        <Link
+          href="/profile"
+          title="Your profile"
+          onClick={onNavigate}
+          className="max-w-40 truncate rounded-sm px-2 py-2 text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus"
+        >
+          <span className="sr-only">Your profile: </span>
           {session.user.name}
-        </span>
+        </Link>
         <ButtonLink
           {...layout}
           href="/dashboard"
