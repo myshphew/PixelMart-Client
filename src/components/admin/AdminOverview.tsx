@@ -3,14 +3,17 @@
 import { Button, Skeleton } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
 import { ChartCard } from "@/components/dashboard/ChartCard";
-import { CategoryChart, TrendChart } from "@/components/dashboard/charts";
+import {
+  CategoryChart,
+  MonthlyBarChart,
+  TrendChart,
+} from "@/components/dashboard/charts";
 import { StatCard } from "@/components/dashboard/StatCard";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api } from "@/lib/api";
-import { formatMonth } from "@/lib/format";
+import { formatMonth, formatPrice } from "@/lib/format";
 import type { AdminStatsData } from "@/types/account";
 
-/** TODO: add orders, revenue and monthly sales once checkout exists. */
 export function AdminOverview() {
   const { data, error, refetch } = useQuery({
     queryKey: ["admin", "stats"],
@@ -34,6 +37,14 @@ export function AdminOverview() {
     label: formatMonth(month),
     value: count,
   }));
+  const sales = data.monthlySales.map(({ month, count }) => ({
+    label: formatMonth(month),
+    value: count,
+  }));
+  const revenue = data.monthlySales.map(({ month, revenue }) => ({
+    label: formatMonth(month),
+    value: revenue,
+  }));
   const perCategory = data.productsByCategory.map(({ category, count }) => ({
     label: category,
     value: count,
@@ -41,7 +52,7 @@ export function AdminOverview() {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Applications to review"
           value={data.pendingApplications}
@@ -52,6 +63,16 @@ export function AdminOverview() {
           value={data.pendingProducts}
           href={products}
         />
+        <StatCard
+          label="Orders"
+          value={data.orders}
+          href="/dashboard/admin/orders"
+        />
+        <StatCard
+          label="Gross revenue"
+          value={formatPrice(data.revenue)}
+          href="/dashboard/admin/payments"
+        />
         <StatCard label="All products" value={data.products} href={products} />
         <StatCard label="All users" value={data.users} href={users} />
         <StatCard label="Buyers" value={data.buyers} href={users} />
@@ -59,6 +80,26 @@ export function AdminOverview() {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-2">
+        <ChartCard
+          title="Paid orders"
+          description="Per month, last 12 months"
+          columns={["Month", "Paid orders"]}
+          rows={sales.map(({ label, value }) => [label, value])}
+          isEmpty={sales.every(({ value }) => value === 0)}
+          emptyText="No paid orders in the last 12 months"
+        >
+          <MonthlyBarChart data={sales} unit="Paid orders" />
+        </ChartCard>
+        <ChartCard
+          title="Gross revenue"
+          description="Per month, before sellers get their 90%"
+          columns={["Month", "Gross revenue"]}
+          rows={revenue.map(({ label, value }) => [label, formatPrice(value)])}
+          isEmpty={revenue.every(({ value }) => value === 0)}
+          emptyText="No revenue in the last 12 months"
+        >
+          <TrendChart data={revenue} unit="Gross revenue" format={formatPrice} />
+        </ChartCard>
         <ChartCard
           title="New accounts"
           description="Per month, last 12 months"

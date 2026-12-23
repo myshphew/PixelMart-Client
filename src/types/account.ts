@@ -64,6 +64,12 @@ export type AdminStatsData = {
   products: number;
   pendingProducts: number;
   pendingApplications: number;
+  /** In every status. */
+  orders: number;
+  /** Confirmed payments in cents, before sellers get their share. */
+  revenue: number;
+  /** Confirmed payments, last 12 months, oldest first. Revenue is cents. */
+  monthlySales: { month: string; count: number; revenue: number }[];
   /** The last 12 months, oldest first. Months look like "2026-12". */
   registrations: { month: string; count: number }[];
   productsByCategory: { category: string; count: number }[];
