@@ -6,12 +6,13 @@ import {
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Reveal } from "@/components/ui/Reveal";
-import type { Recommendation } from "@/types/recommendation";
+import type { Recommendations } from "@/types/recommendation";
 
 type AiFinderResultsProps = {
   need: string;
   status: "idle" | "pending" | "error" | "success";
-  recommendations: Recommendation[];
+  result?: Recommendations;
+  errorMessage?: string;
   onRetry: (need: string) => void;
 };
 
@@ -31,7 +32,8 @@ export function AiFinderResults(props: AiFinderResultsProps) {
 function ResultsContent({
   need,
   status,
-  recommendations,
+  result,
+  errorMessage,
   onRetry,
 }: AiFinderResultsProps) {
   const searchHref = `/products?search=${encodeURIComponent(need)}`;
@@ -42,7 +44,7 @@ function ResultsContent({
     return (
       <EmptyState
         title="The AI finder didn’t respond."
-        description="Try again, or search the marketplace with the same words."
+        description={errorMessage}
         action={
           <div className="flex flex-wrap justify-center gap-3">
             <Button onPress={() => onRetry(need)}>Try again</Button>
@@ -55,7 +57,9 @@ function ResultsContent({
     );
   }
 
-  if (recommendations.length === 0) {
+  const { isAi = true, items = [] } = result ?? {};
+
+  if (items.length === 0) {
     return (
       <EmptyState
         title="Nothing fits that description yet."
@@ -72,16 +76,21 @@ function ResultsContent({
   return (
     <>
       <h3 className="mb-5 text-xl font-bold tracking-[-0.015em] wrap-anywhere">
-        {recommendations.length === 1
-          ? "1 product"
-          : `${recommendations.length} products`}{" "}
-        for “{need}”
+        {items.length === 1 ? "1 product" : `${items.length} products`} for “
+        {need}”
       </h3>
+      {!isAi && (
+        <p className="-mt-3 mb-5 text-pretty text-muted">
+          The AI isn’t available right now, so these match your words.
+        </p>
+      )}
       <Reveal key={need}>
         <ProductGrid
-          products={recommendations.map(({ product }) => product)}
+          products={items.map(({ product }) => product)}
           reasons={Object.fromEntries(
-            recommendations.map(({ product, reason }) => [product.id, reason]),
+            items.flatMap(({ product, reason }) =>
+              reason ? [[product.id, reason]] : [],
+            ),
           )}
         />
       </Reveal>
