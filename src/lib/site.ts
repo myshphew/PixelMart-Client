@@ -7,7 +7,7 @@ export const contact = {
   location: "Your address here",
 };
 
-/** TODO: link these to PixelMart's own profiles. */
+/** Each site's home page, as PixelMart has no profiles of its own yet. */
 export const socialLinks = {
   x: "https://x.com",
   instagram: "https://www.instagram.com",
