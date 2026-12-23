@@ -68,10 +68,10 @@ export function UsersTable() {
               <Button
                 size="sm"
                 variant="outline"
-                aria-label={`Manage ${user.name}`}
+                aria-label={`View details of ${user.name}`}
                 onPress={() => setSelected(user)}
               >
-                Manage
+                View details
               </Button>
             ),
           },

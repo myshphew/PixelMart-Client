@@ -1,15 +1,16 @@
 import type { Buyer } from "./order";
 
-/** A row of GET /payments (admin). Only confirmed payments are saved. */
+/** A row of GET /payments (admin) */
 export type PaymentRow = {
   id: string;
+  /** A failed payment has the ID of its payment page instead. */
   transactionId: string;
   orderId: string;
   buyer: Buyer;
   gateway: "stripe";
   /** Cents. */
   amount: number;
-  status: "paid";
+  status: "paid" | "failed";
   validatedAt: string;
 };
 

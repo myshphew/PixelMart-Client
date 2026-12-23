@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
+import { NavList } from "@/components/layout/NavList";
 import { Logo } from "@/components/ui/Logo";
 import { roleLabels, type Role } from "@/lib/roles";
 import { DashboardFooter } from "./DashboardFooter";
 import { DashboardMenu } from "./DashboardMenu";
 import { DashboardNav } from "./DashboardNav";
+import { DashboardProfile } from "./DashboardProfile";
 
 type DashboardShellProps = { role: Role; children: ReactNode };
 
@@ -22,13 +24,23 @@ export function DashboardShell({ role, children }: DashboardShellProps) {
         </div>
         <DashboardFooter />
       </aside>
-      <header className="sticky top-0 z-40 flex h-18 items-center justify-between border-b border-border bg-background px-5 sm:px-8 lg:hidden">
-        <Logo />
-        <DashboardMenu role={role} />
-      </header>
-      <main id="main" className="min-w-0 flex-1 px-5 py-8 sm:px-8 lg:px-12 lg:py-10">
-        <div className="mx-auto max-w-6xl">{children}</div>
-      </main>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-40 flex h-18 items-center justify-between gap-4 border-b border-border bg-background px-5 sm:px-8">
+          <div className="lg:hidden">
+            <Logo />
+          </div>
+          <nav aria-label="Main" className="hidden lg:block">
+            <NavList className="flex items-center gap-8" />
+          </nav>
+          <div className="flex items-center gap-2">
+            <DashboardProfile role={role} />
+            <DashboardMenu role={role} />
+          </div>
+        </header>
+        <main id="main" className="flex-1 px-5 py-8 sm:px-8 lg:py-10">
+          {children}
+        </main>
+      </div>
     </div>
   );
 }

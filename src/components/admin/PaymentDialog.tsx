@@ -27,19 +27,24 @@ export function PaymentDialog({ paymentId, onClose }: PaymentDialogProps) {
           </div>
           <Facts
             facts={[
-              ["Amount check", describeAmount(payment)],
+              [
+                "Result",
+                payment.status === "paid"
+                  ? describeAmount(payment)
+                  : "The payment page closed before the buyer paid",
+              ],
               [
                 "Confirmed by",
                 payment.eventId
                   ? "A signed message from Stripe"
-                  : "Asking Stripe directly, as no message had arrived",
+                  : "Asking Stripe directly",
               ],
-              ["Confirmed", formatLocalDateTime(payment.validatedAt)],
+              ["Validated", formatLocalDateTime(payment.validatedAt)],
               ["Order", formatOrderId(payment.orderId)],
               ["Buyer", payment.buyer.name],
               ["Email", payment.buyer.email],
               ["Currency", payment.currency.toUpperCase()],
-              ["Transaction ID", payment.transactionId],
+              ["Transaction ID", payment.status === "paid" && payment.transactionId],
               ["Stripe checkout ID", payment.sessionId],
               ["Stripe event ID", payment.eventId],
             ]}
@@ -53,6 +58,6 @@ export function PaymentDialog({ paymentId, onClose }: PaymentDialogProps) {
 function describeAmount({ amount, orderTotal }: PaymentDetails) {
   if (orderTotal === null) return "The order no longer exists";
   return amount === orderTotal
-    ? "Matches the order total"
-    : `Doesn’t match the order total of ${formatPrice(orderTotal)}`;
+    ? "Paid, and matches the order total"
+    : `Paid, but doesn’t match the order total of ${formatPrice(orderTotal)}`;
 }
