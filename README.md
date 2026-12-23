@@ -10,6 +10,9 @@ away.
 This repository is the web app, built with Next.js. The API lives in
 [PixelMart-Server](https://github.com/myshphew/PixelMart-Server).
 
+**Live site:** https://pixelmart-myshphew.vercel.app<br>
+**Live API:** https://pixelmart-backend-myshphew.vercel.app
+
 ![The PixelMart home page](docs/screenshots/home.jpg)
 
 ## Features
