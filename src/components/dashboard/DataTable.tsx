@@ -20,6 +20,14 @@ type DataTableProps<T> = {
   onPageChange: (page: number) => void;
 };
 
+/**
+ * This column stays in view when the table is wider than the screen. Not on
+ * phones, where it would cover most of the table. The extra pixel hides a gap
+ * browsers can leave at the edge.
+ */
+const ACTIONS = "Actions";
+const pinned = "sm:sticky sm:-end-px sm:z-10 sm:border-s sm:border-separator";
+
 /** A paginated table with its loading, error and empty states. */
 export function DataTable<T extends object>({
   label,
@@ -53,7 +61,15 @@ export function DataTable<T extends object>({
           <Table.Content aria-label={label} className="min-w-2xl">
             <Table.Header>
               {columns.map((column, index) => (
-                <Table.Column key={column.label} isRowHeader={index === 0}>
+                <Table.Column
+                  key={column.label}
+                  isRowHeader={index === 0}
+                  className={
+                    column.label === ACTIONS
+                      ? `${pinned} bg-surface-secondary`
+                      : undefined
+                  }
+                >
                   {column.label}
                 </Table.Column>
               ))}
@@ -62,7 +78,14 @@ export function DataTable<T extends object>({
               {data.items.map((row) => (
                 <Table.Row key={getId(row)} id={getId(row)}>
                   {columns.map((column) => (
-                    <Table.Cell key={column.label}>
+                    <Table.Cell
+                      key={column.label}
+                      className={
+                        column.label === ACTIONS
+                          ? `${pinned} bg-surface!`
+                          : undefined
+                      }
+                    >
                       {column.render(row)}
                     </Table.Cell>
                   ))}
