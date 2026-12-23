@@ -26,6 +26,16 @@ export type UserRow = {
   createdAt: string;
 };
 
+/** GET /users/:id (admin) */
+export type UserDetails = Profile & {
+  createdAt: string;
+  /** Null for people who never applied to sell. */
+  applicationStatus: ApplicationStatus | null;
+  purchases: number;
+  reviews: number;
+  products: number;
+};
+
 /** A row of the admin's application table. */
 export type ApplicationRow = {
   userId: string;

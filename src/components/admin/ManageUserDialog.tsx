@@ -1,15 +1,18 @@
 "use client";
 
-import { Button, Label, ListBox, Select, toast } from "@heroui/react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Button, Label, ListBox, Select, Skeleton, toast } from "@heroui/react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FormMessage } from "@/components/auth/FormMessage";
+import { StatusChip } from "@/components/dashboard/StatusChip";
 import { api } from "@/lib/api";
+import { formatLocalDate } from "@/lib/format";
 import { authClient } from "@/lib/auth-client";
 import { roleLabels, ROLES, type Role } from "@/lib/roles";
-import type { UserRow } from "@/types/account";
+import type { UserDetails, UserRow } from "@/types/account";
 import { Dialog } from "@/components/ui/Dialog";
+import { Facts } from "./DetailsDialog";
 
 type ManageUserDialogProps = { user: UserRow; onClose: () => void };
 type Change = { role: Role } | { status: UserRow["status"] };
@@ -42,8 +45,8 @@ export function ManageUserDialog({ user, onClose }: ManageUserDialogProps) {
 
   return (
     <Dialog title={user.name} onClose={onClose}>
-      <p className="break-words text-muted">{user.email}</p>
-      <div className="mt-5 space-y-6">
+      <Details user={user} />
+      <div className="mt-6 space-y-6 border-t border-border pt-5">
         {update.error && <FormMessage message={update.error.message} />}
         {isSelf && (
           <p className="text-sm font-semibold">
@@ -108,5 +111,30 @@ export function ManageUserDialog({ user, onClose }: ManageUserDialogProps) {
         </div>
       </div>
     </Dialog>
+  );
+}
+
+function Details({ user }: { user: UserRow }) {
+  const { data, error } = useQuery({
+    queryKey: ["admin", "user", user.id],
+    queryFn: () => api<UserDetails>(`/users/${user.id}`),
+  });
+
+  if (error) return <FormMessage message={error.message} />;
+  if (!data) return <Skeleton className="h-56 rounded-xl" />;
+  return (
+    <Facts
+      facts={[
+        ["Email", data.email],
+        ["Phone", data.phone],
+        ["Store", data.storeName],
+        ["Bio", data.bio],
+        ["Registered", formatLocalDate(data.createdAt)],
+        ["Seller application", data.applicationStatus && <StatusChip status={data.applicationStatus} />],
+        ["Purchases", String(data.purchases)],
+        ["Reviews", String(data.reviews)],
+        ["Products", data.role === "seller" && String(data.products)],
+      ]}
+    />
   );
 }
