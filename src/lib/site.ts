@@ -1,10 +1,10 @@
 import type { NavItem } from "./navigation";
 
-/** TODO: placeholder contact details. Replace before launch. */
+/** Sample details that reach nobody. Replace them before real customers use the site. */
 export const contact = {
   email: "hello@pixelmart.example",
   phone: "+1 (202) 555-0100",
-  location: "Your address here",
+  location: "123 Market Street, Washington, DC 20001",
 };
 
 /** Each site's home page, as PixelMart has no profiles of its own yet. */
