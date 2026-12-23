@@ -147,3 +147,5 @@ The app runs on any host that supports Next.js. Three settings have to agree:
   uses it to verify tokens and to allow browser requests.
 - `NEXT_PUBLIC_API_URL` is read at build time, so rebuild after changing it.
 - Google needs `<BETTER_AUTH_URL>/api/auth/callback/google` as a redirect address.
+
+`vercel.json` runs the app in Mumbai, next to its database. Change it if yours is elsewhere.
