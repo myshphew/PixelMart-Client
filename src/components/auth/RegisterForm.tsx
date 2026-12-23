@@ -9,13 +9,14 @@ import { FormField } from "@/components/ui/FormField";
 import { authClient } from "@/lib/auth-client";
 import { EMAIL_TAKEN, getAuthErrorMessage } from "@/lib/auth-errors";
 import { registerSchema, type RegisterValues } from "@/lib/auth-schemas";
-import { AuthDivider } from "./AuthDivider";
 import { FormMessage } from "./FormMessage";
-import { GoogleButton } from "./GoogleButton";
+import { GoogleLogin } from "./GoogleLogin";
 import { PasswordChecklist } from "./PasswordChecklist";
 import { PasswordField } from "./PasswordField";
 
-export function RegisterForm({ redirectTo }: { redirectTo: string }) {
+type RegisterFormProps = { redirectTo: string; hasGoogle: boolean };
+
+export function RegisterForm({ redirectTo, hasGoogle }: RegisterFormProps) {
   const router = useRouter();
   const [message, setMessage] = useState<string>();
   const { control, handleSubmit, setError, formState } =
@@ -100,11 +101,12 @@ export function RegisterForm({ redirectTo }: { redirectTo: string }) {
           {formState.isSubmitting ? "Creating account…" : "Create account"}
         </Button>
       </form>
-      <AuthDivider />
-      <GoogleButton
-        redirectTo={redirectTo}
-        onError={(error) => setMessage(getAuthErrorMessage(error))}
-      />
+      {hasGoogle && (
+        <GoogleLogin
+          redirectTo={redirectTo}
+          onError={(error) => setMessage(getAuthErrorMessage(error))}
+        />
+      )}
     </>
   );
 }

@@ -9,18 +9,18 @@ import { FormField } from "@/components/ui/FormField";
 import { authClient } from "@/lib/auth-client";
 import { getAuthErrorMessage } from "@/lib/auth-errors";
 import { loginSchema, type LoginValues } from "@/lib/auth-schemas";
-import { AuthDivider } from "./AuthDivider";
 import { FormMessage } from "./FormMessage";
-import { GoogleButton } from "./GoogleButton";
+import { GoogleLogin } from "./GoogleLogin";
 import { PasswordField } from "./PasswordField";
 
 type LoginFormProps = {
   redirectTo: string;
+  hasGoogle: boolean;
   /** Set when Google sends someone back with a problem. */
   errorCode?: string;
 };
 
-export function LoginForm({ redirectTo, errorCode }: LoginFormProps) {
+export function LoginForm({ redirectTo, hasGoogle, errorCode }: LoginFormProps) {
   const router = useRouter();
   const [message, setMessage] = useState(
     errorCode && getAuthErrorMessage({ code: errorCode }),
@@ -73,11 +73,12 @@ export function LoginForm({ redirectTo, errorCode }: LoginFormProps) {
           {formState.isSubmitting ? "Logging in…" : "Log in"}
         </Button>
       </form>
-      <AuthDivider />
-      <GoogleButton
-        redirectTo={redirectTo}
-        onError={(error) => setMessage(getAuthErrorMessage(error))}
-      />
+      {hasGoogle && (
+        <GoogleLogin
+          redirectTo={redirectTo}
+          onError={(error) => setMessage(getAuthErrorMessage(error))}
+        />
+      )}
     </>
   );
 }

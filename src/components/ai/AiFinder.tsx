@@ -30,7 +30,8 @@ export function AiFinder() {
         <AiFinderResults
           need={finder.variables ?? ""}
           status={finder.status}
-          recommendations={finder.data ?? []}
+          result={finder.data}
+          errorMessage={finder.error?.message}
           onRetry={finder.mutate}
         />
       </div>
