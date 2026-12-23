@@ -5,14 +5,18 @@ import { getCategories } from "@/lib/categories";
 
 export const metadata: Metadata = { title: "Add a product" };
 
-export default async function AddProductPage() {
+export default function AddProductPage() {
   return (
     <DashboardPage
       role="seller"
       title="Add a product"
       description="We review every product before it goes on sale."
     >
-      <AddProduct categories={await getCategories()} />
+      <Form />
     </DashboardPage>
   );
+}
+
+async function Form() {
+  return <AddProduct categories={await getCategories()} />;
 }
