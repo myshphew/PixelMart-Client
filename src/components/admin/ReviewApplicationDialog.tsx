@@ -6,7 +6,7 @@ import { FormMessage } from "@/components/auth/FormMessage";
 import { api } from "@/lib/api";
 import type { ApplicationRow } from "@/types/account";
 import { Dialog } from "@/components/ui/Dialog";
-import { RejectForm } from "./RejectForm";
+import { ReasonForm } from "./ReasonForm";
 
 type Review = { status: "approved" } | { status: "rejected"; reason: string };
 type ReviewDialogProps = { row: ApplicationRow; onClose: () => void };
@@ -77,9 +77,9 @@ export function ReviewApplicationDialog({ row, onClose }: ReviewDialogProps) {
           >
             Approve and make seller
           </Button>
-          <RejectForm
+          <ReasonForm
             isDisabled={review.isPending}
-            onReject={(reason) => review.mutate({ status: "rejected", reason })}
+            onSubmit={(reason) => review.mutate({ status: "rejected", reason })}
           />
         </div>
       )}

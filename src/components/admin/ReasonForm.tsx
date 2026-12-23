@@ -6,12 +6,20 @@ import { useForm } from "react-hook-form";
 import { FormField } from "@/components/ui/FormField";
 import { reasonSchema } from "./reason-schema";
 
-type RejectFormProps = {
+type ReasonFormProps = {
+  label?: string;
+  submitLabel?: string;
   isDisabled: boolean;
-  onReject: (reason: string) => void;
+  onSubmit: (reason: string) => void;
 };
 
-export function RejectForm({ isDisabled, onReject }: RejectFormProps) {
+/** For rejecting or removing something, which always needs a reason. */
+export function ReasonForm({
+  label = "Reason for rejection",
+  submitLabel = "Reject",
+  isDisabled,
+  onSubmit,
+}: ReasonFormProps) {
   const { control, handleSubmit } = useForm({
     resolver: zodResolver(reasonSchema),
     defaultValues: { reason: "" },
@@ -20,17 +28,12 @@ export function RejectForm({ isDisabled, onReject }: RejectFormProps) {
   return (
     <form
       noValidate
-      onSubmit={handleSubmit(({ reason }) => onReject(reason))}
+      onSubmit={handleSubmit(({ reason }) => onSubmit(reason))}
       className="space-y-3"
     >
-      <FormField
-        control={control}
-        name="reason"
-        label="Reason for rejection"
-        isMultiline
-      />
+      <FormField control={control} name="reason" label={label} isMultiline />
       <Button type="submit" variant="danger" fullWidth isDisabled={isDisabled}>
-        Reject
+        {submitLabel}
       </Button>
     </form>
   );

@@ -1,3 +1,5 @@
+import type { Buyer } from "./order";
+
 /** A review on its product's page. */
 export type ProductReview = {
   id: string;
@@ -55,4 +57,15 @@ export type ProductToReview = {
   thumbnail: string;
   sellerName: string;
   purchasedAt: string;
+};
+
+export type ReviewStatus = "published" | "removed";
+
+/** A row of GET /reviews (admin) */
+export type AdminReviewRow = OwnReview & {
+  reviewer: Buyer;
+  productName: string;
+  createdAt: string;
+  /** Set when an admin removed the review. */
+  removalReason: string | null;
 };

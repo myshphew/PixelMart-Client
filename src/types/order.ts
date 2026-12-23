@@ -71,3 +71,24 @@ export type OrderDetails = OrderTotals & {
   paidAt: string | null;
   createdAt: string;
 };
+
+/** Null email when the account was deleted. */
+export type Buyer = { name: string; email: string | null };
+
+/** A row of GET /orders (admin) */
+export type AdminOrderRow = Omit<OrderRow, "orderStatus"> & { buyer: Buyer };
+
+/** GET /orders/:id (admin) */
+export type AdminOrder = OrderTotals &
+  Pick<
+    OrderDetails,
+    "id" | "paymentStatus" | "transactionId" | "paidAt" | "createdAt"
+  > & {
+    buyer: Buyer;
+    items: (Omit<OrderItem, "fileType" | "fileSize" | "review"> & {
+      commission: number;
+      sellerNet: number;
+      /** Up to 50: older downloads aren't kept. */
+      downloadCount: number;
+    })[];
+  };
