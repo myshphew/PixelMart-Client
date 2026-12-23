@@ -9,7 +9,7 @@ export default function AdminPaymentsPage() {
     <DashboardPage
       role="admin"
       title="Payments"
-      description="Payments Stripe confirmed. Unpaid and failed attempts are under Orders."
+      description="Every payment Stripe confirmed or closed. Orders still waiting for payment are under Orders."
     >
       <PaymentsTable />
     </DashboardPage>

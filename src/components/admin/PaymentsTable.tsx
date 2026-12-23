@@ -4,6 +4,7 @@ import { Button } from "@heroui/react";
 import { useState } from "react";
 import { BuyerCell } from "@/components/dashboard/BuyerCell";
 import { DataTable } from "@/components/dashboard/DataTable";
+import { FilterSelect } from "@/components/dashboard/FilterSelect";
 import { SearchBox } from "@/components/dashboard/SearchBox";
 import { StatusChip } from "@/components/dashboard/StatusChip";
 import { usePagedList } from "@/hooks/usePagedList";
@@ -20,11 +21,20 @@ export function PaymentsTable() {
 
   return (
     <>
-      <div className="mb-6">
+      <div className="mb-6 flex flex-wrap items-end gap-4">
         <SearchBox
           label="Search payments by transaction ID"
           placeholder="Transaction ID, then Enter"
           onSearch={(value) => setFilter("search", value)}
+        />
+        <FilterSelect
+          label="Status"
+          value={filters.status}
+          onChange={(status) => setFilter("status", status)}
+          options={[
+            { value: "paid", label: "Paid" },
+            { value: "failed", label: "Failed" },
+          ]}
         />
       </div>
 
@@ -32,7 +42,9 @@ export function PaymentsTable() {
         label="Payments"
         query={query}
         getId={({ id }) => id}
-        emptyTitle={filters.search ? "No payments match" : "No payments yet"}
+        emptyTitle={
+          filters.search || filters.status ? "No payments match" : "No payments yet"
+        }
         onPageChange={setPage}
         columns={[
           {
@@ -58,7 +70,7 @@ export function PaymentsTable() {
             render: ({ status }) => <StatusChip status={status} />,
           },
           {
-            label: "Confirmed",
+            label: "Validated",
             render: ({ validatedAt }) => (
               <span className="whitespace-nowrap">
                 {formatLocalDate(validatedAt)}
