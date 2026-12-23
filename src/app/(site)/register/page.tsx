@@ -9,7 +9,9 @@ export default function RegisterPage({ searchParams }: PageProps<"/register">) {
     <AuthPage
       page="register"
       searchParams={searchParams}
-      renderForm={({ redirectTo }) => <RegisterForm redirectTo={redirectTo} />}
+      renderForm={({ redirectTo, hasGoogle }) => (
+        <RegisterForm redirectTo={redirectTo} hasGoogle={hasGoogle} />
+      )}
     />
   );
 }

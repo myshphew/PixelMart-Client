@@ -1,6 +1,7 @@
 import { Skeleton } from "@heroui/react";
 import { redirect } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
+import { isGoogleReady } from "@/lib/auth";
 import { DEFAULT_PATH, getSafeRedirect } from "@/lib/safe-redirect";
 import { getSession } from "@/lib/session";
 import { AuthShell } from "./AuthShell";
@@ -25,7 +26,11 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 type AuthPageProps = {
   page: keyof typeof pages;
   searchParams: SearchParams;
-  renderForm: (props: { redirectTo: string; errorCode?: string }) => ReactNode;
+  renderForm: (props: {
+    redirectTo: string;
+    hasGoogle: boolean;
+    errorCode?: string;
+  }) => ReactNode;
 };
 
 /** Sends signed-in visitors away, and remembers where guests were going. */
@@ -68,6 +73,7 @@ async function AuthContent({ page, searchParams, renderForm }: AuthPageProps) {
     >
       {renderForm({
         redirectTo,
+        hasGoogle: isGoogleReady,
         errorCode: typeof error === "string" ? error : undefined,
       })}
     </AuthShell>
