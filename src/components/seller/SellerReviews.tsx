@@ -33,7 +33,7 @@ export function SellerReviews() {
           value={filters.productId}
           onChange={(id) => setFilter("productId", id)}
           options={products.map(({ id, name }) => ({ value: id, label: name }))}
-          className="w-full sm:w-72"
+          className="sm:w-72"
         />
         <FilterSelect
           label="Rating"
