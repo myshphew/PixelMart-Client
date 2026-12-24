@@ -46,14 +46,24 @@ export function SalesTable() {
             <span className="whitespace-nowrap">{formatLocalDate(paidAt)}</span>
           ),
         },
-        { label: "Quantity", render: ({ quantity }) => quantity },
-        { label: "Gross sale", render: ({ gross }) => formatPrice(gross) },
+        {
+          label: "Quantity",
+          isNumber: true,
+          render: ({ quantity }) => quantity,
+        },
+        {
+          label: "Gross sale",
+          isNumber: true,
+          render: ({ gross }) => formatPrice(gross),
+        },
         {
           label: "Commission",
+          isNumber: true,
           render: ({ commission }) => formatPrice(commission),
         },
         {
           label: "Net earnings",
+          isNumber: true,
           render: ({ net }) => (
             <span className="font-semibold">{formatPrice(net)}</span>
           ),

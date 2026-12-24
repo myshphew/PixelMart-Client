@@ -43,6 +43,7 @@ export function AdminOrdersTable() {
         label="Orders"
         query={query}
         getId={({ id }) => id}
+        onOpen={({ id }) => setSelectedId(id)}
         emptyTitle={
           filters.search || filters.status ? "No orders match" : "No orders yet"
         }
@@ -67,7 +68,11 @@ export function AdminOrdersTable() {
               </span>
             ),
           },
-          { label: "Total", render: ({ total }) => formatPrice(total) },
+          {
+            label: "Total",
+            isNumber: true,
+            render: ({ total }) => formatPrice(total),
+          },
           {
             label: "Status",
             render: ({ paymentStatus }) => (

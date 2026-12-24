@@ -53,6 +53,7 @@ export function SellerProductsTable() {
         label="Your products"
         query={query}
         getId={(product) => product.id}
+        getHref={({ id }) => `${BASE}/${id}`}
         emptyTitle={isFiltered ? "No products match" : "No products yet"}
         emptyAction={
           !isFiltered && (
@@ -84,8 +85,16 @@ export function SellerProductsTable() {
             ),
           },
           { label: "Category", render: ({ category }) => category },
-          { label: "Price", render: ({ finalPrice }) => formatPrice(finalPrice) },
-          { label: "Sales", render: ({ totalSales }) => totalSales },
+          {
+            label: "Price",
+            isNumber: true,
+            render: ({ finalPrice }) => formatPrice(finalPrice),
+          },
+          {
+            label: "Sales",
+            isNumber: true,
+            render: ({ totalSales }) => totalSales,
+          },
           {
             label: "Rating",
             render: ({ ratingAverage, ratingCount }) => (

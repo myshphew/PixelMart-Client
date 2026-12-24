@@ -28,14 +28,20 @@ export function EarningsHistory() {
             </span>
           ),
         },
-        { label: "Sales", render: ({ sales }) => sales },
-        { label: "Gross sales", render: ({ gross }) => formatPrice(gross) },
+        { label: "Sales", isNumber: true, render: ({ sales }) => sales },
+        {
+          label: "Gross sales",
+          isNumber: true,
+          render: ({ gross }) => formatPrice(gross),
+        },
         {
           label: "Commission",
+          isNumber: true,
           render: ({ commission }) => formatPrice(commission),
         },
         {
           label: "Net earnings",
+          isNumber: true,
           render: ({ net }) => (
             <span className="font-semibold">{formatPrice(net)}</span>
           ),

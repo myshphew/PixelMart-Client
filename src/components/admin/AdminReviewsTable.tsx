@@ -43,6 +43,7 @@ export function AdminReviewsTable() {
         label="Reviews"
         query={query}
         getId={({ id }) => id}
+        onOpen={setSelected}
         emptyTitle={
           filters.status || filters.rating
             ? "No reviews match"

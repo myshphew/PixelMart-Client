@@ -42,6 +42,7 @@ export function PaymentsTable() {
         label="Payments"
         query={query}
         getId={({ id }) => id}
+        onOpen={({ id }) => setSelectedId(id)}
         emptyTitle={
           filters.search || filters.status ? "No payments match" : "No payments yet"
         }
@@ -50,7 +51,8 @@ export function PaymentsTable() {
           {
             label: "Transaction ID",
             render: ({ transactionId }) => (
-              <span className="block max-w-40 font-semibold wrap-anywhere">
+              // Only a failed payment's longer ID is cut. Its details have it all.
+              <span className="block max-w-60 truncate font-semibold">
                 {transactionId}
               </span>
             ),
@@ -64,7 +66,11 @@ export function PaymentsTable() {
             render: ({ buyer }) => <BuyerCell buyer={buyer} />,
           },
           { label: "Gateway", render: () => "Stripe" },
-          { label: "Amount", render: ({ amount }) => formatPrice(amount) },
+          {
+            label: "Amount",
+            isNumber: true,
+            render: ({ amount }) => formatPrice(amount),
+          },
           {
             label: "Status",
             render: ({ status }) => <StatusChip status={status} />,

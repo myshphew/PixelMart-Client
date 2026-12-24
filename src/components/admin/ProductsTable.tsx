@@ -43,6 +43,7 @@ export function ProductsTable() {
         label="Products"
         query={query}
         getId={(product) => product.id}
+        onOpen={setSelected}
         emptyTitle={
           filters.status === "pending" && !filters.search
             ? "No products to review"
@@ -71,6 +72,7 @@ export function ProductsTable() {
           { label: "Category", render: ({ category }) => category },
           {
             label: "Price",
+            isNumber: true,
             render: ({ finalPrice }) => formatPrice(finalPrice),
           },
           {
@@ -79,7 +81,11 @@ export function ProductsTable() {
           },
           {
             label: "Submitted",
-            render: ({ submittedAt }) => formatLocalDate(submittedAt),
+            render: ({ submittedAt }) => (
+              <span className="whitespace-nowrap">
+                {formatLocalDate(submittedAt)}
+              </span>
+            ),
           },
           {
             label: "Actions",

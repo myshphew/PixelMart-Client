@@ -45,6 +45,7 @@ export function UsersTable() {
         label="Users"
         query={query}
         getId={(user) => user.id}
+        onOpen={setSelected}
         emptyTitle="No users match"
         onPageChange={setPage}
         columns={[
@@ -52,7 +53,12 @@ export function UsersTable() {
             label: "Name",
             render: ({ name }) => <span className="font-semibold">{name}</span>,
           },
-          { label: "Email", render: ({ email }) => email },
+          {
+            label: "Email",
+            render: ({ email }) => (
+              <span className="whitespace-nowrap">{email}</span>
+            ),
+          },
           { label: "Role", render: ({ role }) => roleLabels[role] },
           {
             label: "Status",
@@ -60,7 +66,11 @@ export function UsersTable() {
           },
           {
             label: "Registered",
-            render: ({ createdAt }) => formatLocalDate(createdAt),
+            render: ({ createdAt }) => (
+              <span className="whitespace-nowrap">
+                {formatLocalDate(createdAt)}
+              </span>
+            ),
           },
           {
             label: "Actions",

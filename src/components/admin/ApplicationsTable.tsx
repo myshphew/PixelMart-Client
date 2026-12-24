@@ -35,6 +35,7 @@ export function ApplicationsTable() {
         label="Seller applications"
         query={query}
         getId={(row) => row.userId}
+        onOpen={setSelected}
         emptyTitle={
           filters.status === "pending"
             ? "No applications to review"
@@ -47,14 +48,18 @@ export function ApplicationsTable() {
             render: ({ name, email }) => (
               <>
                 <span className="block font-semibold">{name}</span>
-                <span className="text-muted">{email}</span>
+                <span className="whitespace-nowrap text-muted">{email}</span>
               </>
             ),
           },
           { label: "Store", render: ({ application }) => application.storeName },
           {
             label: "Submitted",
-            render: ({ application }) => formatLocalDate(application.submittedAt),
+            render: ({ application }) => (
+              <span className="whitespace-nowrap">
+                {formatLocalDate(application.submittedAt)}
+              </span>
+            ),
           },
           {
             label: "Status",

@@ -26,6 +26,7 @@ export function OrdersTable({
       label="Purchases"
       query={query}
       getId={(order) => order.id}
+      getHref={({ id }) => `${basePath}/${id}`}
       emptyTitle="No purchases yet"
       emptyAction={emptyAction}
       onPageChange={setPage}
@@ -38,7 +39,11 @@ export function OrdersTable({
         },
         {
           label: "Purchase date",
-          render: ({ createdAt }) => formatLocalDate(createdAt),
+          render: ({ createdAt }) => (
+            <span className="whitespace-nowrap">
+              {formatLocalDate(createdAt)}
+            </span>
+          ),
         },
         {
           label: "Products",
@@ -49,7 +54,11 @@ export function OrdersTable({
             </span>
           ),
         },
-        { label: "Total", render: ({ total }) => formatPrice(total) },
+        {
+          label: "Total",
+          isNumber: true,
+          render: ({ total }) => formatPrice(total),
+        },
         {
           label: "Payment",
           render: ({ paymentStatus }) => <StatusChip status={paymentStatus} />,
