@@ -49,7 +49,7 @@ const questions = [
 
 export default function BecomeSellerPage() {
   return (
-    <Container className="grid gap-12 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+    <Container className="grid gap-12 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-16">
       <div>
         <SectionHeading
           as="h1"
@@ -58,13 +58,33 @@ export default function BecomeSellerPage() {
           description="Apply once, add your products and keep 90% of every sale."
         />
 
-        <div className="mt-8 flex h-24 overflow-hidden rounded-xl font-semibold">
-          <p className="flex w-[90%] flex-col justify-center bg-accent px-5 text-white">
-            <span className="text-3xl font-bold">90%</span> You keep
-          </p>
-          <p className="flex w-[10%] min-w-24 flex-col justify-center bg-sunshine px-4 text-ink">
-            <span className="text-3xl font-bold">10%</span> PixelMart
-          </p>
+        <div className="mt-8">
+          <div className="flex items-end justify-between gap-4 font-semibold">
+            <p>
+              <span className="block text-4xl font-bold tracking-[-0.025em]">
+                90%
+              </span>{" "}
+              You keep
+            </p>
+            <p className="text-end">
+              <span className="block text-4xl font-bold tracking-[-0.025em]">
+                10%
+              </span>{" "}
+              PixelMart keeps
+            </p>
+          </div>
+          {/* Ten equal parts, so the split is always to scale. */}
+          <div
+            aria-hidden
+            className="mt-3 grid grid-cols-10 gap-0.5 overflow-hidden rounded-xl"
+          >
+            {Array.from({ length: 10 }, (_, index) => (
+              <div
+                key={index}
+                className={`aspect-square ${index < 9 ? "bg-accent" : "bg-sunshine"}`}
+              />
+            ))}
+          </div>
         </div>
 
         <ul className="mt-10 space-y-6">
@@ -75,23 +95,11 @@ export default function BecomeSellerPage() {
             </li>
           ))}
         </ul>
-
-        <h2 className="mt-12 text-2xl font-bold tracking-[-0.02em]">
-          Questions
-        </h2>
-        <dl className="mt-5 divide-y divide-border border-y border-border">
-          {questions.map(({ question, answer }) => (
-            <div key={question} className="py-4">
-              <dt className="font-semibold">{question}</dt>
-              <dd className="mt-1 text-pretty text-muted">{answer}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
 
       <section
         aria-labelledby="apply-heading"
-        className="h-fit rounded-xl border border-border bg-surface p-6 sm:p-8"
+        className="h-fit rounded-xl border border-border bg-surface p-6 sm:p-8 lg:row-span-2"
       >
         <h2
           id="apply-heading"
@@ -103,6 +111,18 @@ export default function BecomeSellerPage() {
           <SellerApplicationSection />
         </Suspense>
       </section>
+
+      <div>
+        <h2 className="text-2xl font-bold tracking-[-0.02em]">Questions</h2>
+        <dl className="mt-5 divide-y divide-border border-y border-border">
+          {questions.map(({ question, answer }) => (
+            <div key={question} className="py-4">
+              <dt className="font-semibold">{question}</dt>
+              <dd className="mt-1 text-pretty text-muted">{answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </Container>
   );
 }
