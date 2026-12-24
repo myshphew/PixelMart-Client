@@ -31,8 +31,10 @@ export async function getTrendingProducts(): Promise<ProductSummary[]> {
   return (await getPublic<ProductSummary[]>("/products/trending")) ?? [];
 }
 
-export async function getNewestProducts(): Promise<ProductSummary[]> {
-  const page = await getPublic<ProductPage>("/products?sort=newest&limit=6");
+export async function getNewestProducts(count = 6): Promise<ProductSummary[]> {
+  const page = await getPublic<ProductPage>(
+    `/products?sort=newest&limit=${count}`,
+  );
   return page?.items ?? [];
 }
 
