@@ -7,6 +7,8 @@ const layouts = {
   full: "sm:grid-cols-2 lg:grid-cols-3",
   /** Leaves room for a sidebar from the lg breakpoint. */
   sidebar: "sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4",
+  /** Two large columns, beside a wide panel. */
+  half: "sm:grid-cols-2",
 };
 
 type GridLayout = keyof typeof layouts;

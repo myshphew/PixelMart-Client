@@ -49,6 +49,19 @@ export async function getSellerProducts(
   return products ?? emptyPage;
 }
 
+/** The most the API returns at once. */
+const MAX_LIMIT = 50;
+
+/** What a seller sells, cheapest first, for a summary of the whole shop. */
+export async function getSellerCatalogue(
+  sellerId: string,
+): Promise<ProductSummary[]> {
+  const page = await getPublic<ProductPage>(
+    `/products?seller=${encodeURIComponent(sellerId)}&sort=price-asc&limit=${MAX_LIMIT}`,
+  );
+  return page?.items ?? [];
+}
+
 /**
  * Undefined when the product doesn't exist or isn't approved. Cached per
  * request, as the page and its metadata both need it.
