@@ -6,7 +6,18 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { ProductSummary } from "@/types/product";
-import { ProductGrid, ProductGridSkeleton } from "./ProductGrid";
+import {
+  ProductGrid,
+  ProductGridSkeleton,
+  ProductShowcase,
+  ProductShowcaseSkeleton,
+} from "./ProductGrid";
+
+const layouts = {
+  grid: { Products: ProductGrid, Loading: ProductGridSkeleton },
+  /** One large product and a compact list. */
+  showcase: { Products: ProductShowcase, Loading: ProductShowcaseSkeleton },
+};
 
 type ProductSectionProps = {
   /** Used for the heading's ID, so it must be unique on the page. */
@@ -18,6 +29,7 @@ type ProductSectionProps = {
   /** How many placeholder cards to show while loading. */
   count: number;
   emptyMessage: string;
+  layout?: keyof typeof layouts;
   className?: string;
 };
 
@@ -30,9 +42,11 @@ export function ProductSection({
   getProducts,
   count,
   emptyMessage,
+  layout = "grid",
   className,
 }: ProductSectionProps) {
   const headingId = `${id}-heading`;
+  const { Loading } = layouts[layout];
 
   return (
     <section aria-labelledby={headingId} className={className}>
@@ -49,8 +63,12 @@ export function ProductSection({
           }
         />
         <div className="mt-8 sm:mt-10">
-          <Suspense fallback={<ProductGridSkeleton count={count} />}>
-            <Products getProducts={getProducts} emptyMessage={emptyMessage} />
+          <Suspense fallback={<Loading count={count} />}>
+            <Products
+              getProducts={getProducts}
+              emptyMessage={emptyMessage}
+              layout={layout}
+            />
           </Suspense>
         </div>
       </Container>
@@ -61,7 +79,10 @@ export function ProductSection({
 async function Products({
   getProducts,
   emptyMessage,
-}: Pick<ProductSectionProps, "getProducts" | "emptyMessage">) {
+  layout,
+}: Pick<ProductSectionProps, "getProducts" | "emptyMessage"> & {
+  layout: keyof typeof layouts;
+}) {
   const products = await getProducts().catch(() => null);
 
   // One part failing shouldn't take down the whole page.
@@ -84,9 +105,10 @@ async function Products({
     );
   }
 
+  const { Products: Layout } = layouts[layout];
   return (
     <Reveal>
-      <ProductGrid products={products} />
+      <Layout products={products} />
     </Reveal>
   );
 }

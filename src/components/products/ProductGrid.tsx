@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { ProductSummary } from "@/types/product";
 import { ProductCard } from "./ProductCard";
-import { ProductCardSkeleton } from "./ProductCardSkeleton";
+import { ProductCardSkeleton, ProductRowSkeleton } from "./ProductCardSkeleton";
 
 const layouts = {
   full: "sm:grid-cols-2 lg:grid-cols-3 lg:gap-6",
@@ -62,6 +62,55 @@ export function ProductGridSkeleton({
             </li>
           ))}
         </Grid>
+      </div>
+    </div>
+  );
+}
+
+/** The first product large, with the others as a compact list beside it. */
+function Showcase({ lead, rows }: { lead: ReactNode; rows: ReactNode[] }) {
+  return (
+    <ul className="grid gap-5 lg:grid-cols-[1.1fr_1fr] lg:gap-6">
+      <li>{lead}</li>
+      <li>
+        <ul className="flex h-full flex-col divide-y divide-border overflow-hidden rounded-xl bg-surface shadow-surface">
+          {rows.map((row, index) => (
+            <li key={index} className="flex-1">
+              {row}
+            </li>
+          ))}
+        </ul>
+      </li>
+    </ul>
+  );
+}
+
+export function ProductShowcase({ products }: { products: ProductSummary[] }) {
+  // A list of one or two would leave a hole beside the large product.
+  if (products.length < 4) return <ProductGrid products={products} />;
+
+  const [first, ...others] = products;
+  return (
+    <Showcase
+      lead={<ProductCard product={first} layout="lead" />}
+      rows={others.map((product) => (
+        <ProductCard key={product.id} product={product} layout="row" />
+      ))}
+    />
+  );
+}
+
+export function ProductShowcaseSkeleton({ count }: { count: number }) {
+  return (
+    <div role="status">
+      <span className="sr-only">Loading products</span>
+      <div aria-hidden>
+        <Showcase
+          lead={<ProductCardSkeleton isLead />}
+          rows={Array.from({ length: count - 1 }, (_, index) => (
+            <ProductRowSkeleton key={index} />
+          ))}
+        />
       </div>
     </div>
   );

@@ -11,6 +11,7 @@ export function TrendingProducts() {
       getProducts={getTrendingProducts}
       count={6}
       emptyMessage="Nothing is trending yet."
+      layout="showcase"
       className="pb-16 sm:pb-24"
     />
   );
