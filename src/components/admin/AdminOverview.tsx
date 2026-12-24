@@ -9,6 +9,7 @@ import {
   TrendChart,
 } from "@/components/dashboard/charts";
 import { StatCard, StatList } from "@/components/dashboard/StatCard";
+import { cardGapClass } from "@/components/dashboard/styles";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api } from "@/lib/api";
 import { formatMonth, formatPrice } from "@/lib/format";
@@ -52,8 +53,8 @@ export function AdminOverview() {
   }));
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+    <div className={`grid grid-cols-1 ${cardGapClass}`}>
+      <div className={`grid grid-cols-2 xl:grid-cols-4 ${cardGapClass}`}>
         <div className="col-span-2">
           <ReviewQueue
             queues={[
@@ -92,7 +93,7 @@ export function AdminOverview() {
         ]}
       />
 
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className={`grid xl:grid-cols-2 ${cardGapClass}`}>
         <ChartCard
           title="Paid orders"
           description="Per month, last 12 months"

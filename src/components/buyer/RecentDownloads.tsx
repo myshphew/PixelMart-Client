@@ -1,3 +1,4 @@
+import { cardClass } from "@/components/dashboard/styles";
 import { DownloadButton } from "@/components/orders/DownloadButton";
 import { formatLocalDateTime } from "@/lib/format";
 import type { RecentDownload } from "@/types/buyer";
@@ -10,7 +11,7 @@ export function RecentDownloads({
   return (
     <section
       aria-labelledby="recent-downloads"
-      className="rounded-xl border border-border bg-surface p-5"
+      className={cardClass}
     >
       <h2 id="recent-downloads" className="font-semibold">
         Recent downloads

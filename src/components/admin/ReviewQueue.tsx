@@ -12,7 +12,7 @@ export function ReviewQueue({ queues }: ReviewQueueProps) {
         <li key={label}>
           <Link
             href={href}
-            className="flex h-full flex-col p-5 transition-colors hover:bg-surface-secondary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
+            className="flex h-full flex-col p-5 sm:p-6 transition-colors hover:bg-surface-secondary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
           >
             <span className="font-semibold text-balance">{label}</span>
             <span

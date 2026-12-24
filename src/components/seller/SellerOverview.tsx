@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ChartCard } from "@/components/dashboard/ChartCard";
 import { MonthlyBarChart, TrendChart } from "@/components/dashboard/charts";
 import { StatCard, StatList } from "@/components/dashboard/StatCard";
+import { cardGapClass } from "@/components/dashboard/styles";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api } from "@/lib/api";
 import { formatMonth, formatPrice } from "@/lib/format";
@@ -44,14 +45,14 @@ export function SellerOverview() {
   }));
 
   return (
-    <div className="space-y-6">
+    <div className={`grid grid-cols-1 ${cardGapClass}`}>
       {data.sales === 0 && (
         <FirstSaleSteps
           products={data.products}
           approvedProducts={data.approvedProducts}
         />
       )}
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className={`grid sm:grid-cols-2 ${cardGapClass}`}>
         <StatCard
           isLead
           label="Estimated earnings"
@@ -84,7 +85,7 @@ export function SellerOverview() {
         href="/dashboard/seller/products"
       />
 
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className={`grid xl:grid-cols-2 ${cardGapClass}`}>
         <ChartCard
           title="Sales"
           description="Per month, last 12 months"

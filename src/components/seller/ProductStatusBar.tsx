@@ -1,5 +1,6 @@
 import { Archive, Check, Clock, X } from "lucide-react";
 import Link from "next/link";
+import { cardClass } from "@/components/dashboard/styles";
 import type { SellerStatsData } from "@/types/seller";
 
 type ProductStatusBarProps = Pick<
@@ -52,7 +53,7 @@ export function ProductStatusBar({
   return (
     <section
       aria-labelledby="product-statuses"
-      className="rounded-xl border border-border bg-surface p-5"
+      className={cardClass}
     >
       <div className="flex items-baseline justify-between gap-4">
         <h2 id="product-statuses" className="font-semibold">

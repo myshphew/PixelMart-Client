@@ -3,6 +3,7 @@
 import { Button, Skeleton } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
 import { StatCard, StatList } from "@/components/dashboard/StatCard";
+import { cardGapClass } from "@/components/dashboard/styles";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api } from "@/lib/api";
@@ -41,8 +42,8 @@ export function BuyerOverview() {
   const purchases = "/dashboard/buyer/purchases";
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <div className={`grid grid-cols-1 ${cardGapClass}`}>
+      <div className={`grid sm:grid-cols-2 ${cardGapClass}`}>
         <StatCard
           isLead
           label="Products to download"
@@ -62,7 +63,7 @@ export function BuyerOverview() {
           ]}
         />
       </div>
-      <div className="grid items-start gap-4 xl:grid-cols-2">
+      <div className={`grid items-start xl:grid-cols-2 ${cardGapClass}`}>
         <RecentPurchases orders={data.recentOrders} basePath={purchases} />
         <RecentDownloads downloads={data.recentDownloads} />
       </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cardClass } from "@/components/dashboard/styles";
 import { formatPrice } from "@/lib/format";
 import type { BestSeller } from "@/types/seller";
 
@@ -6,7 +7,7 @@ export function BestSellers({ products }: { products: BestSeller[] }) {
   return (
     <section
       aria-labelledby="best-sellers"
-      className="rounded-xl border border-border bg-surface p-5"
+      className={cardClass}
     >
       <h2 id="best-sellers" className="font-semibold">
         Best sellers

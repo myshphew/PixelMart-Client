@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import { cardClass } from "@/components/dashboard/styles";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import type { SellerStatsData } from "@/types/seller";
 
@@ -35,7 +36,7 @@ export function FirstSaleSteps({
   return (
     <section
       aria-labelledby="first-sale"
-      className="rounded-xl border border-border bg-surface p-5"
+      className={cardClass}
     >
       <h2 id="first-sale" className="font-semibold text-balance">
         Three steps to your first sale

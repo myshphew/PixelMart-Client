@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cardClass } from "./styles";
 
 type Stat = {
   label: string;
@@ -19,8 +20,7 @@ const formatValue = (value: Stat["value"]) =>
   typeof value === "number" ? value.toLocaleString("en-US") : value;
 
 export function StatCard({ label, value, href, note, isLead }: StatCardProps) {
-  const cardClass =
-    "flex h-full flex-col rounded-xl border border-border bg-surface p-5";
+  const className = `flex h-full flex-col ${cardClass}`;
   const content = (
     <>
       <span className={isLead ? "font-semibold" : "text-sm text-muted"}>
@@ -38,11 +38,11 @@ export function StatCard({ label, value, href, note, isLead }: StatCardProps) {
       )}
     </>
   );
-  if (!href) return <div className={cardClass}>{content}</div>;
+  if (!href) return <div className={className}>{content}</div>;
   return (
     <Link
       href={href}
-      className={`${cardClass} transition-colors hover:border-foreground/40 focus-visible:outline-2 focus-visible:outline-focus`}
+      className={`${className} transition-colors hover:border-foreground/40 focus-visible:outline-2 focus-visible:outline-focus`}
     >
       {content}
     </Link>
@@ -58,7 +58,7 @@ type StatListProps = {
 /** Supporting figures in one quiet panel. */
 export function StatList({ stats, isRow = false }: StatListProps) {
   const itemClass =
-    "flex h-full flex-wrap items-center justify-between gap-x-4 px-5 py-3";
+    "flex h-full flex-wrap items-center justify-between gap-x-4 px-5 py-3 sm:px-6";
 
   return (
     <ul

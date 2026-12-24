@@ -11,6 +11,7 @@ import {
   type FieldPath,
 } from "react-hook-form";
 import { FormMessage } from "@/components/auth/FormMessage";
+import { cardClass } from "@/components/dashboard/styles";
 import { FormField } from "@/components/ui/FormField";
 import { SelectField } from "@/components/ui/SelectField";
 import { ApiError } from "@/lib/api";
@@ -117,7 +118,7 @@ export function ProductForm({
       method="post"
       noValidate
       onSubmit={handleSubmit(onSubmit)}
-      className="max-w-2xl space-y-6"
+      className="max-w-2xl space-y-4 sm:space-y-6"
     >
       <Group title="Basics">
         <FormField control={control} name="name" label="Product name" />
@@ -275,7 +276,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section
       aria-label={title}
-      className="space-y-5 rounded-xl border border-border bg-surface p-5 sm:p-8"
+      className={`space-y-5 ${cardClass}`}
     >
       <h2 className="font-semibold">{title}</h2>
       {children}

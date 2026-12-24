@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { StatusChip } from "@/components/dashboard/StatusChip";
+import { cardClass } from "@/components/dashboard/styles";
 import { formatLocalDate, formatPrice } from "@/lib/format";
 import type { OrderRow } from "@/types/order";
 
@@ -13,7 +14,7 @@ export function RecentPurchases({ orders, basePath }: RecentPurchasesProps) {
   return (
     <section
       aria-labelledby="recent-purchases"
-      className="rounded-xl border border-border bg-surface p-5"
+      className={cardClass}
     >
       <div className="flex items-baseline justify-between gap-4">
         <h2 id="recent-purchases" className="font-semibold">

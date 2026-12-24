@@ -2,6 +2,7 @@
 
 import { Button } from "@heroui/react";
 import { useId, useState, type ReactNode } from "react";
+import { cardClass } from "./styles";
 
 type ChartCardProps = {
   title: string;
@@ -30,7 +31,7 @@ export function ChartCard({
   return (
     <section
       aria-labelledby={titleId}
-      className="min-w-0 rounded-xl border border-border bg-surface p-5"
+      className={`min-w-0 ${cardClass}`}
     >
       <div className="flex items-start justify-between gap-4">
         <div>

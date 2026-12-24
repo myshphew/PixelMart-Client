@@ -1,6 +1,7 @@
 "use client";
 
 import { StatusChip } from "@/components/dashboard/StatusChip";
+import { cardClass, cardGapClass } from "@/components/dashboard/styles";
 import { ReviewButton } from "@/components/reviews/ReviewButton";
 import { formatFileSize, formatLocalDate, formatOrderId } from "@/lib/format";
 import type { OrderDetails } from "@/types/order";
@@ -26,7 +27,7 @@ export function OrderCard({ order, canReview = true }: OrderCardProps) {
   ].filter(([, value]) => value);
 
   return (
-    <div className="grid items-start gap-6 xl:grid-cols-[1fr_20rem]">
+    <div className={`grid items-start xl:grid-cols-[1fr_20rem] ${cardGapClass}`}>
       <section
         aria-label="Products"
         className="rounded-xl border border-border bg-surface px-5 sm:px-6"
@@ -62,7 +63,7 @@ export function OrderCard({ order, canReview = true }: OrderCardProps) {
 
       <section
         aria-label="Payment"
-        className="space-y-6 rounded-xl border border-border bg-surface p-5 sm:p-6"
+        className={`space-y-6 ${cardClass}`}
       >
         <OrderTotals {...order} />
         <dl className="grid gap-x-8 gap-y-3 text-sm sm:max-xl:grid-cols-2">
