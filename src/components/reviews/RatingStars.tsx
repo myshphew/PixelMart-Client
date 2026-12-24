@@ -10,7 +10,7 @@ export function RatingStars({ rating }: { rating: number }) {
           className={`size-5 ${
             value <= rating
               ? "fill-sunshine text-sunshine"
-              : "fill-default text-default"
+              : "fill-default text-default dark:text-foreground/40"
           }`}
         />
       ))}

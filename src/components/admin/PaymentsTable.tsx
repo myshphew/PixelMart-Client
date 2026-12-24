@@ -12,6 +12,9 @@ import { formatLocalDate, formatOrderId, formatPrice } from "@/lib/format";
 import type { PaymentRow } from "@/types/payment";
 import { PaymentDialog } from "./PaymentDialog";
 
+/** Both ends, as Stripe's IDs often start alike. */
+const shortenId = (id: string) => `${id.slice(0, 7)}…${id.slice(-5)}`;
+
 export function PaymentsTable() {
   const { query, filters, setFilter, setPage } = usePagedList<PaymentRow>(
     "admin",
@@ -51,9 +54,12 @@ export function PaymentsTable() {
           {
             label: "Transaction ID",
             render: ({ transactionId }) => (
-              // Only a failed payment's longer ID is cut. Its details have it all.
-              <span className="block max-w-60 truncate font-semibold">
-                {transactionId}
+              // Shortened to leave room for the amount. The details have it all.
+              <span className="font-semibold whitespace-nowrap">
+                <span className="xl:hidden">{shortenId(transactionId)}</span>
+                <span className="block max-w-60 truncate max-xl:hidden">
+                  {transactionId}
+                </span>
               </span>
             ),
           },
@@ -65,12 +71,12 @@ export function PaymentsTable() {
             label: "Buyer",
             render: ({ buyer }) => <BuyerCell buyer={buyer} />,
           },
-          { label: "Gateway", render: () => "Stripe" },
           {
             label: "Amount",
             isNumber: true,
             render: ({ amount }) => formatPrice(amount),
           },
+          { label: "Gateway", render: () => "Stripe" },
           {
             label: "Status",
             render: ({ status }) => <StatusChip status={status} />,

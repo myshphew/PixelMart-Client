@@ -65,7 +65,7 @@ export function OrderCard({ order, canReview = true }: OrderCardProps) {
         className="space-y-6 rounded-xl border border-border bg-surface p-5 sm:p-6"
       >
         <OrderTotals {...order} />
-        <dl className="space-y-3 text-sm">
+        <dl className="grid gap-x-8 gap-y-3 text-sm sm:max-xl:grid-cols-2">
           <div>
             <dt className="text-muted">Payment</dt>
             <dd className="mt-1">

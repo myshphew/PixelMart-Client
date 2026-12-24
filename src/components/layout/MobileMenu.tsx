@@ -28,7 +28,8 @@ export function MobileMenu() {
             <Drawer.Body>
               <nav aria-label="Mobile" className="py-6">
                 <NavList
-                  className="flex flex-col gap-3"
+                  className="flex flex-col gap-1"
+                  isLarge
                   onNavigate={menu.close}
                 />
               </nav>

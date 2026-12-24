@@ -118,6 +118,9 @@ export function ProductCard({
             className={buttonVariants({
               variant: "tertiary",
               size: styles.buttonSize,
+              // The usual grey is almost the card's own colour in dark.
+              className:
+                "dark:[--button-bg:color-mix(in_srgb,var(--foreground)_16%,transparent)]",
             })}
           >
             View details

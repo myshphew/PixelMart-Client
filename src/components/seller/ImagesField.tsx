@@ -9,6 +9,8 @@ import { IMAGE_ACCEPT, uploadImage } from "@/lib/uploads";
 import { FilePicker } from "./FilePicker";
 import { UploadField } from "./UploadField";
 
+const columns = "grid grid-cols-2 gap-3 sm:grid-cols-3";
+
 type ImagesFieldProps = {
   label: string;
   hint: string;
@@ -35,6 +37,8 @@ export function ImagesField({
 }: ImagesFieldProps) {
   const messageId = useId();
   const room = max - images.length;
+  const isEmpty = images.length === 0;
+  const isSingle = max === 1;
 
   const upload = useMutation({
     mutationFn: async (files: File[]) => {
@@ -51,6 +55,16 @@ export function ImagesField({
     onSettled: () => onUploading(false),
   });
 
+  const picker = {
+    label,
+    accept: IMAGE_ACCEPT,
+    isMultiple: !isSingle,
+    isPending: upload.isPending,
+    buttonRef,
+    describedBy: messageId,
+    onPick: upload.mutate,
+  };
+
   return (
     <UploadField
       label={label}
@@ -58,8 +72,8 @@ export function ImagesField({
       messageId={messageId}
       error={upload.error?.message ?? error}
     >
-      {images.length > 0 && (
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {!(isSingle && isEmpty) && (
+        <ul className={columns}>
           {images.map((src, index) => (
             <li key={src} className="relative">
               <Image
@@ -83,19 +97,26 @@ export function ImagesField({
               </Button>
             </li>
           ))}
+          {!isSingle && room > 0 && (
+            <li>
+              <FilePicker
+                {...picker}
+                action={isEmpty ? "Upload" : "Add more"}
+                area="image"
+              />
+            </li>
+          )}
         </ul>
       )}
-      {(room > 0 || max === 1) && (
-        <FilePicker
-          label={label}
-          action={images.length === 0 ? "Upload" : max === 1 ? "Replace" : "Add more"}
-          accept={IMAGE_ACCEPT}
-          isMultiple={max > 1}
-          isPending={upload.isPending}
-          buttonRef={buttonRef}
-          describedBy={messageId}
-          onPick={upload.mutate}
-        />
+      {/* One button for both states, so it keeps the focus after an upload. */}
+      {isSingle && (
+        <div className={isEmpty ? columns : undefined}>
+          <FilePicker
+            {...picker}
+            action={isEmpty ? "Upload" : "Replace"}
+            area={isEmpty ? "image" : undefined}
+          />
+        </div>
       )}
     </UploadField>
   );

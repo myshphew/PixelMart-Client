@@ -83,6 +83,7 @@ export function ProductFileField({
       <FilePicker
         label={LABEL}
         action={shown ? "Replace" : "Upload"}
+        area={shown ? undefined : "file"}
         accept={FILE_ACCEPT}
         isPending={upload.isPending}
         buttonRef={buttonRef}

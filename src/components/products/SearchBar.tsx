@@ -42,7 +42,7 @@ export function SearchBar({
             placeholder="Try “dashboard”"
             className="min-w-0 ps-3 text-base sm:text-base"
           />
-          <SearchField.ClearButton />
+          <SearchField.ClearButton className="size-7" />
         </SearchField.Group>
       </SearchField>
       {/* Outside SearchField, which would treat it as its clear button. */}
