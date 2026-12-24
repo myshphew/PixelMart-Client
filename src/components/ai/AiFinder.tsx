@@ -6,8 +6,13 @@ import { recommendProducts } from "@/lib/recommendations";
 import { AiFinderForm } from "./AiFinderForm";
 import { AiFinderResults } from "./AiFinderResults";
 
+type AiFinderProps = {
+  /** Adds the finder's character, asking its question in a speech bubble. */
+  hasCharacter?: boolean;
+};
+
 /** Describe a need, get matching products. Used on Home and Explore Products. */
-export function AiFinder() {
+export function AiFinder({ hasCharacter }: AiFinderProps) {
   const finder = useMutation({ mutationFn: recommendProducts });
   const resultsRef = useRef<HTMLDivElement>(null);
 
@@ -25,7 +30,11 @@ export function AiFinder() {
 
   return (
     <div>
-      <AiFinderForm onSubmit={finder.mutate} isPending={finder.isPending} />
+      <AiFinderForm
+        hasCharacter={hasCharacter}
+        onSubmit={finder.mutate}
+        isPending={finder.isPending}
+      />
       <div ref={resultsRef} className="scroll-mt-24">
         <AiFinderResults
           need={finder.variables ?? ""}
