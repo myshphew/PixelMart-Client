@@ -50,14 +50,14 @@ async function Product({ params, searchParams }: Props) {
     <>
       <Container className="py-8 sm:py-10">
         <Breadcrumb category={category} />
-        <div className="mt-6 grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-12">
+        <div className="mt-6 grid gap-10 md:grid-cols-[1.2fr_1fr] md:grid-rows-[auto_1fr] md:gap-x-8 lg:grid-cols-[1.5fr_1fr] lg:gap-x-14 lg:gap-y-12">
           <ProductGallery
             // Starts at the first image again when the product changes.
             key={product.id}
             productName={product.name}
             images={[product.thumbnail, ...product.previews]}
           />
-          <div className="min-w-0 lg:row-span-2">
+          <div className="min-w-0 md:row-span-2">
             <PurchasePanel product={product} />
           </div>
           <ProductDescription

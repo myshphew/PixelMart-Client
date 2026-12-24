@@ -6,7 +6,7 @@ export function ProductDetailsSkeleton() {
       <span className="sr-only">Loading product</span>
       <div
         aria-hidden
-        className="mt-6 grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-14"
+        className="mt-6 grid gap-10 md:grid-cols-[1.2fr_1fr] md:gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-14"
       >
         <Skeleton className="aspect-4/3 rounded-xl" />
         <div>
