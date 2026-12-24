@@ -13,7 +13,7 @@ export function DashboardShell({ role, children }: DashboardShellProps) {
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-border bg-surface px-4 pt-5 pb-3 lg:flex">
         <div className="px-3">
           <Logo />
-          <p className="mt-6 mb-3 px-1 text-sm text-muted">
+          <p className="mt-6 mb-3 text-sm text-muted">
             {roleLabels[role]} dashboard
           </p>
         </div>

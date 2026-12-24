@@ -7,7 +7,7 @@ import { dashboardNav } from "@/lib/navigation";
 import type { Role } from "@/lib/roles";
 
 export const navItemClass =
-  "group flex h-11 items-center gap-3 rounded-xl px-4 text-sm font-medium whitespace-nowrap text-muted transition-colors hover:bg-default hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus aria-[current=page]:bg-default aria-[current=page]:font-semibold aria-[current=page]:text-foreground";
+  "group flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium whitespace-nowrap text-muted transition-colors hover:bg-default hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus aria-[current=page]:bg-default aria-[current=page]:font-semibold aria-[current=page]:text-foreground";
 
 /**
  * The link for this page or, except for the overview, for a page above it. The

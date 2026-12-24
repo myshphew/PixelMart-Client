@@ -25,7 +25,7 @@ export function DashboardMenu({ role }: { role: Role }) {
           <Drawer.Dialog>
             <Drawer.CloseTrigger aria-label="Close menu" />
             <Drawer.Header>
-              <Drawer.Heading>Dashboard</Drawer.Heading>
+              <Drawer.Heading className="px-3">Dashboard</Drawer.Heading>
             </Drawer.Header>
             <Drawer.Body className="py-4">
               <DashboardNav role={role} onNavigate={menu.close} />

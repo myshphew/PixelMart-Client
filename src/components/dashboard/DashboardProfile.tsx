@@ -18,7 +18,7 @@ export function DashboardProfile({ role, onNavigate }: DashboardProfileProps) {
     <Link
       href={`/dashboard/${role}/profile`}
       onClick={onNavigate}
-      className="flex h-13 min-w-0 flex-1 items-center gap-3 rounded-xl px-2 transition-colors hover:bg-default focus-visible:outline-2 focus-visible:outline-focus"
+      className="flex h-13 min-w-0 flex-1 items-center gap-3 rounded-xl ps-3 pe-2 transition-colors hover:bg-default focus-visible:outline-2 focus-visible:outline-focus"
     >
       <Avatar name={name} photo={image} />
       <span className="sr-only">Your profile: </span>
