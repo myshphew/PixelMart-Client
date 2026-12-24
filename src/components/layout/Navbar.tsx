@@ -13,7 +13,7 @@ export function Navbar() {
         <Logo />
 
         <nav aria-label="Main" className="hidden self-stretch lg:block">
-          <NavList look="bar" hasDashboard className="flex h-full" />
+          <NavList look="bar" className="flex h-full" />
         </nav>
 
         <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-1">

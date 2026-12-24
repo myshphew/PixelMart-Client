@@ -2,11 +2,11 @@
 
 import { Button } from "@heroui/react";
 import Link from "next/link";
-import { Avatar } from "@/components/ui/Avatar";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { useLogout } from "@/hooks/useLogout";
 import { authClient } from "@/lib/auth-client";
 import { AccountMenu } from "./AccountMenu";
+import { ProfileSummary } from "./ProfileSummary";
 
 type AccountActionsProps = {
   /** Full-width buttons, for the mobile menu. */
@@ -33,13 +33,8 @@ export function AccountActions({
           onClick={onNavigate}
           className="flex w-full items-center gap-3 rounded-xl p-2 transition-colors hover:bg-default focus-visible:outline-2 focus-visible:outline-focus"
         >
-          <Avatar name={session.user.name} photo={session.user.image} />
-          <span className="min-w-0 text-sm leading-tight">
-            <span className="block truncate font-semibold">
-              {session.user.name}
-            </span>
-            <span className="text-muted">Your profile</span>
-          </span>
+          <span className="sr-only">Your profile: </span>
+          <ProfileSummary user={session.user} />
         </Link>
         <ButtonLink {...layout} href="/dashboard" onClick={onNavigate}>
           Dashboard
