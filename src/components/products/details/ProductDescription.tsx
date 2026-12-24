@@ -1,14 +1,20 @@
 import type { ProductDetails } from "@/types/product";
 
+type ProductDescriptionProps = Pick<ProductDetails, "description" | "tags"> & {
+  /** The size of a dashboard section's heading, not the shop's. */
+  isCompact?: boolean;
+};
+
 export function ProductDescription({
   description,
   tags,
-}: Pick<ProductDetails, "description" | "tags">) {
+  isCompact = false,
+}: ProductDescriptionProps) {
   return (
     <section aria-labelledby="about-heading">
       <h2
         id="about-heading"
-        className="text-2xl font-bold tracking-[-0.02em]"
+        className={`font-bold ${isCompact ? "text-xl" : "text-2xl tracking-[-0.02em]"}`}
       >
         About this product
       </h2>

@@ -19,7 +19,7 @@ export function UploadField({
 }: UploadFieldProps) {
   return (
     <div role="group" aria-label={label}>
-      <p className="font-semibold">{label}</p>
+      <p className="text-sm font-semibold">{label}</p>
       <div id={messageId}>
         <p className="mt-1 text-sm text-pretty text-muted">{hint}</p>
         <p role="alert" className="text-sm text-danger">

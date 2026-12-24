@@ -37,10 +37,7 @@ export function FirstSaleSteps({
       aria-labelledby="first-sale"
       className="rounded-xl border border-border bg-surface p-5"
     >
-      <h2
-        id="first-sale"
-        className="text-xl font-bold tracking-[-0.015em] text-balance"
-      >
+      <h2 id="first-sale" className="font-semibold text-balance">
         Three steps to your first sale
       </h2>
       <ol className="mt-5 grid gap-5 md:grid-cols-3 md:gap-8">
@@ -69,7 +66,7 @@ export function FirstSaleSteps({
               )}
             </span>
             <div className="pt-1">
-              <h3 className="font-semibold">{title}</h3>
+              <h3 className="text-sm font-semibold">{title}</h3>
               <p className="mt-1 text-sm text-pretty text-muted">
                 {description}
               </p>

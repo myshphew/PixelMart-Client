@@ -277,7 +277,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
       aria-label={title}
       className="space-y-5 rounded-xl border border-border bg-surface p-5 sm:p-8"
     >
-      <h2 className="text-xl font-bold">{title}</h2>
+      <h2 className="font-semibold">{title}</h2>
       {children}
     </section>
   );
