@@ -1,3 +1,19 @@
+import {
+  CircleUser,
+  ClipboardList,
+  CreditCard,
+  Heart,
+  LayoutDashboard,
+  Package,
+  PackagePlus,
+  Receipt,
+  ShoppingBag,
+  Star,
+  Store,
+  Users,
+  Wallet,
+  type LucideIcon,
+} from "lucide-react";
 import type { Role } from "./roles";
 
 export type NavItem = {
@@ -6,6 +22,8 @@ export type NavItem = {
   /** Signed-in roles that don't need this link. */
   hiddenFor?: Role[];
 };
+
+type DashboardNavItem = NavItem & { Icon: LucideIcon };
 
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
@@ -18,32 +36,48 @@ export const mainNav: NavItem[] = [
 ];
 
 /** Add each dashboard page here when it is built. */
-export const dashboardNav: Record<Role, NavItem[]> = {
+export const dashboardNav: Record<Role, DashboardNavItem[]> = {
   buyer: [
-    { label: "Overview", href: "/dashboard/buyer" },
-    { label: "My Purchases", href: "/dashboard/buyer/purchases" },
-    { label: "My Reviews", href: "/dashboard/buyer/reviews" },
-    { label: "Wishlist", href: "/dashboard/buyer/wishlist" },
-    { label: "Profile", href: "/dashboard/buyer/profile" },
+    { label: "Overview", href: "/dashboard/buyer", Icon: LayoutDashboard },
+    {
+      label: "My Purchases",
+      href: "/dashboard/buyer/purchases",
+      Icon: ShoppingBag,
+    },
+    { label: "My Reviews", href: "/dashboard/buyer/reviews", Icon: Star },
+    { label: "Wishlist", href: "/dashboard/buyer/wishlist", Icon: Heart },
+    { label: "Profile", href: "/dashboard/buyer/profile", Icon: CircleUser },
   ],
   seller: [
-    { label: "Overview", href: "/dashboard/seller" },
-    { label: "Add Product", href: "/dashboard/seller/products/add" },
-    { label: "My Products", href: "/dashboard/seller/products" },
-    { label: "Sales", href: "/dashboard/seller/sales" },
-    { label: "Earnings", href: "/dashboard/seller/earnings" },
-    { label: "Reviews", href: "/dashboard/seller/reviews" },
-    { label: "My Purchases", href: "/dashboard/seller/purchases" },
-    { label: "Profile", href: "/dashboard/seller/profile" },
+    { label: "Overview", href: "/dashboard/seller", Icon: LayoutDashboard },
+    {
+      label: "Add Product",
+      href: "/dashboard/seller/products/add",
+      Icon: PackagePlus,
+    },
+    { label: "My Products", href: "/dashboard/seller/products", Icon: Package },
+    { label: "Sales", href: "/dashboard/seller/sales", Icon: Receipt },
+    { label: "Earnings", href: "/dashboard/seller/earnings", Icon: Wallet },
+    { label: "Reviews", href: "/dashboard/seller/reviews", Icon: Star },
+    {
+      label: "My Purchases",
+      href: "/dashboard/seller/purchases",
+      Icon: ShoppingBag,
+    },
+    { label: "Profile", href: "/dashboard/seller/profile", Icon: CircleUser },
   ],
   admin: [
-    { label: "Overview", href: "/dashboard/admin" },
-    { label: "Users", href: "/dashboard/admin/users" },
-    { label: "Seller Applications", href: "/dashboard/admin/sellers" },
-    { label: "Products", href: "/dashboard/admin/products" },
-    { label: "Orders", href: "/dashboard/admin/orders" },
-    { label: "Payments", href: "/dashboard/admin/payments" },
-    { label: "Reviews", href: "/dashboard/admin/reviews" },
-    { label: "Profile", href: "/dashboard/admin/profile" },
+    { label: "Overview", href: "/dashboard/admin", Icon: LayoutDashboard },
+    { label: "Users", href: "/dashboard/admin/users", Icon: Users },
+    {
+      label: "Seller Applications",
+      href: "/dashboard/admin/sellers",
+      Icon: Store,
+    },
+    { label: "Products", href: "/dashboard/admin/products", Icon: Package },
+    { label: "Orders", href: "/dashboard/admin/orders", Icon: ClipboardList },
+    { label: "Payments", href: "/dashboard/admin/payments", Icon: CreditCard },
+    { label: "Reviews", href: "/dashboard/admin/reviews", Icon: Star },
+    { label: "Profile", href: "/dashboard/admin/profile", Icon: CircleUser },
   ],
 };

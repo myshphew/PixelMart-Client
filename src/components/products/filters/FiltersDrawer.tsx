@@ -23,7 +23,8 @@ export function FiltersDrawer({ filterCount, children }: FiltersDrawerProps) {
             <Drawer.Header>
               <Drawer.Heading>Filters</Drawer.Heading>
             </Drawer.Header>
-            <Drawer.Body className="py-6 text-foreground">
+            {/* The extra width leaves room for the selected filter's edges. */}
+            <Drawer.Body className="-mx-3 px-3 py-6 text-foreground">
               {children}
             </Drawer.Body>
             <Drawer.Footer>

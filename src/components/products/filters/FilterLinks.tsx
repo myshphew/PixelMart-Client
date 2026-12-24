@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import Link from "next/link";
 
 type FilterLinksProps<T> = {
@@ -19,8 +20,8 @@ export function FilterLinks<T extends string | number>({
 }: FilterLinksProps<T>) {
   const listClass = isCompact ? "flex flex-wrap gap-1.5" : "-mx-3 space-y-0.5";
   const linkClass = isCompact
-    ? "block border border-border px-2.5 py-1.5 aria-[current]:border-foreground aria-[current]:bg-foreground aria-[current]:text-background"
-    : "flex items-center justify-between px-3 py-2 hover:bg-default aria-[current]:bg-default aria-[current]:font-semibold aria-[current]:text-foreground";
+    ? "block border border-border px-2.5 py-1.5 aria-[current]:border-accent aria-[current]:bg-accent aria-[current]:font-semibold aria-[current]:text-accent-foreground"
+    : "flex items-center justify-between px-3 py-2 hover:bg-default aria-[current]:bg-accent-soft aria-[current]:font-semibold aria-[current]:text-accent-soft-foreground";
 
   return (
     <nav aria-label={title} className="py-5 first:pt-0">
@@ -38,10 +39,7 @@ export function FilterLinks<T extends string | number>({
               >
                 {label}
                 {isSelected && !isCompact && (
-                  <span
-                    aria-hidden
-                    className="size-1.5 rounded-[1px] bg-coral"
-                  />
+                  <Check aria-hidden className="size-4 shrink-0" />
                 )}
               </Link>
             </li>

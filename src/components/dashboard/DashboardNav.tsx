@@ -47,15 +47,20 @@ function NavItems({
 
   return (
     <ul className="space-y-1">
-      {dashboardNav[role].map(({ label, href }) => (
+      {dashboardNav[role].map(({ label, href, Icon }) => (
         <li key={href}>
           <Link
             href={href}
             onClick={onNavigate}
             aria-current={href === current ? "page" : undefined}
-            className="flex h-11 items-center rounded-xl px-4 font-medium text-muted transition-colors hover:bg-default hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus aria-[current=page]:bg-default aria-[current=page]:font-semibold aria-[current=page]:text-foreground"
+            className="group flex h-11 items-center gap-3 rounded-xl px-4 font-medium text-muted transition-colors hover:bg-default hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus aria-[current=page]:bg-default aria-[current=page]:font-semibold aria-[current=page]:text-foreground"
           >
+            <Icon aria-hidden className="size-4.5 shrink-0" />
             {label}
+            <span
+              aria-hidden
+              className="ms-auto hidden size-1.5 shrink-0 rounded-[1px] bg-coral group-aria-[current=page]:block"
+            />
           </Link>
         </li>
       ))}
