@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import type { ProductSummary } from "@/types/product";
 import { ProductCard } from "./ProductCard";
-import { ProductCardSkeleton, ProductRowSkeleton } from "./ProductCardSkeleton";
+import { ProductCardSkeleton } from "./ProductCardSkeleton";
 
 const layouts = {
-  full: "sm:grid-cols-2 lg:grid-cols-3 lg:gap-6",
+  full: "sm:grid-cols-2 lg:grid-cols-3",
   /** Leaves room for a sidebar from the lg breakpoint. */
   sidebar: "sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4",
 };
@@ -19,7 +19,9 @@ function Grid({
   children: ReactNode;
 }) {
   return (
-    <ul className={`grid gap-5 ${layouts[layout]}`}>
+    <ul
+      className={`grid grid-cols-1 gap-x-6 gap-y-12 lg:gap-x-8 lg:gap-y-14 ${layouts[layout]}`}
+    >
       {children}
     </ul>
   );
@@ -67,17 +69,15 @@ export function ProductGridSkeleton({
   );
 }
 
-/** The first product large, with the others as a compact list beside it. */
+/** The first product large, with the others as a list beside it. */
 function Showcase({ lead, rows }: { lead: ReactNode; rows: ReactNode[] }) {
   return (
-    <ul className="grid gap-5 lg:grid-cols-[1.1fr_1fr] lg:gap-6">
+    <ul className="grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
       <li>{lead}</li>
       <li>
-        <ul className="flex h-full flex-col divide-y divide-border overflow-hidden rounded-xl bg-surface shadow-surface">
+        <ul className="flex h-full flex-col justify-between gap-6 lg:gap-5 xl:gap-6">
           {rows.map((row, index) => (
-            <li key={index} className="flex-1">
-              {row}
-            </li>
+            <li key={index}>{row}</li>
           ))}
         </ul>
       </li>
@@ -106,9 +106,9 @@ export function ProductShowcaseSkeleton({ count }: { count: number }) {
       <span className="sr-only">Loading products</span>
       <div aria-hidden>
         <Showcase
-          lead={<ProductCardSkeleton isLead />}
+          lead={<ProductCardSkeleton layout="lead" />}
           rows={Array.from({ length: count - 1 }, (_, index) => (
-            <ProductRowSkeleton key={index} />
+            <ProductCardSkeleton key={index} layout="row" />
           ))}
         />
       </div>

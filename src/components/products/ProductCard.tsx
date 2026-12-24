@@ -1,58 +1,55 @@
-import { buttonVariants } from "@heroui/styles";
 import Image from "next/image";
 import Link from "next/link";
 import type { ProductSummary } from "@/types/product";
 import { ProductPrice } from "./ProductPrice";
 import { ProductRating } from "./ProductRating";
 
-const cardMotion =
-  "shadow-surface transition-[translate,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-overlay motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+const cardImage = "aspect-4/3 rounded-3xl group-hover:rounded-[3rem]";
+const cardBadge = "top-3.5 right-3.5 h-8 px-3 text-sm";
 
-/** Every layout shows the same details. */
 const layouts = {
   card: {
-    article: `flex-col rounded-xl has-[a:focus-visible]:outline-offset-3 ${cardMotion}`,
-    image: "",
-    imageSizes: "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw",
-    body: "flex-col p-4 sm:p-5",
-    meta: "justify-between",
-    title: "mt-2 text-lg leading-snug",
-    footer: "mt-auto items-center justify-between pt-5",
-    buttonSize: "md",
+    article: "flex-col",
+    image: cardImage,
+    imageSizes: "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
+    badge: cardBadge,
+    body: "items-start gap-5 pt-3.5",
+    title: "text-lg",
+    price: "",
   },
-  /** The large first product of a showcase. On tablets its image is beside the text. */
+  /** The large first product of a showcase. Its image grows to fill the height. */
   lead: {
-    article: `flex-col rounded-xl has-[a:focus-visible]:outline-offset-3 sm:max-lg:flex-row ${cardMotion}`,
-    image: "sm:max-lg:w-1/2 sm:max-lg:self-start",
-    imageSizes: "(min-width: 1024px) 680px, (min-width: 640px) 50vw, 100vw",
-    body: "flex-col p-4 sm:p-6",
-    meta: "justify-between",
-    title: "mt-2 text-lg leading-snug sm:text-2xl",
-    footer: "mt-auto items-center justify-between pt-5",
-    buttonSize: "md",
+    article: "flex-col",
+    image: `grow ${cardImage}`,
+    imageSizes: "(min-width: 1024px) 50vw, 100vw",
+    badge: cardBadge,
+    body: "items-start gap-5 pt-3.5",
+    title: "text-lg lg:text-2xl",
+    price: "",
   },
-  /** One line of a list. The list draws the panel around it. */
+  /** The image on the left. On phones the price moves under the name. */
   row: {
-    article:
-      "gap-4 p-4 transition-colors hover:bg-surface-secondary has-[a:focus-visible]:-outline-offset-2 sm:items-center",
-    image: "w-24 shrink-0 self-start overflow-hidden rounded-lg sm:w-32 sm:self-center",
-    imageSizes: "128px",
-    body: "flex-col sm:flex-row sm:items-center sm:gap-5",
-    meta: "flex-wrap justify-between sm:justify-start",
-    title: "mt-1 leading-snug",
-    footer:
-      "mt-3 items-center justify-between sm:mt-0 sm:shrink-0 sm:flex-col sm:items-end",
-    buttonSize: "sm",
+    article: "items-center gap-4 sm:gap-5",
+    image:
+      "aspect-4/3 w-32 shrink-0 rounded-2xl group-hover:rounded-[2rem] lg:w-28 xl:w-34 2xl:w-40",
+    imageSizes: "160px",
+    badge: "top-1.5 right-1.5 h-6 px-2 text-xs",
+    body: "min-w-0 flex-1 gap-x-5 gap-y-1.5 max-sm:flex-col sm:items-center",
+    title: "sm:text-lg",
+    price: "max-sm:flex-row max-sm:items-baseline max-sm:gap-2",
   },
-} as const;
+};
+
+export type ProductCardLayout = keyof typeof layouts;
 
 type ProductCardProps = {
   product: ProductSummary;
   /** Shown when the product was recommended. */
   reason?: string;
-  layout?: keyof typeof layouts;
+  layout?: ProductCardLayout;
 };
 
+/** The image stands alone, with the details on the page next to it. */
 export function ProductCard({
   product,
   reason,
@@ -61,10 +58,10 @@ export function ProductCard({
   const styles = layouts[layout];
 
   return (
-    <article
-      className={`relative flex h-full overflow-hidden bg-surface has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-focus ${styles.article}`}
-    >
-      <div className={`relative aspect-4/3 bg-default ${styles.image}`}>
+    <article className={`group relative flex h-full ${styles.article}`}>
+      <div
+        className={`relative overflow-hidden bg-default outline-offset-3 transition-[translate,border-radius] duration-300 ease-out group-hover:-translate-y-1 group-has-[a:focus-visible]:outline-2 group-has-[a:focus-visible]:outline-focus motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 ${styles.image}`}
+      >
         <Image
           src={product.thumbnail}
           alt=""
@@ -72,22 +69,23 @@ export function ProductCard({
           sizes={styles.imageSizes}
           className="object-cover"
         />
-      </div>
-
-      <div className={`flex min-w-0 flex-1 ${styles.body}`}>
-        <div className="min-w-0 flex-1">
-          <div
-            className={`flex items-center gap-x-3 text-sm text-muted ${styles.meta}`}
+        {product.ratingCount > 0 && (
+          <p
+            className={`absolute flex items-center rounded-full bg-surface text-muted ${styles.badge}`}
           >
-            <span>{product.category.name}</span>
             <ProductRating
               average={product.ratingAverage}
               count={product.ratingCount}
+              isCompact={layout === "row"}
             />
-          </div>
+          </p>
+        )}
+      </div>
 
+      <div className={`flex justify-between ${styles.body}`}>
+        <div className="max-w-full min-w-0">
           <h3
-            className={`line-clamp-2 font-semibold tracking-[-0.01em] ${styles.title}`}
+            className={`line-clamp-2 leading-snug font-semibold tracking-[-0.015em] text-pretty wrap-break-word ${styles.title}`}
           >
             {/* The link covers the whole card. */}
             <Link
@@ -97,36 +95,20 @@ export function ProductCard({
               {product.name}
             </Link>
           </h3>
-          <p className="mt-1 truncate text-sm text-muted">
+          <p className="mt-0.5 truncate text-sm text-muted">
             by {product.sellerName}
           </p>
-          {reason && (
-            <p className="mt-3 border-l-3 border-sunshine pl-3 text-sm">
-              {reason}
-            </p>
-          )}
         </div>
-
-        <div className={`flex gap-x-3 gap-y-2 ${styles.footer}`}>
-          <ProductPrice
-            regularPrice={product.regularPrice}
-            finalPrice={product.finalPrice}
-          />
-          {/* Visual cue only: the title link is already the click target. */}
-          <span
-            aria-hidden
-            className={buttonVariants({
-              variant: "tertiary",
-              size: styles.buttonSize,
-              // The usual grey is almost the card's own colour in dark.
-              className:
-                "dark:[--button-bg:color-mix(in_srgb,var(--foreground)_16%,transparent)]",
-            })}
-          >
-            View details
-          </span>
-        </div>
+        <ProductPrice
+          regularPrice={product.regularPrice}
+          finalPrice={product.finalPrice}
+          isStacked
+          className={styles.price}
+        />
       </div>
+      {reason && (
+        <p className="mt-3 border-l-3 border-sunshine pl-3 text-sm">{reason}</p>
+      )}
     </article>
   );
 }

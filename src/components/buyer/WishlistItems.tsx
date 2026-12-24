@@ -41,7 +41,7 @@ export function WishlistItems() {
   }
 
   return (
-    <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:gap-x-8 lg:gap-y-14 xl:grid-cols-3">
       {data.map((product) => (
         <li key={product.id} className="flex flex-col gap-3">
           <div className="flex-1">
