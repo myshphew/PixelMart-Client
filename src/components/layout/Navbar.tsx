@@ -5,13 +5,14 @@ import { CartLink } from "./CartLink";
 import { MobileMenu } from "./MobileMenu";
 import { NavList } from "./NavList";
 import { NavSearch } from "./NavSearch";
+import { StickyHeader } from "./StickyHeader";
 
 /** On a phone, the open search takes the whole bar. */
 const hiddenBySearch = "max-sm:group-has-[[data-search=open]]/navbar:hidden";
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background">
+    <StickyHeader>
       <Container className="group/navbar flex h-18 items-center gap-1">
         <div className={`flex ${hiddenBySearch}`}>
           <Logo size="sm" />
@@ -30,6 +31,6 @@ export function Navbar() {
           <MobileMenu />
         </div>
       </Container>
-    </header>
+    </StickyHeader>
   );
 }
