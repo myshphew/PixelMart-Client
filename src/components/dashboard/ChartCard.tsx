@@ -46,6 +46,8 @@ export function ChartCard({
             variant="ghost"
             aria-label={`${showTable ? "Show chart" : "Show table"}: ${title}`}
             onPress={() => setShowTable(!showTable)}
+            // Its text lines up with the title and the edge of the chart.
+            className="-my-1.5 -me-3 md:-my-1"
           >
             {showTable ? "Chart" : "Table"}
           </Button>
