@@ -11,7 +11,7 @@ export function RecentlyAdded() {
       getProducts={getNewestProducts}
       count={6}
       emptyMessage="No products have been added yet."
-      className="pb-16 sm:pb-24"
+      className="pb-20 sm:pb-28 lg:pb-36"
     />
   );
 }

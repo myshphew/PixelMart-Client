@@ -40,7 +40,7 @@ const reasons: Reason[] = [
 
 export function WhyPixelMart() {
   return (
-    <section aria-labelledby="why-heading" className="pb-16 sm:pb-24">
+    <section aria-labelledby="why-heading" className="pb-20 sm:pb-28 lg:pb-36">
       <Container className="grid items-start gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <SectionHeading
           id="why-heading"

@@ -6,7 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function SellerCta() {
   return (
-    <section aria-labelledby="seller-cta-heading" className="pb-16 sm:pb-24">
+    <section aria-labelledby="seller-cta-heading" className="pb-20 sm:pb-28 lg:pb-36">
       <Container>
         <Reveal>
           <div className="grid overflow-hidden rounded-xl bg-accent text-white md:grid-cols-[1.3fr_1fr]">

@@ -11,7 +11,7 @@ export function FeaturedProducts() {
       getProducts={getFeaturedProducts}
       count={6}
       emptyMessage="There are no featured products right now."
-      className="py-16 sm:py-24"
+      className="pt-16 pb-20 sm:pt-24 sm:pb-28 lg:pb-36"
     />
   );
 }

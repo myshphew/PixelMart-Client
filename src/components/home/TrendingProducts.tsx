@@ -12,7 +12,7 @@ export function TrendingProducts() {
       count={6}
       emptyMessage="Nothing is trending yet."
       layout="showcase"
-      className="pb-16 sm:pb-24"
+      className="pb-20 sm:pb-28 lg:pb-36"
     />
   );
 }
