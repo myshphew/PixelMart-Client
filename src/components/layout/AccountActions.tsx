@@ -52,7 +52,7 @@ export function AccountActions({
   }
 
   // Hidden until we know, so signed-in people don't see "Login" flash by.
-  const visibility = isPending ? "invisible" : "";
+  const guestClass = `${isStacked ? "" : "md:h-10"} ${isPending ? "invisible" : ""}`;
 
   return (
     <>
@@ -61,7 +61,7 @@ export function AccountActions({
         href="/login"
         variant={isStacked ? "outline" : "ghost"}
         onClick={onNavigate}
-        className={visibility}
+        className={guestClass}
       >
         Login
       </ButtonLink>
@@ -69,7 +69,7 @@ export function AccountActions({
         {...layout}
         href="/register"
         onClick={onNavigate}
-        className={visibility}
+        className={guestClass}
       >
         Register
       </ButtonLink>

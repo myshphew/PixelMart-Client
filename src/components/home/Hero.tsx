@@ -3,17 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SearchBar } from "@/components/products/SearchBar";
+import { categoryNav } from "@/lib/navigation";
 import { ProductWall, ProductWallSkeleton } from "./ProductWall";
-
-/** Slugs must match the categories created by the server's seed script. */
-const assetTypes = [
-  { label: "UI kits", slug: "ui-kits" },
-  { label: "Fonts", slug: "fonts" },
-  { label: "Icons", slug: "icons" },
-  { label: "Templates", slug: "templates" },
-  { label: "3D", slug: "3d" },
-  { label: "Audio", slug: "audio" },
-];
 
 /**
  * The text sits in the open middle of a wall of products, like the single
@@ -39,10 +30,10 @@ export function Hero() {
         <SearchBar className="mt-8 text-left" />
         <nav aria-label="Browse by asset type" className="mt-5">
           <ul className="flex flex-wrap justify-center gap-2">
-            {assetTypes.map(({ label, slug }) => (
-              <li key={slug}>
+            {categoryNav.map(({ label, href }) => (
+              <li key={href}>
                 <Link
-                  href={`/products?category=${slug}`}
+                  href={href}
                   className="flex h-10 items-center rounded-full border border-border bg-surface px-4 text-sm font-semibold transition-colors hover:border-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                 >
                   {label}

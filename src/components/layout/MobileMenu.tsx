@@ -16,7 +16,7 @@ export function MobileMenu() {
         aria-label="Open menu"
         className="size-11 lg:hidden"
       >
-        <Menu />
+        <Menu className="size-5" />
       </Button>
       <Drawer.Backdrop>
         <Drawer.Content placement="right">

@@ -35,6 +35,16 @@ export const mainNav: NavItem[] = [
   },
 ];
 
+/** Slugs must match the categories created by the server's seed script. */
+export const categoryNav: NavItem[] = [
+  { label: "UI kits", href: "/products?category=ui-kits" },
+  { label: "Fonts", href: "/products?category=fonts" },
+  { label: "Icons", href: "/products?category=icons" },
+  { label: "Templates", href: "/products?category=templates" },
+  { label: "3D", href: "/products?category=3d" },
+  { label: "Audio", href: "/products?category=audio" },
+];
+
 /** Add each dashboard page here when it is built. */
 export const dashboardNav: Record<Role, DashboardNavItem[]> = {
   buyer: [

@@ -6,20 +6,25 @@ import { MobileMenu } from "./MobileMenu";
 import { NavList } from "./NavList";
 import { NavSearch } from "./NavSearch";
 
+/** On a phone, the open search takes the whole bar. */
+const hiddenBySearch = "max-sm:group-has-[[data-search=open]]/navbar:hidden";
+
 export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <Container className="flex h-18 items-center gap-5">
-        <Logo />
+      <Container className="group/navbar flex h-18 items-center gap-1">
+        <div className={`flex ${hiddenBySearch}`}>
+          <Logo size="sm" />
+        </div>
 
-        <nav aria-label="Main" className="hidden self-stretch lg:block">
+        <nav aria-label="Main" className="mx-4 hidden self-stretch lg:block">
           <NavList look="bar" className="flex h-full" />
         </nav>
 
-        <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-1">
-          <NavSearch />
+        <NavSearch />
+        <div className={`flex items-center gap-1 lg:gap-2.5 ${hiddenBySearch}`}>
           <CartLink />
-          <div className="hidden items-center gap-2 lg:flex">
+          <div className="hidden min-w-0 items-center gap-2 lg:flex">
             <AccountActions />
           </div>
           <MobileMenu />

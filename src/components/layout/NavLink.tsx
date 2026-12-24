@@ -12,8 +12,8 @@ const looks = {
   },
   /** As tall as the navbar, so the marker sits on its bottom edge. */
   bar: {
-    link: "flex h-full px-3.5 text-[0.9375rem] font-medium -outline-offset-4",
-    marker: "inset-x-3.5 -bottom-px h-0.75",
+    link: "flex h-full px-2.5 text-sm font-medium -outline-offset-4",
+    marker: "inset-x-2.5 -bottom-px h-0.75",
   },
   /** Full width, for the phone menu. */
   menu: {
