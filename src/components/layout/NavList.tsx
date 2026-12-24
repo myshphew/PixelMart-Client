@@ -6,7 +6,7 @@ import { NavLink, type NavLook } from "./NavLink";
 
 type NavListProps = {
   className: string;
-  look?: NavLook;
+  look: NavLook;
   onNavigate?: () => void;
 };
 

@@ -6,10 +6,6 @@ import { Suspense } from "react";
 import type { NavItem } from "@/lib/navigation";
 
 const looks = {
-  plain: {
-    link: "inline-flex py-2 text-[0.9375rem] font-medium outline-offset-4",
-    marker: "-bottom-0.5 left-0 size-1.5 rounded-[1px]",
-  },
   /** As tall as the navbar, so the marker sits on its bottom edge. */
   bar: {
     link: "flex h-full px-2.5 text-sm font-medium -outline-offset-4",
@@ -26,13 +22,13 @@ export type NavLook = keyof typeof looks;
 
 type NavLinkProps = {
   item: NavItem;
-  look?: NavLook;
+  look: NavLook;
   onNavigate?: () => void;
 };
 
 function BaseLink({
   item,
-  look = "plain",
+  look,
   onNavigate,
   isActive = false,
 }: NavLinkProps & { isActive?: boolean }) {

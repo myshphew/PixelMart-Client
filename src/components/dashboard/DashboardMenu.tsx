@@ -31,7 +31,7 @@ export function DashboardMenu({ role }: { role: Role }) {
               <DashboardNav role={role} onNavigate={menu.close} />
             </Drawer.Body>
             <Drawer.Footer>
-              <DashboardFooter onNavigate={menu.close} />
+              <DashboardFooter role={role} onNavigate={menu.close} />
             </Drawer.Footer>
           </Drawer.Dialog>
         </Drawer.Content>

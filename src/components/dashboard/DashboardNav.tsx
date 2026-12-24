@@ -6,6 +6,9 @@ import { Suspense } from "react";
 import { dashboardNav } from "@/lib/navigation";
 import type { Role } from "@/lib/roles";
 
+export const navItemClass =
+  "group flex h-11 items-center gap-3 rounded-xl px-4 font-medium text-muted transition-colors hover:bg-default hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus aria-[current=page]:bg-default aria-[current=page]:font-semibold aria-[current=page]:text-foreground";
+
 /**
  * The link for this page or, except for the overview, for a page above it. The
  * longest one wins, so "Add Product" doesn't also mark "My Products".
@@ -53,7 +56,7 @@ function NavItems({
             href={href}
             onClick={onNavigate}
             aria-current={href === current ? "page" : undefined}
-            className="group flex h-11 items-center gap-3 rounded-xl px-4 font-medium text-muted transition-colors hover:bg-default hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus aria-[current=page]:bg-default aria-[current=page]:font-semibold aria-[current=page]:text-foreground"
+            className={navItemClass}
           >
             <Icon aria-hidden className="size-4.5 shrink-0" />
             {label}
