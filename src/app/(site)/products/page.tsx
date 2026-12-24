@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AiFinderModal } from "@/components/ai/AiFinderModal";
+import { ActiveFilters } from "@/components/products/filters/ActiveFilters";
 import { FiltersDrawer } from "@/components/products/filters/FiltersDrawer";
 import { ProductFilters } from "@/components/products/filters/ProductFilters";
 import {
@@ -23,6 +24,7 @@ import {
   type ProductQuery,
 } from "@/lib/product-query";
 import { getProducts } from "@/lib/products";
+import type { ProductPage } from "@/types/product";
 
 export const metadata: Metadata = {
   title: "Explore Products",
@@ -60,6 +62,10 @@ async function Explorer({
   const { search = "", ...rest } = query;
   const keep = Object.fromEntries(toSearchParams({ ...rest, page: 1 }));
 
+  // One request, shared by the count and the grid.
+  const results = getProducts(query);
+  const resultsKey = toSearchParams(query).toString();
+
   return (
     <>
       <SearchBar defaultValue={search} keep={keep} className="mt-8" />
@@ -68,19 +74,29 @@ async function Explorer({
           {filters}
         </aside>
         <div id={RESULTS_ID} className="min-w-0 scroll-mt-24">
-          <div className="mb-5 flex items-center justify-between gap-3">
-            <FiltersDrawer filterCount={countFilters(query)}>
-              {filters}
-            </FiltersDrawer>
-            <div className="ml-auto">
+          <div className="mb-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+              <FiltersDrawer filterCount={countFilters(query)}>
+                {filters}
+              </FiltersDrawer>
+              {/* Phones have no room for it beside the two buttons. */}
+              <p
+                role="status"
+                className="min-w-0 flex-1 text-muted wrap-anywhere max-sm:order-last max-sm:basis-full"
+              >
+                <Suspense key={resultsKey} fallback={<>&nbsp;</>}>
+                  <ResultCount results={results} search={query.search} />
+                </Suspense>
+              </p>
               <SortSelect query={query} />
             </div>
+            <ActiveFilters query={query} categories={categories} />
           </div>
           <Suspense
-            key={toSearchParams(query).toString()}
+            key={resultsKey}
             fallback={<ProductGridSkeleton count={12} layout="sidebar" />}
           >
-            <Results query={query} />
+            <Results query={query} results={results} />
           </Suspense>
         </div>
       </div>
@@ -88,8 +104,25 @@ async function Explorer({
   );
 }
 
-async function Results({ query }: { query: ProductQuery }) {
-  const { items, total, page, totalPages } = await getProducts(query);
+type ResultsProps = { query: ProductQuery; results: Promise<ProductPage> };
+
+async function ResultCount({
+  results,
+  search,
+}: Pick<ResultsProps, "results"> & Pick<ProductQuery, "search">) {
+  const { total } = await results;
+
+  return (
+    <>
+      <span className="font-semibold text-foreground">{total}</span>{" "}
+      {total === 1 ? "product" : "products"}
+      {search && ` for “${search}”`}
+    </>
+  );
+}
+
+async function Results({ query, results }: ResultsProps) {
+  const { items, total, page, totalPages } = await results;
 
   if (total === 0) {
     const hasFilters = countFilters(query) > 0;
@@ -112,11 +145,6 @@ async function Results({ query }: { query: ProductQuery }) {
 
   return (
     <>
-      <p role="status" className="mb-5 text-muted wrap-anywhere">
-        <span className="font-semibold text-foreground">{total}</span>{" "}
-        {total === 1 ? "product" : "products"}
-        {query.search && ` for “${query.search}”`}
-      </p>
       <ProductGrid products={items} layout="sidebar" />
       <Pagination
         pathname="/products"
