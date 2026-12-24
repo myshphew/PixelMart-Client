@@ -29,7 +29,7 @@ export function MobileMenu() {
               <nav aria-label="Mobile" className="py-6">
                 <NavList
                   className="flex flex-col gap-1"
-                  isLarge
+                  look="menu"
                   onNavigate={menu.close}
                 />
               </nav>

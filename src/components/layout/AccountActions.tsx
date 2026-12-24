@@ -2,9 +2,11 @@
 
 import { Button } from "@heroui/react";
 import Link from "next/link";
+import { Avatar } from "@/components/ui/Avatar";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { useLogout } from "@/hooks/useLogout";
 import { authClient } from "@/lib/auth-client";
+import { AccountMenu } from "./AccountMenu";
 
 type AccountActionsProps = {
   /** Full-width buttons, for the mobile menu. */
@@ -12,7 +14,7 @@ type AccountActionsProps = {
   onNavigate?: () => void;
 };
 
-/** Login and Register for guests, Dashboard and Logout for everyone else. */
+/** Login and Register for guests, the profile and Log out for everyone else. */
 export function AccountActions({
   isStacked = false,
   onNavigate,
@@ -21,24 +23,25 @@ export function AccountActions({
   const { logout, isLoggingOut } = useLogout(onNavigate);
   const layout = isStacked ? ({ size: "lg", fullWidth: true } as const) : {};
 
+  if (session && !isStacked) return <AccountMenu user={session.user} />;
+
   if (session) {
     return (
       <>
         <Link
           href="/profile"
-          title="Your profile"
           onClick={onNavigate}
-          className="max-w-40 truncate rounded-sm px-2 py-2 text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus"
+          className="flex w-full items-center gap-3 rounded-xl p-2 transition-colors hover:bg-default focus-visible:outline-2 focus-visible:outline-focus"
         >
-          <span className="sr-only">Your profile: </span>
-          {session.user.name}
+          <Avatar name={session.user.name} photo={session.user.image} />
+          <span className="min-w-0 text-sm leading-tight">
+            <span className="block truncate font-semibold">
+              {session.user.name}
+            </span>
+            <span className="text-muted">Your profile</span>
+          </span>
         </Link>
-        <ButtonLink
-          {...layout}
-          href="/dashboard"
-          variant={isStacked ? "primary" : "ghost"}
-          onClick={onNavigate}
-        >
+        <ButtonLink {...layout} href="/dashboard" onClick={onNavigate}>
           Dashboard
         </ButtonLink>
         <Button
