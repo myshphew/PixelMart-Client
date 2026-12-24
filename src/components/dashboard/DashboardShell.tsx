@@ -29,7 +29,7 @@ export function DashboardShell({ role, children }: DashboardShellProps) {
           <DashboardMenu role={role} />
         </header>
         <main id="main" className="flex-1 px-5 py-8 sm:px-8 lg:py-10">
-          {children}
+          <div className="mx-auto max-w-7xl">{children}</div>
         </main>
       </div>
     </div>
