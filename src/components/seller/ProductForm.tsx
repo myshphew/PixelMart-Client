@@ -255,10 +255,8 @@ export function ProductForm({
       <FormMessage message={message} />
       <Button
         type="submit"
-        size="lg"
         isDisabled={uploads > 0}
         isPending={formState.isSubmitting}
-        className="h-12 md:h-12"
       >
         {uploads > 0
           ? "Waiting for uploads…"

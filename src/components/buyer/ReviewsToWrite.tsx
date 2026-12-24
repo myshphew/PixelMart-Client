@@ -53,7 +53,11 @@ export function ReviewsToWrite() {
               by {sellerName}, bought {formatLocalDate(purchasedAt)}
             </p>
           </div>
-          <ReviewButton product={{ id: productId, name }} variant="primary" />
+          <ReviewButton
+            product={{ id: productId, name }}
+            variant="primary"
+            size="sm"
+          />
         </li>
       ))}
     </ul>

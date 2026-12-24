@@ -188,7 +188,7 @@ function EditProfile({ profile }: { profile: Profile }) {
           type="submit"
           isDisabled={!formState.isDirty}
           isPending={formState.isSubmitting}
-          className="mt-6 h-11 px-5 md:h-11"
+          className="mt-6"
         >
           {formState.isSubmitting ? "Saving…" : "Save changes"}
         </Button>

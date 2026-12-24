@@ -54,11 +54,11 @@ export function ManageUserDialog({ user, onClose }: ManageUserDialogProps) {
           </p>
         )}
 
-        <div className="flex items-end gap-3">
+        <div className="space-y-3">
           <Select
             value={role}
             onChange={(key) => setRole(key as Role)}
-            className="flex-1"
+            fullWidth
           >
             <Label className="font-semibold">Role</Label>
             <Select.Trigger className="min-h-11 items-center rounded-xl border border-foreground/25">
@@ -81,7 +81,6 @@ export function ManageUserDialog({ user, onClose }: ManageUserDialogProps) {
             </Select.Popover>
           </Select>
           <Button
-            className="h-11 md:h-11"
             isDisabled={role === user.role || update.isPending}
             onPress={() => update.mutate({ role })}
           >
