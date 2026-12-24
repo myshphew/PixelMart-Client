@@ -48,7 +48,7 @@ export function ReviewsToWrite() {
             className="aspect-4/3 w-20 shrink-0 rounded-lg bg-default object-cover"
           />
           <div className="min-w-40 flex-1">
-            <p className="font-semibold wrap-anywhere">{name}</p>
+            <p className="text-sm font-semibold wrap-anywhere">{name}</p>
             <p className="mt-1 text-sm text-muted">
               by {sellerName}, bought {formatLocalDate(purchasedAt)}
             </p>

@@ -27,7 +27,7 @@ export function RecentDownloads({
               className="flex items-center justify-between gap-4 py-3"
             >
               <div className="min-w-0">
-                <p className="wrap-anywhere">{name}</p>
+                <p className="text-sm font-semibold wrap-anywhere">{name}</p>
                 <p className="text-sm text-muted">
                   {formatLocalDateTime(downloadedAt)}
                 </p>

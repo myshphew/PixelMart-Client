@@ -47,7 +47,7 @@ export function MyReviews() {
         {items.map((review) => (
           <li key={review.id} className="py-5">
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-              <p className="font-semibold wrap-anywhere">
+              <p className="text-sm font-semibold wrap-anywhere">
                 {review.product.name}
               </p>
               <p className="text-sm text-muted">

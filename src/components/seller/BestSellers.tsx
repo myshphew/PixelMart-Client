@@ -22,7 +22,7 @@ export function BestSellers({ products }: { products: BestSeller[] }) {
             >
               <Link
                 href={`/dashboard/seller/products/${id}`}
-                className="min-w-0 underline-offset-4 wrap-anywhere hover:underline"
+                className="min-w-0 text-sm font-semibold underline-offset-4 wrap-anywhere hover:underline"
               >
                 {name}
               </Link>

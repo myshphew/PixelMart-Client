@@ -93,7 +93,7 @@ function ReviewList({ query, isFiltered, onPageChange }: ReviewListProps) {
             <li key={id} className="py-5">
               <Link
                 href={`/dashboard/seller/products/${product.id}`}
-                className="font-semibold underline-offset-4 wrap-anywhere hover:underline"
+                className="text-sm font-semibold underline-offset-4 wrap-anywhere hover:underline"
               >
                 {product.name}
               </Link>

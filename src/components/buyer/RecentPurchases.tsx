@@ -32,7 +32,7 @@ export function RecentPurchases({ orders, basePath }: RecentPurchasesProps) {
             <div className="min-w-0">
               <Link
                 href={`${basePath}/${id}`}
-                className="underline-offset-4 wrap-anywhere hover:underline"
+                className="text-sm font-semibold underline-offset-4 wrap-anywhere hover:underline"
               >
                 {productNames[0]}
                 {productNames.length > 1 &&
