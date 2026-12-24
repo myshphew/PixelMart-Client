@@ -4,13 +4,14 @@ import { Button, Skeleton } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
 import { ChartCard } from "@/components/dashboard/ChartCard";
 import { MonthlyBarChart, TrendChart } from "@/components/dashboard/charts";
-import { StatCard } from "@/components/dashboard/StatCard";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { StatCard, StatList } from "@/components/dashboard/StatCard";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api } from "@/lib/api";
 import { formatMonth, formatPrice } from "@/lib/format";
 import type { SellerStatsData } from "@/types/seller";
 import { BestSellers } from "./BestSellers";
+import { FirstSaleSteps } from "./FirstSaleSteps";
+import { ProductStatusBar } from "./ProductStatusBar";
 
 export function SellerOverview() {
   const { data, error, refetch } = useQuery({
@@ -30,20 +31,9 @@ export function SellerOverview() {
   }
 
   if (data.products === 0) {
-    return (
-      <EmptyState
-        title="No products yet"
-        description="Your products, sales and earnings will appear here."
-        action={
-          <ButtonLink href="/dashboard/seller/products/add">
-            Add a product
-          </ButtonLink>
-        }
-      />
-    );
+    return <FirstSaleSteps products={0} approvedProducts={0} />;
   }
 
-  const products = "/dashboard/seller/products";
   const sales = data.monthly.map(({ month, sales }) => ({
     label: formatMonth(month),
     value: sales,
@@ -55,41 +45,44 @@ export function SellerOverview() {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard
-          label="Total sales"
-          value={data.sales}
-          href="/dashboard/seller/sales"
+      {data.sales === 0 && (
+        <FirstSaleSteps
+          products={data.products}
+          approvedProducts={data.approvedProducts}
         />
+      )}
+      <div className="grid gap-4 sm:grid-cols-2">
         <StatCard
+          isLead
           label="Estimated earnings"
           value={formatPrice(data.net)}
+          note="After PixelMart’s 10% commission"
           href="/dashboard/seller/earnings"
         />
-        <StatCard
-          label="Average rating"
-          value={data.ratingCount ? data.ratingAverage.toFixed(1) : "None yet"}
-          href="/dashboard/seller/reviews"
+        <StatList
+          stats={[
+            {
+              label: "Total sales",
+              value: data.sales,
+              href: "/dashboard/seller/sales",
+            },
+            {
+              label: "Average rating",
+              value: data.ratingCount
+                ? data.ratingAverage.toFixed(1)
+                : "None yet",
+              href: "/dashboard/seller/reviews",
+            },
+          ]}
         />
       </div>
-      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <StatCard label="All products" value={data.products} href={products} />
-        <StatCard
-          label="Approved"
-          value={data.approvedProducts}
-          href={products}
-        />
-        <StatCard
-          label="Pending"
-          value={data.pendingProducts}
-          href={products}
-        />
-        <StatCard
-          label="Rejected"
-          value={data.rejectedProducts}
-          href={products}
-        />
-      </div>
+      <ProductStatusBar
+        products={data.products}
+        approvedProducts={data.approvedProducts}
+        pendingProducts={data.pendingProducts}
+        rejectedProducts={data.rejectedProducts}
+        href="/dashboard/seller/products"
+      />
 
       <div className="grid gap-4 xl:grid-cols-2">
         <ChartCard

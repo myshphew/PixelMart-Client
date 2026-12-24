@@ -8,11 +8,12 @@ import {
   MonthlyBarChart,
   TrendChart,
 } from "@/components/dashboard/charts";
-import { StatCard } from "@/components/dashboard/StatCard";
+import { StatCard, StatList } from "@/components/dashboard/StatCard";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api } from "@/lib/api";
 import { formatMonth, formatPrice } from "@/lib/format";
 import type { AdminStatsData } from "@/types/account";
+import { ReviewQueue } from "./ReviewQueue";
 
 export function AdminOverview() {
   const { data, error, refetch } = useQuery({
@@ -52,32 +53,44 @@ export function AdminOverview() {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <div className="col-span-2">
+          <ReviewQueue
+            queues={[
+              {
+                label: "Products to review",
+                count: data.pendingProducts,
+                href: products,
+              },
+              {
+                label: "Applications to review",
+                count: data.pendingApplications,
+                href: "/dashboard/admin/sellers",
+              },
+            ]}
+          />
+        </div>
         <StatCard
-          label="Applications to review"
-          value={data.pendingApplications}
-          href="/dashboard/admin/sellers"
-        />
-        <StatCard
-          label="Products to review"
-          value={data.pendingProducts}
-          href={products}
+          label="Gross revenue"
+          value={formatPrice(data.revenue)}
+          note="Before sellers get their 90%"
+          href="/dashboard/admin/payments"
         />
         <StatCard
           label="Orders"
           value={data.orders}
           href="/dashboard/admin/orders"
         />
-        <StatCard
-          label="Gross revenue"
-          value={formatPrice(data.revenue)}
-          href="/dashboard/admin/payments"
-        />
-        <StatCard label="All products" value={data.products} href={products} />
-        <StatCard label="All users" value={data.users} href={users} />
-        <StatCard label="Buyers" value={data.buyers} href={users} />
-        <StatCard label="Sellers" value={data.sellers} href={users} />
       </div>
+      <StatList
+        isRow
+        stats={[
+          { label: "All products", value: data.products, href: products },
+          { label: "All users", value: data.users, href: users },
+          { label: "Buyers", value: data.buyers, href: users },
+          { label: "Sellers", value: data.sellers, href: users },
+        ]}
+      />
 
       <div className="grid gap-4 xl:grid-cols-2">
         <ChartCard

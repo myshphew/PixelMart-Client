@@ -2,7 +2,7 @@
 
 import { Button, Skeleton } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
-import { StatCard } from "@/components/dashboard/StatCard";
+import { StatCard, StatList } from "@/components/dashboard/StatCard";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api } from "@/lib/api";
@@ -42,18 +42,24 @@ export function BuyerOverview() {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         <StatCard
-          label="Paid orders"
-          value={data.purchases}
+          isLead
+          label="Products to download"
+          value={data.products}
+          note="Open a purchase to get its files"
           href={purchases}
         />
-        <StatCard label="Total spent" value={formatPrice(data.spent)} />
-        <StatCard label="Products to download" value={data.products} />
-        <StatCard
-          label="Reviews written"
-          value={data.reviews}
-          href="/dashboard/buyer/reviews"
+        <StatList
+          stats={[
+            { label: "Paid orders", value: data.purchases, href: purchases },
+            { label: "Total spent", value: formatPrice(data.spent) },
+            {
+              label: "Reviews written",
+              value: data.reviews,
+              href: "/dashboard/buyer/reviews",
+            },
+          ]}
         />
       </div>
       <div className="grid items-start gap-4 xl:grid-cols-2">
