@@ -28,7 +28,7 @@ export function RecentPurchases({ orders, basePath }: RecentPurchasesProps) {
       </div>
       <ul className="mt-2 divide-y divide-border">
         {orders.map(({ id, productNames, total, paymentStatus, createdAt }) => (
-          <li key={id} className="flex items-center justify-between gap-4 py-3">
+          <li key={id} className="flex items-center justify-between gap-4 py-3 last:pb-0">
             <div className="min-w-0">
               <Link
                 href={`${basePath}/${id}`}

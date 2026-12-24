@@ -18,7 +18,7 @@ export function BestSellers({ products }: { products: BestSeller[] }) {
           {products.map(({ id, name, sales, net }) => (
             <li
               key={id}
-              className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3"
+              className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3 last:pb-0"
             >
               <Link
                 href={`/dashboard/seller/products/${id}`}

@@ -24,7 +24,7 @@ export function RecentDownloads({
           {downloads.map(({ orderId, productId, name, downloadedAt }) => (
             <li
               key={orderId + productId}
-              className="flex items-center justify-between gap-4 py-3"
+              className="flex items-center justify-between gap-4 py-3 last:pb-0"
             >
               <div className="min-w-0">
                 <p className="text-sm font-semibold wrap-anywhere">{name}</p>
