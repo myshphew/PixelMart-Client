@@ -20,14 +20,15 @@ const formatValue = (value: Stat["value"]) =>
   typeof value === "number" ? value.toLocaleString("en-US") : value;
 
 export function StatCard({ label, value, href, note, isLead }: StatCardProps) {
-  const className = `flex h-full flex-col ${cardClass}`;
+  const className = `@container flex h-full flex-col ${cardClass}`;
   const content = (
     <>
       <span className={isLead ? "font-semibold" : "text-sm text-muted"}>
         {label}
       </span>
       <span
-        className={`mt-2 block font-bold wrap-anywhere ${isLead ? "text-5xl tracking-[-0.03em]" : "text-3xl"}`}
+        // Shrinks in narrow cards, so an amount stays on one line.
+        className={`mt-2 block font-bold wrap-anywhere ${isLead ? "text-5xl tracking-display" : "text-[clamp(1rem,17cqw,1.875rem)] leading-[1.2]"}`}
       >
         {formatValue(value)}
       </span>
