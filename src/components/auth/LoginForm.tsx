@@ -48,7 +48,7 @@ export function LoginForm({ redirectTo, hasGoogle, errorCode }: LoginFormProps) 
         method="post"
         noValidate
         onSubmit={handleSubmit(onSubmit)}
-        className="space-y-5"
+        className="space-y-4"
       >
         <FormMessage message={message} />
         <FormField
@@ -68,7 +68,7 @@ export function LoginForm({ redirectTo, hasGoogle, errorCode }: LoginFormProps) 
           size="lg"
           fullWidth
           isPending={formState.isSubmitting}
-          className="h-12 md:h-12"
+          className="mt-1 h-12 md:h-12"
         >
           {formState.isSubmitting ? "Logging in…" : "Log in"}
         </Button>

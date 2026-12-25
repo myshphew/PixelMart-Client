@@ -55,7 +55,7 @@ export function RegisterForm({ redirectTo, hasGoogle }: RegisterFormProps) {
         method="post"
         noValidate
         onSubmit={handleSubmit(onSubmit)}
-        className="space-y-5"
+        className="space-y-4"
       >
         <FormMessage message={message} />
         <FormField
@@ -83,7 +83,7 @@ export function RegisterForm({ redirectTo, hasGoogle }: RegisterFormProps) {
           size="lg"
           fullWidth
           isPending={formState.isSubmitting}
-          className="h-12 md:h-12"
+          className="mt-1 h-12 md:h-12"
         >
           {formState.isSubmitting ? "Creating account…" : "Create account"}
         </Button>
