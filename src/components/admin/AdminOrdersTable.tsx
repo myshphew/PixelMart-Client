@@ -23,7 +23,6 @@ export function AdminOrdersTable() {
     <>
       <div className="mb-6 flex flex-wrap items-end gap-4">
         <SearchBox
-          label="Search orders by order ID or buyer email"
           placeholder="Order ID or email, then Enter"
           onSearch={(value) => setFilter("search", value)}
         />

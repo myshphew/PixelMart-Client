@@ -20,7 +20,6 @@ export function UsersTable() {
     <>
       <div className="mb-6 flex flex-wrap items-end gap-4">
         <SearchBox
-          label="Search users by name or email"
           placeholder="Name or email, then Enter"
           onSearch={(value) => setFilter("search", value)}
         />

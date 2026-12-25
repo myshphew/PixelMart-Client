@@ -1,9 +1,9 @@
 "use client";
 
-import { SearchField } from "@heroui/react";
 import Image from "next/image";
 import { DataTable } from "@/components/dashboard/DataTable";
 import { FilterSelect } from "@/components/dashboard/FilterSelect";
+import { SearchBox } from "@/components/dashboard/SearchBox";
 import { StatusChip } from "@/components/dashboard/StatusChip";
 import { ProductRating } from "@/components/products/ProductRating";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -24,18 +24,10 @@ export function SellerProductsTable() {
   return (
     <>
       <div className="mb-6 flex flex-wrap items-end gap-4">
-        <SearchField
-          aria-label="Search your products by name"
-          onSubmit={(value) => setFilter("search", value)}
-          onClear={() => setFilter("search", undefined)}
-          className="w-full sm:w-72"
-        >
-          <SearchField.Group className="h-11 rounded-xl">
-            <SearchField.SearchIcon />
-            <SearchField.Input placeholder="Name, then Enter" />
-            <SearchField.ClearButton />
-          </SearchField.Group>
-        </SearchField>
+        <SearchBox
+          placeholder="Name, then Enter"
+          onSearch={(value) => setFilter("search", value)}
+        />
         <FilterSelect
           label="Status"
           value={filters.status}

@@ -26,7 +26,6 @@ export function PaymentsTable() {
     <>
       <div className="mb-6 flex flex-wrap items-end gap-4">
         <SearchBox
-          label="Search payments by transaction ID"
           placeholder="Transaction ID, then Enter"
           onSearch={(value) => setFilter("search", value)}
         />
