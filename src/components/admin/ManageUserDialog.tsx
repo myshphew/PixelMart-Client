@@ -17,11 +17,19 @@ import { Facts } from "./DetailsDialog";
 type ManageUserDialogProps = { user: UserRow; onClose: () => void };
 type Change = { role: Role } | { status: UserRow["status"] };
 
+const aRole: Record<Role, string> = {
+  buyer: "a buyer",
+  seller: "a seller",
+  admin: "an admin",
+};
+
 export function ManageUserDialog({ user, onClose }: ManageUserDialogProps) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const { data: session } = authClient.useSession();
   const [role, setRole] = useState(user.role);
+  /** The change they still have to confirm. */
+  const [asking, setAsking] = useState<"role" | "block">();
   const isBlocked = user.status === "blocked";
   const isSelf = session?.user.id === user.id;
 
@@ -57,7 +65,10 @@ export function ManageUserDialog({ user, onClose }: ManageUserDialogProps) {
         <div className="space-y-3">
           <Select
             value={role}
-            onChange={(key) => setRole(key as Role)}
+            onChange={(key) => {
+              setRole(key as Role);
+              setAsking(undefined);
+            }}
             fullWidth
           >
             <Label className="font-semibold">Role</Label>
@@ -80,12 +91,23 @@ export function ManageUserDialog({ user, onClose }: ManageUserDialogProps) {
               </ListBox>
             </Select.Popover>
           </Select>
-          <Button
-            isDisabled={role === user.role || update.isPending}
-            onPress={() => update.mutate({ role })}
-          >
-            Save role
-          </Button>
+          {asking === "role" ? (
+            <Confirm
+              label="Confirm the new role"
+              question={`Make ${user.name} ${aRole[role]}?${user.role === "seller" ? " Their products leave the shop." : ""}`}
+              answer="Yes, change it"
+              isPending={update.isPending}
+              onYes={() => update.mutate({ role })}
+              onNo={() => setAsking(undefined)}
+            />
+          ) : (
+            <Button
+              isDisabled={role === user.role || update.isPending}
+              onPress={() => setAsking("role")}
+            >
+              Save role
+            </Button>
+          )}
         </div>
 
         <div className="border-t border-border pt-5">
@@ -98,18 +120,76 @@ export function ManageUserDialog({ user, onClose }: ManageUserDialogProps) {
                 ? " Their approved products go back on sale."
                 : " Their products leave the shop. Buyers keep their downloads.")}
           </p>
-          <Button
-            variant={isBlocked ? "outline" : "danger"}
-            isDisabled={update.isPending}
-            onPress={() =>
-              update.mutate({ status: isBlocked ? "active" : "blocked" })
-            }
-          >
-            {isBlocked ? "Unblock user" : "Block user"}
-          </Button>
+          {asking === "block" ? (
+            <Confirm
+              isDanger
+              label="Confirm the block"
+              question={`Block ${user.name}?`}
+              answer="Yes, block"
+              isPending={update.isPending}
+              onYes={() => update.mutate({ status: "blocked" })}
+              onNo={() => setAsking(undefined)}
+            />
+          ) : (
+            <Button
+              variant={isBlocked ? "outline" : "danger"}
+              isDisabled={update.isPending}
+              onPress={() =>
+                isBlocked
+                  ? update.mutate({ status: "active" })
+                  : setAsking("block")
+              }
+            >
+              {isBlocked ? "Unblock user" : "Block user"}
+            </Button>
+          )}
         </div>
       </div>
     </Dialog>
+  );
+}
+
+type ConfirmProps = {
+  label: string;
+  question: string;
+  answer: string;
+  isDanger?: boolean;
+  isPending: boolean;
+  onYes: () => void;
+  onNo: () => void;
+};
+
+/** Takes the place of the button that asked for the change. */
+function Confirm({
+  label,
+  question,
+  answer,
+  isDanger = false,
+  isPending,
+  onYes,
+  onNo,
+}: ConfirmProps) {
+  return (
+    <div
+      ref={(node) => node?.scrollIntoView({ block: "nearest" })}
+      role="group"
+      aria-label={label}
+    >
+      <p className="mb-3 font-semibold text-pretty wrap-anywhere">{question}</p>
+      {/* At the far end, a double click on the button before can't confirm. */}
+      <div className="flex justify-between gap-2">
+        <Button autoFocus variant="outline" onPress={onNo}>
+          Cancel
+        </Button>
+        <Button
+          variant={isDanger ? "danger" : "primary"}
+          isDisabled={isPending}
+          onPress={onYes}
+        >
+          {answer}
+        </Button>
+      </div>
+    </div>
   );
 }
 
@@ -124,12 +204,18 @@ function Details({ user }: { user: UserRow }) {
   return (
     <Facts
       facts={[
+        ["Status", <StatusChip key="status" status={data.status} />],
         ["Email", data.email],
         ["Phone", data.phone],
         ["Store", data.storeName],
         ["Bio", data.bio],
         ["Registered", formatLocalDate(data.createdAt)],
-        ["Seller application", data.applicationStatus && <StatusChip status={data.applicationStatus} />],
+        [
+          "Seller application",
+          data.applicationStatus && (
+            <StatusChip key="application" status={data.applicationStatus} />
+          ),
+        ],
         ["Purchases", String(data.purchases)],
         ["Reviews", String(data.reviews)],
         ["Products", data.role === "seller" && String(data.products)],
