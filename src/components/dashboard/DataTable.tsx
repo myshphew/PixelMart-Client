@@ -59,7 +59,14 @@ type DataTableProps<T> = RowsProps<T> & {
  * browsers can leave at the edge.
  */
 const ACTIONS = "Actions";
-const pinned = "sm:sticky sm:-end-px sm:z-10 sm:border-s sm:border-separator";
+const pinned = "sm:sticky sm:-end-px sm:z-10";
+
+/**
+ * Its cells can't be see-through, as others scroll under them. These are the
+ * solid versions of the row's two backgrounds.
+ */
+const pinnedCell =
+  "bg-surface! in-[tr:hover]:bg-[color-mix(in_oklab,var(--surface)_40%,var(--surface-secondary))]!";
 
 /** Shows that more columns are hidden: beside Actions, or at the edge on phones. */
 const shade = "bg-linear-to-l from-black/12 to-transparent dark:from-black/45";
@@ -176,9 +183,9 @@ function Rows<T extends object>({
                 {columns.map((column, index) => (
                   <Table.Cell
                     key={column.label}
-                    className={`${
+                    className={`in-[tr:last-child]:border-b-0 ${
                       column.label === ACTIONS
-                        ? `${pinnedClass} bg-surface! pe-3`
+                        ? `${pinnedClass} ${pinnedCell} pe-3`
                         : column.isNumber
                           ? "text-end"
                           : ""
