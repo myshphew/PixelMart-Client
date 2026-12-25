@@ -14,6 +14,7 @@ export type RecentDownload = {
   orderId: string;
   productId: string;
   name: string;
+  thumbnail?: string;
   downloadedAt: string;
 };
 

@@ -7,6 +7,8 @@ export type OrderStatus = "pending" | "completed" | "cancelled";
 export type OrderRow = {
   id: string;
   productNames: string[];
+  /** The first product's. */
+  thumbnail?: string;
   total: number;
   paymentStatus: PaymentStatus;
   orderStatus: OrderStatus;
@@ -76,7 +78,7 @@ export type OrderDetails = OrderTotals & {
 export type Buyer = { name: string; email: string | null };
 
 /** A row of GET /orders (admin) */
-export type AdminOrderRow = Omit<OrderRow, "orderStatus"> & { buyer: Buyer };
+export type AdminOrderRow = Omit<OrderRow, "orderStatus" | "thumbnail"> & { buyer: Buyer };
 
 /** GET /orders/:id (admin) */
 export type AdminOrder = OrderTotals &

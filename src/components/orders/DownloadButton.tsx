@@ -10,13 +10,20 @@ type DownloadButtonProps = {
   orderId: string;
   productId: string;
   productName: string;
-} & Pick<ComponentProps<typeof Button>, "size" | "fullWidth" | "className">;
+  /** Only the icon on phones, to leave room for a name beside it. */
+  isCompact?: boolean;
+} & Pick<
+  ComponentProps<typeof Button>,
+  "size" | "fullWidth" | "className" | "variant"
+>;
 
 /** Asks for a new link each time, as links stop working after a minute. */
 export function DownloadButton({
   orderId,
   productId,
   productName,
+  isCompact = false,
+  className,
   ...buttonProps
 }: DownloadButtonProps) {
   const queryClient = useQueryClient();
@@ -37,12 +44,15 @@ export function DownloadButton({
   return (
     <Button
       {...buttonProps}
+      className={
+        isCompact ? `${className} max-sm:size-10 max-sm:p-0` : className
+      }
       aria-label={`Download ${productName}`}
       isPending={download.isPending}
       onPress={() => download.mutate()}
     >
       <Download aria-hidden />
-      Download
+      <span className={isCompact ? "max-sm:hidden" : undefined}>Download</span>
     </Button>
   );
 }
