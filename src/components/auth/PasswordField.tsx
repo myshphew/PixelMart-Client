@@ -18,21 +18,24 @@ export function PasswordField<T extends FieldValues>(
   const Icon = isVisible ? EyeOff : Eye;
 
   return (
-    <FormField
-      {...props}
-      label="Password"
-      type={isVisible ? "text" : "password"}
-      suffix={
-        <Button
-          isIconOnly
-          variant="ghost"
-          aria-label={isVisible ? "Hide password" : "Show password"}
-          onPress={() => setIsVisible(!isVisible)}
-          className="size-9 rounded-lg md:size-9"
-        >
-          <Icon />
-        </Button>
-      }
-    />
+    // The blocks beside the form look away while someone is in here.
+    <div data-password>
+      <FormField
+        {...props}
+        label="Password"
+        type={isVisible ? "text" : "password"}
+        suffix={
+          <Button
+            isIconOnly
+            variant="ghost"
+            aria-label={isVisible ? "Hide password" : "Show password"}
+            onPress={() => setIsVisible(!isVisible)}
+            className="size-10 rounded-lg md:size-10"
+          >
+            <Icon />
+          </Button>
+        }
+      />
+    </div>
   );
 }
