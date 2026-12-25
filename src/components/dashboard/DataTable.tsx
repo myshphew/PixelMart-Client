@@ -10,7 +10,13 @@ import {
 import type { UseQueryResult } from "@tanstack/react-query";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { useRef, useState, type ReactNode, type RefObject } from "react";
+import {
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { EmptyState } from "@/components/ui/EmptyState";
 import type { Page } from "@/types/account";
 import { PageControls } from "./PageControls";
@@ -63,6 +69,16 @@ const pinnedShade =
 /** The styles round the last cell, which can be a hidden one on phones. */
 const phoneCorners =
   "max-sm:in-[tr:first-child]:rounded-se-(--radius-2xl) max-sm:in-[tr:last-child]:rounded-ee-(--radius-2xl)";
+
+/**
+ * Lets Tab go through the buttons in every row. The table would take it from
+ * the first row straight past the last.
+ */
+function tabThroughRows(event: KeyboardEvent<HTMLElement>) {
+  // A dialog opened from a row is outside the table, and handles Tab itself.
+  const isInTable = event.currentTarget.contains(event.target as Node);
+  if (event.key === "Tab" && isInTable) event.stopPropagation();
+}
 
 /** A paginated table with its loading, error and empty states. */
 export function DataTable<T extends object>({
@@ -123,7 +139,7 @@ function Rows<T extends object>({
   );
 
   return (
-    <Table className="nest-1/3xl">
+    <Table className="nest-1/3xl" onKeyDownCapture={tabThroughRows}>
       <Table.ScrollContainer ref={scrollRef}>
         <Table.Content
           aria-label={label}
