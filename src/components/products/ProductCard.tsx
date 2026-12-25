@@ -85,7 +85,7 @@ export function ProductCard({
       <div className={`flex justify-between ${styles.body}`}>
         <div className="max-w-full min-w-0">
           <h3
-            className={`line-clamp-2 leading-snug font-semibold tracking-[-0.015em] text-pretty wrap-break-word ${styles.title}`}
+            className={`line-clamp-2 leading-snug font-semibold tracking-heading text-pretty wrap-break-word ${styles.title}`}
           >
             {/* The link covers the whole card. */}
             <Link

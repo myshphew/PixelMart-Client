@@ -13,7 +13,7 @@ export function SellerCta() {
             <div className="p-7 sm:p-10 lg:p-16">
               <h2
                 id="seller-cta-heading"
-                className="max-w-lg text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-balance lg:text-5xl"
+                className="max-w-lg text-4xl leading-[1.08] font-extrabold tracking-display text-balance lg:text-5xl"
               >
                 Your work deserves to be discovered.
               </h2>

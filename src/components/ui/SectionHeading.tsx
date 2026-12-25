@@ -22,7 +22,7 @@ export function SectionHeading({
       <div>
         <Heading
           id={id}
-          className="text-3xl font-bold tracking-[-0.025em] text-balance sm:text-4xl"
+          className="text-3xl font-bold tracking-title text-balance sm:text-4xl"
         >
           {title}
         </Heading>

@@ -15,7 +15,7 @@ export default function NotFound() {
         <div className="relative aspect-480/180 w-full max-w-sm">
           <NotFoundArt />
         </div>
-        <h1 className="mt-10 text-3xl font-bold tracking-[-0.025em] text-balance sm:text-4xl">
+        <h1 className="mt-10 text-3xl font-bold tracking-title text-balance sm:text-4xl">
           We couldn’t find that page
         </h1>
         <p className="mt-3 text-pretty text-muted">

@@ -10,6 +10,11 @@
   --color-sunshine: #f5c84c;
   --color-mint: #62bfa1;
   --color-sky: #5da8e8;
+
+  /* Letter spacing: the largest text, page titles, then smaller headings. */
+  --tracking-display: -0.03em;
+  --tracking-title: -0.025em;
+  --tracking-heading: -0.015em;
 }
 
 @theme inline {

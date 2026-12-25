@@ -16,7 +16,7 @@ export function ReviewQueue({ queues }: ReviewQueueProps) {
           >
             <span className="font-semibold text-balance">{label}</span>
             <span
-              className={`mt-auto pt-2 text-5xl font-bold tracking-[-0.03em] ${count ? "" : "text-muted"}`}
+              className={`mt-auto pt-2 text-5xl font-bold tracking-display ${count ? "" : "text-muted"}`}
             >
               {count.toLocaleString("en-US")}
             </span>

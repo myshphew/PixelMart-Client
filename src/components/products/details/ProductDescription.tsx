@@ -14,7 +14,7 @@ export function ProductDescription({
     <section aria-labelledby="about-heading">
       <h2
         id="about-heading"
-        className={`font-bold ${isCompact ? "text-xl" : "text-2xl tracking-[-0.02em]"}`}
+        className={`font-bold ${isCompact ? "text-xl" : "text-2xl tracking-heading"}`}
       >
         About this product
       </h2>

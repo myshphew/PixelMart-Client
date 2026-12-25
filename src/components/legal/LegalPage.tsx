@@ -69,7 +69,7 @@ export function LegalPage({
             >
               <h2
                 id={`${id}-heading`}
-                className="mb-3 text-2xl font-bold tracking-[-0.02em]"
+                className="mb-3 text-2xl font-bold tracking-heading"
               >
                 {title}
               </h2>

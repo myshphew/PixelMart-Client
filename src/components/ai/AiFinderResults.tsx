@@ -75,7 +75,7 @@ function ResultsContent({
 
   return (
     <>
-      <h3 className="mb-5 text-xl font-bold tracking-[-0.015em] wrap-anywhere">
+      <h3 className="mb-5 text-xl font-bold tracking-heading wrap-anywhere">
         {items.length === 1 ? "1 product" : `${items.length} products`} for “
         {need}”
       </h3>

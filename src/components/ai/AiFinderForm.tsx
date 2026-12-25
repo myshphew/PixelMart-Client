@@ -64,7 +64,7 @@ export function AiFinderForm({
         <div className="md:pb-8">
           <h2
             id="ai-finder-heading"
-            className="text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-balance lg:text-5xl"
+            className="text-4xl leading-[1.08] font-extrabold tracking-display text-balance lg:text-5xl"
           >
             Tell us what you’re making
           </h2>

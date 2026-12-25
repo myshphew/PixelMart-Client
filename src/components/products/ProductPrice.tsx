@@ -24,7 +24,7 @@ export function ProductPrice({
         className={`flex shrink-0 flex-col items-end gap-1 pt-0.5 leading-none tabular-nums ${className}`}
       >
         {isDiscounted && <span className="sr-only">Sale price</span>}
-        <span className="text-[1.75rem] leading-none font-extrabold tracking-[-0.04em]">
+        <span className="text-[1.75rem] leading-none font-extrabold tracking-display">
           {formatPrice(finalPrice)}
         </span>
         {isDiscounted && (

@@ -69,7 +69,7 @@ export function HowItWorks() {
                 <div
                   className={`flex h-11 items-center justify-between px-4 text-ink lg:h-12 lg:px-5 ${bar}`}
                 >
-                  <h3 className="font-bold tracking-[-0.015em] lg:text-lg">
+                  <h3 className="font-bold tracking-heading lg:text-lg">
                     {index + 1}. {title}
                   </h3>
                   <WindowShapes />

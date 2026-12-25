@@ -36,7 +36,7 @@ export function ReviewNote({ review, index }: ReviewNoteProps) {
       <blockquote
         className={`mt-4 wrap-anywhere ${
           comment.length <= MAX_LARGE_COMMENT
-            ? "text-2xl leading-snug font-bold tracking-[-0.02em] text-balance"
+            ? "text-2xl leading-snug font-bold tracking-heading text-balance"
             : "line-clamp-8 leading-relaxed text-pretty"
         }`}
       >

@@ -18,7 +18,7 @@ export function PurchasePanel({ product }: { product: ProductDetails }) {
 
   return (
     <div className="md:sticky md:top-28">
-      <h1 className="text-3xl leading-tight font-bold tracking-[-0.025em] text-balance wrap-anywhere sm:text-4xl md:max-lg:text-3xl">
+      <h1 className="text-3xl leading-tight font-bold tracking-title text-balance wrap-anywhere sm:text-4xl md:max-lg:text-3xl">
         {product.name}
       </h1>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-muted">

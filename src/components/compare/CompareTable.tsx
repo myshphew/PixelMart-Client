@@ -77,7 +77,7 @@ export function CompareTable({ products }: { products: ProductDetails[] }) {
                 </div>
                 <Link
                   href={`/products/${id}`}
-                  className={`mt-3 inline-block text-lg leading-snug font-semibold tracking-[-0.01em] decoration-transparent wrap-anywhere ${linkClass}`}
+                  className={`mt-3 inline-block text-lg leading-snug font-semibold tracking-heading decoration-transparent wrap-anywhere ${linkClass}`}
                 >
                   {name}
                 </Link>

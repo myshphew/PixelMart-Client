@@ -21,7 +21,7 @@ export async function ProductPicker({ selected, search }: ProductPickerProps) {
 
   return (
     <section aria-labelledby="add-heading">
-      <h2 id="add-heading" className="text-2xl font-bold tracking-[-0.02em]">
+      <h2 id="add-heading" className="text-2xl font-bold tracking-heading">
         {selected.length > 0 ? "Add another product" : "Choose a product"}
       </h2>
       <SearchBar
