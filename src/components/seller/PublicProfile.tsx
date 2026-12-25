@@ -21,7 +21,7 @@ export function PublicProfile() {
   if (!profile) return null;
 
   return (
-    <section aria-labelledby="public-profile" className="mt-14 max-w-260 2xl:max-w-none">
+    <section aria-labelledby="public-profile" className="mt-14">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <h2 id="public-profile" className="text-xl font-bold">
           What buyers see

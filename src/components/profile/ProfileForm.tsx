@@ -12,6 +12,11 @@ import {
 } from "react-hook-form";
 import { FormMessage } from "@/components/auth/FormMessage";
 import { StatusChip } from "@/components/dashboard/StatusChip";
+import {
+  cardClass,
+  cardCornerClass,
+  cardGapClass,
+} from "@/components/dashboard/styles";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Fact } from "@/components/ui/Fact";
 import { FormField } from "@/components/ui/FormField";
@@ -27,10 +32,8 @@ import { roleLabels } from "@/lib/roles";
 import type { Profile } from "@/types/account";
 import { ProfilePhoto } from "./ProfilePhoto";
 
-/** The photo beside the form, or above it on a phone. */
-const layoutClass =
-  "grid max-w-260 gap-8 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-10 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-16";
-const photoClass = "aspect-square w-36 rounded-3xl md:w-full";
+/** Who they are beside the form, or above it on a phone. */
+const layoutClass = `grid grid-cols-1 items-start md:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[20rem_minmax(0,1fr)] ${cardGapClass}`;
 
 /** The signed-in user's own details, for every role. */
 export function ProfileForm() {
@@ -48,12 +51,8 @@ export function ProfileForm() {
   }
   return (
     <div className={layoutClass}>
-      <div>
-        <Skeleton className={photoClass} />
-        <Skeleton className="mt-5 h-9 w-4/5" />
-        <Skeleton className="mt-4 h-36 rounded-xl" />
-      </div>
-      <Skeleton className="h-96 rounded-xl" />
+      <Skeleton className={`h-70 md:h-110 ${cardCornerClass}`} />
+      <Skeleton className={`h-110 ${cardCornerClass}`} />
     </div>
   );
 }
@@ -109,17 +108,19 @@ function EditProfile({ profile }: { profile: Profile }) {
 
   return (
     <div className={layoutClass}>
-      <div>
-        <div className={`relative overflow-hidden bg-default ${photoClass}`}>
-          <PhotoPreview
-            control={control}
-            name={profile.storeName ?? profile.name}
-          />
+      <div className={cardClass}>
+        <div className="flex items-center gap-4 md:block">
+          <div className="relative aspect-square w-20 shrink-0 overflow-hidden rounded-xl bg-default md:w-full">
+            <PhotoPreview
+              control={control}
+              name={profile.storeName ?? profile.name}
+            />
+          </div>
+          <h2 className="text-2xl leading-tight font-bold tracking-title text-balance wrap-anywhere md:mt-5">
+            {profile.storeName ?? profile.name}
+          </h2>
         </div>
-        <h2 className="mt-5 text-3xl leading-tight font-extrabold tracking-[-0.03em] text-balance wrap-anywhere">
-          {profile.storeName ?? profile.name}
-        </h2>
-        <dl className="mt-3 divide-y divide-border">
+        <dl className="mt-3 -mb-2.5 divide-y divide-border">
           <Fact term="Email">{profile.email}</Fact>
           <Fact term="Role">{roleLabels[profile.role]}</Fact>
           <Fact term="Status">
@@ -128,7 +129,12 @@ function EditProfile({ profile }: { profile: Profile }) {
         </dl>
       </div>
 
-      <form method="post" noValidate onSubmit={handleSubmit(onSubmit)}>
+      <form
+        method="post"
+        noValidate
+        onSubmit={handleSubmit(onSubmit)}
+        className={cardClass}
+      >
         {message && (
           <div className="mb-5">
             <FormMessage message={message} />
