@@ -14,7 +14,7 @@ type RatingStarsProps = { rating: number; look?: keyof typeof looks };
 export function RatingStars({ rating, look = "yellow" }: RatingStarsProps) {
   const { full, empty } = looks[look];
   return (
-    <div role="img" aria-label={`${rating} out of 5 stars`} className="flex gap-0.5">
+    <span role="img" aria-label={`${rating} out of 5 stars`} className="flex gap-0.5">
       {[1, 2, 3, 4, 5].map((value) => (
         <Star
           key={value}
@@ -22,6 +22,6 @@ export function RatingStars({ rating, look = "yellow" }: RatingStarsProps) {
           className={`size-5 ${value <= rating ? full : empty}`}
         />
       ))}
-    </div>
+    </span>
   );
 }

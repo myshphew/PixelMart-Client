@@ -32,7 +32,8 @@ export function FilterSelect<T extends string>({
         <Select.Value className="truncate" />
         <Select.Indicator />
       </Select.Trigger>
-      <Select.Popover>
+      {/* Long names wrap instead of reaching the edge of a small phone. */}
+      <Select.Popover className="max-w-[calc(100vw-1.5rem)]">
         <ListBox>
           {[{ value: ALL, label: "All" }, ...options].map((option) => (
             <ListBox.Item

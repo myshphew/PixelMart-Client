@@ -63,27 +63,59 @@ export function PaymentsTable() {
                 </span>
               </span>
             ),
+            onPhones: {
+              label: "Payment",
+              render: ({ transactionId, orderId, buyer, validatedAt }) => (
+                <>
+                  <span className="block font-semibold">
+                    {shortenId(transactionId)}
+                  </span>
+                  <span className="mt-1 block text-muted">
+                    Order {formatOrderId(orderId)}
+                  </span>
+                  <span className="block wrap-anywhere text-muted">
+                    {buyer.name}
+                  </span>
+                  <span className="block text-muted">
+                    {formatLocalDate(validatedAt)}
+                  </span>
+                </>
+              ),
+            },
           },
           {
             label: "Order ID",
+            onPhones: "hidden",
             render: ({ orderId }) => formatOrderId(orderId),
           },
           {
             label: "Buyer",
+            onPhones: "hidden",
             render: ({ buyer }) => <BuyerCell buyer={buyer} />,
           },
           {
             label: "Amount",
             isNumber: true,
             render: ({ amount }) => formatPrice(amount),
+            onPhones: {
+              label: "Amount",
+              render: ({ amount, status }) => (
+                <div className="flex flex-col items-end gap-1.5">
+                  <span className="font-semibold">{formatPrice(amount)}</span>
+                  <StatusChip status={status} />
+                </div>
+              ),
+            },
           },
-          { label: "Gateway", render: () => "Stripe" },
+          { label: "Gateway", onPhones: "hidden", render: () => "Stripe" },
           {
             label: "Status",
+            onPhones: "hidden",
             render: ({ status }) => <StatusChip status={status} />,
           },
           {
             label: "Validated",
+            onPhones: "hidden",
             render: ({ validatedAt }) => (
               <span className="whitespace-nowrap">
                 {formatLocalDate(validatedAt)}
@@ -92,6 +124,7 @@ export function PaymentsTable() {
           },
           {
             label: "Actions",
+            onPhones: "hidden",
             render: ({ id, transactionId }) => (
               <Button
                 size="sm"

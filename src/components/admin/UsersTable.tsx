@@ -56,20 +56,42 @@ export function UsersTable() {
           {
             label: "Name",
             render: ({ name }) => <span className="font-semibold">{name}</span>,
+            onPhones: {
+              label: "User",
+              render: ({ name, email, role, createdAt }) => (
+                <>
+                  <span className="block font-semibold wrap-anywhere">
+                    {name}
+                  </span>
+                  <span className="mt-1 block wrap-anywhere text-muted">
+                    {email}
+                  </span>
+                  <span className="block text-muted">
+                    {roleLabels[role]}, {formatLocalDate(createdAt)}
+                  </span>
+                </>
+              ),
+            },
           },
           {
             label: "Email",
+            onPhones: "hidden",
             render: ({ email }) => (
               <span className="whitespace-nowrap">{email}</span>
             ),
           },
-          { label: "Role", render: ({ role }) => roleLabels[role] },
+          {
+            label: "Role",
+            onPhones: "hidden",
+            render: ({ role }) => roleLabels[role],
+          },
           {
             label: "Status",
             render: ({ status }) => <StatusChip status={status} />,
           },
           {
             label: "Registered",
+            onPhones: "hidden",
             render: ({ createdAt }) => (
               <span className="whitespace-nowrap">
                 {formatLocalDate(createdAt)}
@@ -78,6 +100,7 @@ export function UsersTable() {
           },
           {
             label: "Actions",
+            onPhones: "hidden",
             render: (user) => (
               <Button
                 size="sm"

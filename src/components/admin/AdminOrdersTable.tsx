@@ -55,13 +55,31 @@ export function AdminOrdersTable() {
             render: ({ id }) => (
               <span className="font-semibold">{formatOrderId(id)}</span>
             ),
+            onPhones: {
+              label: "Order",
+              render: ({ id, buyer, createdAt }) => (
+                <>
+                  <span className="block font-semibold">
+                    {formatOrderId(id)}
+                  </span>
+                  <span className="mt-1 block wrap-anywhere text-muted">
+                    {buyer.name}
+                  </span>
+                  <span className="block text-muted">
+                    {formatLocalDate(createdAt)}
+                  </span>
+                </>
+              ),
+            },
           },
           {
             label: "Buyer",
+            onPhones: "hidden",
             render: ({ buyer }) => <BuyerCell buyer={buyer} />,
           },
           {
             label: "Products",
+            onPhones: "hidden",
             render: ({ productNames: [first, ...others] }) => (
               <span className="line-clamp-2 max-w-64 min-w-40">
                 {first}
@@ -73,15 +91,26 @@ export function AdminOrdersTable() {
             label: "Total",
             isNumber: true,
             render: ({ total }) => formatPrice(total),
+            onPhones: {
+              label: "Total",
+              render: ({ total, paymentStatus }) => (
+                <div className="flex flex-col items-end gap-1.5">
+                  <span className="font-semibold">{formatPrice(total)}</span>
+                  <StatusChip status={paymentStatus} />
+                </div>
+              ),
+            },
           },
           {
             label: "Status",
+            onPhones: "hidden",
             render: ({ paymentStatus }) => (
               <StatusChip status={paymentStatus} />
             ),
           },
           {
             label: "Date",
+            onPhones: "hidden",
             render: ({ createdAt }) => (
               <span className="whitespace-nowrap">
                 {formatLocalDate(createdAt)}
@@ -90,6 +119,7 @@ export function AdminOrdersTable() {
           },
           {
             label: "Actions",
+            onPhones: "hidden",
             render: ({ id }) => (
               <Button
                 size="sm"

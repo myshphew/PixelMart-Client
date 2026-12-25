@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { DataTable } from "@/components/dashboard/DataTable";
 import { FilterSelect } from "@/components/dashboard/FilterSelect";
+import { ProductOnPhone } from "@/components/dashboard/ProductOnPhone";
 import { SearchBox } from "@/components/dashboard/SearchBox";
 import { StatusChip } from "@/components/dashboard/StatusChip";
 import { ProductRating } from "@/components/products/ProductRating";
@@ -77,20 +78,43 @@ export function SellerProductsTable() {
                 </span>
               </span>
             ),
+            onPhones: {
+              label: "Product",
+              render: (product) => (
+                <ProductOnPhone product={product}>
+                  <span className="mt-1 block text-muted">
+                    {product.category}, {product.totalSales}{" "}
+                    {product.totalSales === 1 ? "sale" : "sales"}
+                  </span>
+                  {product.rejectionReason && (
+                    <span className="mt-1 line-clamp-2 text-danger">
+                      Rejected: {product.rejectionReason}
+                    </span>
+                  )}
+                </ProductOnPhone>
+              ),
+            },
           },
-          { label: "Category", render: ({ category }) => category },
+          {
+            label: "Category",
+            onPhones: "hidden",
+            render: ({ category }) => category,
+          },
           {
             label: "Price",
+            onPhones: "hidden",
             isNumber: true,
             render: ({ finalPrice }) => formatPrice(finalPrice),
           },
           {
             label: "Sales",
+            onPhones: "hidden",
             isNumber: true,
             render: ({ totalSales }) => totalSales,
           },
           {
             label: "Rating",
+            onPhones: "hidden",
             render: ({ ratingAverage, ratingCount }) => (
               <span className="whitespace-nowrap">
                 <ProductRating average={ratingAverage} count={ratingCount} />
@@ -99,10 +123,12 @@ export function SellerProductsTable() {
           },
           {
             label: "Status",
+            onPhones: "hidden",
             render: ({ status }) => <StatusChip status={status} />,
           },
           {
             label: "Created",
+            onPhones: "hidden",
             render: ({ createdAt }) => (
               <span className="whitespace-nowrap">
                 {formatLocalDate(createdAt)}
@@ -111,6 +137,7 @@ export function SellerProductsTable() {
           },
           {
             label: "Actions",
+            onPhones: "hidden",
             render: (product) => (
               <span className="flex gap-2">
                 <ButtonLink

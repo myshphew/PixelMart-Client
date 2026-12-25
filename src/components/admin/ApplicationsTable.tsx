@@ -11,7 +11,9 @@ import type { ApplicationRow } from "@/types/account";
 import { ReviewApplicationDialog } from "./ReviewApplicationDialog";
 
 export function ApplicationsTable() {
-  const { query, filters, setFilter, setPage } = usePagedList<ApplicationRow>("admin", "/seller-applications",
+  const { query, filters, setFilter, setPage } = usePagedList<ApplicationRow>(
+    "admin",
+    "/seller-applications",
     { status: "pending" },
   );
   const [selected, setSelected] = useState<ApplicationRow>();
@@ -51,10 +53,32 @@ export function ApplicationsTable() {
                 <span className="whitespace-nowrap text-muted">{email}</span>
               </>
             ),
+            onPhones: {
+              label: "Applicant",
+              render: ({ name, email, application }) => (
+                <>
+                  <span className="block font-semibold wrap-anywhere">
+                    {application.storeName}
+                  </span>
+                  <span className="mt-1 block wrap-anywhere text-muted">
+                    {name}
+                  </span>
+                  <span className="block wrap-anywhere text-muted">{email}</span>
+                  <span className="block text-muted">
+                    {formatLocalDate(application.submittedAt)}
+                  </span>
+                </>
+              ),
+            },
           },
-          { label: "Store", render: ({ application }) => application.storeName },
+          {
+            label: "Store",
+            onPhones: "hidden",
+            render: ({ application }) => application.storeName,
+          },
           {
             label: "Submitted",
+            onPhones: "hidden",
             render: ({ application }) => (
               <span className="whitespace-nowrap">
                 {formatLocalDate(application.submittedAt)}
@@ -69,6 +93,7 @@ export function ApplicationsTable() {
           },
           {
             label: "Actions",
+            onPhones: "hidden",
             render: (row) => (
               <Button
                 size="sm"

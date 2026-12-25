@@ -20,6 +20,11 @@ type Column<T> = {
   render: (row: T) => ReactNode;
   /** Money and counts line up on the right. */
   isNumber?: boolean;
+  /**
+   * Lets a table fit on a phone instead of scrolling: leave the column out, or
+   * show other content that covers for the ones left out.
+   */
+  onPhones?: "hidden" | { label: string; render: (row: T) => ReactNode };
 };
 
 type RowsProps<T> = {
@@ -29,7 +34,7 @@ type RowsProps<T> = {
   getId: (row: T) => string;
   /**
    * Where a row's details are: a page or a dialog. On phones the first column
-   * opens it, because the Actions column is off-screen there.
+   * opens it, as the Actions column isn’t shown there.
    */
   getHref?: (row: T) => string;
   onOpen?: (row: T) => void;
@@ -54,6 +59,10 @@ const pinned = "sm:sticky sm:-end-px sm:z-10 sm:border-s sm:border-separator";
 const shade = "bg-linear-to-l from-black/12 to-transparent dark:from-black/45";
 const pinnedShade =
   "sm:before:pointer-events-none sm:before:absolute sm:before:inset-y-0 sm:before:end-full sm:before:w-5 sm:before:bg-linear-to-l sm:before:from-black/12 sm:before:to-transparent dark:sm:before:from-black/45";
+
+/** The styles round the last cell, which can be a hidden one on phones. */
+const phoneCorners =
+  "max-sm:in-[tr:first-child]:rounded-se-(--radius-2xl) max-sm:in-[tr:last-child]:rounded-ee-(--radius-2xl)";
 
 /** A paginated table with its loading, error and empty states. */
 export function DataTable<T extends object>({
@@ -108,23 +117,38 @@ function Rows<T extends object>({
   });
   const hasMore = hidden === "right" || hidden === "both";
   const pinnedClass = hasMore ? `${pinned} ${pinnedShade}` : pinned;
+  const fitsPhones = columns.some(({ onPhones }) => onPhones);
+  const lastOnPhones = columns.findLastIndex(
+    ({ onPhones }) => onPhones !== "hidden",
+  );
 
   return (
     <Table className="nest-1/3xl">
       <Table.ScrollContainer ref={scrollRef}>
-        <Table.Content aria-label={label} className="min-w-2xl">
+        <Table.Content
+          aria-label={label}
+          className={fitsPhones ? "sm:min-w-2xl" : "min-w-2xl"}
+        >
           <Table.Header>
             {columns.map((column, index) => (
               <Table.Column
                 key={column.label}
                 isRowHeader={index === 0}
-                className={
+                className={`${
                   column.label === ACTIONS
                     ? `${pinnedClass} w-px bg-surface-secondary pe-3`
                     : `whitespace-nowrap ${column.isNumber ? "text-end" : ""}`
-                }
+                } ${column.onPhones === "hidden" ? "max-sm:hidden" : ""} ${
+                  index === lastOnPhones
+                    ? "max-sm:w-px max-sm:after:hidden"
+                    : ""
+                }`}
               >
-                {column.label}
+                <ForScreen
+                  phone={isObject(column.onPhones) && column.onPhones.label}
+                >
+                  {column.label}
+                </ForScreen>
               </Table.Column>
             ))}
           </Table.Header>
@@ -136,13 +160,15 @@ function Rows<T extends object>({
                 {columns.map((column, index) => (
                   <Table.Cell
                     key={column.label}
-                    className={
+                    className={`${
                       column.label === ACTIONS
                         ? `${pinnedClass} bg-surface! pe-3`
                         : column.isNumber
                           ? "text-end"
-                          : undefined
-                    }
+                          : ""
+                    } ${column.onPhones === "hidden" ? "max-sm:hidden" : ""} ${
+                      index === lastOnPhones ? phoneCorners : ""
+                    }`}
                   >
                     {index === 0 && (getHref || onOpen) ? (
                       <>
@@ -153,11 +179,20 @@ function Rows<T extends object>({
                           href={getHref?.(row)}
                           onOpen={() => onOpen?.(row)}
                         >
-                          {column.render(row)}
+                          {isObject(column.onPhones)
+                            ? column.onPhones.render(row)
+                            : column.render(row)}
                         </RowOpener>
                       </>
                     ) : (
-                      column.render(row)
+                      <ForScreen
+                        phone={
+                          isObject(column.onPhones) &&
+                          column.onPhones.render(row)
+                        }
+                      >
+                        {column.render(row)}
+                      </ForScreen>
                     )}
                   </Table.Cell>
                 ))}
@@ -176,6 +211,25 @@ function Rows<T extends object>({
   );
 }
 
+const isObject = <T extends object>(value?: T | string): value is T =>
+  typeof value === "object";
+
+type ForScreenProps = {
+  /** Shown on phones in place of the children. */
+  phone: ReactNode;
+  children: ReactNode;
+};
+
+function ForScreen({ phone, children }: ForScreenProps) {
+  if (!phone) return children;
+  return (
+    <>
+      <div className="max-sm:hidden">{children}</div>
+      <div className="sm:hidden">{phone}</div>
+    </>
+  );
+}
+
 type RowOpenerProps = {
   /** Without a page to go to, it opens a dialog. */
   href?: string;
@@ -189,7 +243,7 @@ function RowOpener({ href, onOpen, children }: RowOpenerProps) {
     "-my-1 flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-lg text-start focus-visible:outline-2 focus-visible:outline-focus sm:hidden";
   const content = (
     <>
-      <span className="min-w-28">
+      <span className="min-w-24">
         <span className="sr-only">View </span>
         {children}
       </span>
