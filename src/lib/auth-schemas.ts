@@ -35,6 +35,7 @@ export const registerSchema = z.object({
     .min(1, "Enter your name.")
     .max(60, "Use 60 characters or fewer."),
   email,
+  // Not in the form, but someone can still send one straight to the sign-up route.
   image: z
     .union([
       z.literal(""),
