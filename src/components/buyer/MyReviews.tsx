@@ -2,9 +2,12 @@
 
 import { Button, Skeleton, toast } from "@heroui/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Trash2 } from "lucide-react";
 import { useState } from "react";
 import { FormMessage } from "@/components/auth/FormMessage";
 import { PageControls } from "@/components/dashboard/PageControls";
+import { cardCornerClass, cardListClass } from "@/components/dashboard/styles";
+import { RowPicture } from "@/components/products/RowPicture";
 import { RatingStars } from "@/components/reviews/RatingStars";
 import { ReviewButton } from "@/components/reviews/ReviewButton";
 import { Dialog } from "@/components/ui/Dialog";
@@ -20,7 +23,7 @@ export function MyReviews() {
   const [deleting, setDeleting] = useState<MyReview>();
 
   if (!data) {
-    if (!error) return <Skeleton className="h-60 rounded-xl" />;
+    if (!error) return <Skeleton className={`h-60 ${cardCornerClass}`} />;
     return (
       <EmptyState
         title="We couldn’t load your reviews"
@@ -43,41 +46,51 @@ export function MyReviews() {
 
   return (
     <>
-      <ul className="divide-y divide-border rounded-xl border border-border bg-surface px-5 sm:px-6">
+      <ul className={`divide-y divide-border ${cardListClass}`}>
         {items.map((review) => (
-          <li key={review.id} className="py-5">
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-              <p className="text-sm font-semibold wrap-anywhere">
+          <li
+            key={review.id}
+            className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-3 py-5 md:grid-cols-[auto_1fr_auto]"
+          >
+            <RowPicture isLarge src={review.product.thumbnail} />
+            <div>
+              <p className="leading-snug font-semibold wrap-anywhere">
                 {review.product.name}
               </p>
-              <p className="text-sm text-muted">
-                {formatLocalDate(review.createdAt)}
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <RatingStars rating={review.rating} />
+                <p className="text-sm text-muted">
+                  {formatLocalDate(review.createdAt)}
+                </p>
+              </div>
+            </div>
+            <div className="col-span-2 max-w-prose md:col-start-2">
+              <p className="text-pretty whitespace-pre-line wrap-anywhere">
+                {review.comment}
               </p>
+              {review.removalReason !== null && (
+                <p className="mt-3 rounded-xl bg-default px-4 py-3 text-sm">
+                  <strong>Removed by PixelMart.</strong> {review.removalReason}
+                </p>
+              )}
             </div>
-            <div className="mt-2">
-              <RatingStars rating={review.rating} />
-            </div>
-            <p className="mt-3 text-pretty wrap-anywhere">{review.comment}</p>
-            {review.removalReason === null ? (
-              <div className="mt-4 flex gap-2">
+            {review.removalReason === null && (
+              <div className="flex gap-2 max-md:col-span-2 max-md:mt-1 md:col-start-3 md:row-start-1">
                 <ReviewButton
                   product={review.product}
                   review={review}
-                  size="sm"
+                  className="max-sm:flex-1"
                 />
                 <Button
-                  size="sm"
+                  isIconOnly
                   variant="ghost"
+                  className="text-danger"
                   aria-label={`Delete your review of ${review.product.name}`}
                   onPress={() => setDeleting(review)}
                 >
-                  Delete
+                  <Trash2 aria-hidden />
                 </Button>
               </div>
-            ) : (
-              <p className="mt-4 rounded-lg bg-default px-4 py-3 text-sm">
-                <strong>Removed by PixelMart.</strong> {review.removalReason}
-              </p>
             )}
           </li>
         ))}

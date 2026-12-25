@@ -14,7 +14,7 @@ export function ReviewTabs() {
             <Tabs.Indicator />
           </Tabs.Tab>
           <Tabs.Tab id="mine">
-            My reviews
+            Reviewed
             <Tabs.Indicator />
           </Tabs.Tab>
         </Tabs.List>

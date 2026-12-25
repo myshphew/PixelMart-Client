@@ -93,13 +93,15 @@ function ReviewList({ query, isFiltered, onPageChange }: ReviewListProps) {
         {data.items.map(
           ({ id, product, rating, comment, reviewerName, createdAt }) => (
             <li key={id} className="py-5">
-              <Link
-                href={`/dashboard/seller/products/${product.id}`}
-                className="text-sm font-semibold underline-offset-4 wrap-anywhere hover:underline"
-              >
-                {product.name}
-              </Link>
-              <div className="mt-2">
+              <p className="leading-snug font-semibold text-pretty wrap-anywhere">
+                <Link
+                  href={`/dashboard/seller/products/${product.id}`}
+                  className="rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus"
+                >
+                  {product.name}
+                </Link>
+              </p>
+              <div className="mt-1.5">
                 <RatingStars rating={rating} />
               </div>
               <p className="mt-3 max-w-prose text-pretty whitespace-pre-line wrap-anywhere">

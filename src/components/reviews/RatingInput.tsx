@@ -15,7 +15,7 @@ export function RatingInput({ control }: { control: Control<ReviewValues> }) {
   return (
     <fieldset aria-describedby={error && "rating-error"}>
       <legend className="font-semibold">Rating</legend>
-      <div className="mt-2 flex items-center">
+      <div className="-ml-1.5 mt-2 flex items-center">
         {labels.map((label, index) => {
           const value = index + 1;
           return (
