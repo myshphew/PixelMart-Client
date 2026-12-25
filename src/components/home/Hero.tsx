@@ -23,7 +23,7 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative flex flex-col justify-center overflow-clip lg:min-h-[clamp(37.5rem,calc(100svh-11rem),52rem)]"
     >
-      <div className="mx-auto w-full max-w-2xl px-5 py-12 text-center sm:px-8 sm:py-14 lg:max-w-152 lg:px-0 lg:py-8 xl:max-w-160">
+      <div className="mx-auto w-full max-w-2xl px-5 py-12 text-center sm:px-8 sm:py-14 lg:max-w-144 lg:px-0 lg:py-8 xl:max-w-152">
         <h1
           id="hero-heading"
           className="text-[clamp(2.125rem,10.2vw,2.75rem)] leading-[1.08] font-extrabold tracking-display whitespace-nowrap lg:text-[clamp(2.75rem,5.4vw,4.75rem)]"

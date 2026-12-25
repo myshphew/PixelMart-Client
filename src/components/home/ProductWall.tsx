@@ -43,7 +43,7 @@ export async function ProductWall() {
               src={product.thumbnail}
               alt=""
               fill
-              sizes="(min-width: 1280px) 17vw, (min-width: 1024px) 14rem, 38vw"
+              sizes="(min-width: 1280px) 15vw, (min-width: 1024px) 12rem, 38vw"
               loading={isOuter || row > 1 ? "lazy" : "eager"}
               className="object-cover"
             />
@@ -72,7 +72,7 @@ function Wall({ renderTile }: WallProps) {
         <div
           key={index}
           aria-hidden={isOuter || undefined}
-          className={`flex w-[38vw] shrink-0 flex-col justify-center gap-3 transition-[opacity,translate] duration-700 ease-out sm:w-[30vw] lg:w-56 lg:gap-4 xl:w-[clamp(15rem,min(16.7vw,44svh-6rem),21rem)] motion-reduce:transition-none starting:translate-y-8 starting:opacity-0 ${isOuter ? "delay-100 lg:-translate-y-13 lg:max-[85rem]:hidden" : ""}`}
+          className={`flex w-[38vw] shrink-0 flex-col justify-center gap-3 transition-[opacity,translate] duration-700 ease-out sm:w-[30vw] lg:w-48 lg:gap-4 xl:w-[clamp(11.5rem,min(14vw,37svh-5rem),18rem)] motion-reduce:transition-none starting:translate-y-8 starting:opacity-0 ${isOuter ? "delay-100 lg:-translate-y-13 lg:max-[82rem]:hidden" : ""}`}
         >
           {column.map((slot, row) => renderTile(slot, row, isOuter))}
         </div>
@@ -84,11 +84,11 @@ function Wall({ renderTile }: WallProps) {
 
   return (
     <div className="flex justify-center gap-3 lg:contents">
-      <div className={`${side} lg:right-[calc(50%+21.5rem)] xl:right-[calc(50%+23.5rem)]`}>
+      <div className={`${side} lg:right-[calc(50%+22rem)] xl:right-[calc(50%+25.5rem)]`}>
         {outerLeft}
         {innerLeft}
       </div>
-      <div className={`${side} lg:left-[calc(50%+21.5rem)] xl:left-[calc(50%+23.5rem)]`}>
+      <div className={`${side} lg:left-[calc(50%+22rem)] xl:left-[calc(50%+25.5rem)]`}>
         {innerRight}
         {outerRight}
       </div>
