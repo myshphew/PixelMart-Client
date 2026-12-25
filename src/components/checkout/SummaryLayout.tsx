@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cardClass, cardListClass } from "@/components/dashboard/styles";
 import { OrderTotals } from "@/components/orders/OrderTotals";
 import type { OrderTotals as Totals } from "@/types/order";
 
@@ -16,13 +17,13 @@ export function SummaryLayout({ items, totals, children }: SummaryLayoutProps) {
     <div className="grid items-start gap-6 lg:grid-cols-[1fr_22rem] lg:gap-8">
       <section
         aria-label="Products"
-        className="rounded-xl border border-border bg-surface px-5 sm:px-6"
+        className={cardListClass}
       >
         <ul className="divide-y divide-border">{items}</ul>
       </section>
       <section
         aria-label="Summary"
-        className="space-y-5 rounded-xl border border-border bg-surface p-5 sm:p-6 lg:sticky lg:top-28"
+        className={`space-y-5 lg:sticky lg:top-28 ${cardClass}`}
       >
         <OrderTotals {...totals} />
         {children}

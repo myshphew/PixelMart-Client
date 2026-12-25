@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ChartCard } from "@/components/dashboard/ChartCard";
 import { TrendChart } from "@/components/dashboard/charts";
 import { StatCard } from "@/components/dashboard/StatCard";
+import { cardCornerClass, cardGapClass } from "@/components/dashboard/styles";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api } from "@/lib/api";
 import { formatMonth, formatPrice } from "@/lib/format";
@@ -17,7 +18,7 @@ export function EarningsSummary() {
   });
 
   if (!data) {
-    if (!error) return <Skeleton className="h-96 rounded-xl" />;
+    if (!error) return <Skeleton className={`h-96 ${cardCornerClass}`} />;
     return (
       <EmptyState
         title="We couldn’t load your earnings"
@@ -33,8 +34,8 @@ export function EarningsSummary() {
   }));
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-3">
+    <div className={`grid grid-cols-1 ${cardGapClass}`}>
+      <div className={`grid sm:grid-cols-3 ${cardGapClass}`}>
         <StatCard label="Gross sales" value={formatPrice(data.gross)} />
         <StatCard
           label="Commission (10%)"

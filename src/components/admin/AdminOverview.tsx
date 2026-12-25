@@ -8,11 +8,13 @@ import {
   MonthlyBarChart,
   TrendChart,
 } from "@/components/dashboard/charts";
-import { StatCard } from "@/components/dashboard/StatCard";
+import { StatCard, StatList } from "@/components/dashboard/StatCard";
+import { cardCornerClass, cardGapClass } from "@/components/dashboard/styles";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api } from "@/lib/api";
 import { formatMonth, formatPrice } from "@/lib/format";
 import type { AdminStatsData } from "@/types/account";
+import { ReviewQueue } from "./ReviewQueue";
 
 export function AdminOverview() {
   const { data, error, refetch } = useQuery({
@@ -29,9 +31,10 @@ export function AdminOverview() {
       />
     );
   }
-  if (!data) return <Skeleton className="h-96 rounded-xl" />;
+  if (!data) return <OverviewSkeleton />;
 
   const users = "/dashboard/admin/users";
+  // Opens on the ones to review.
   const products = "/dashboard/admin/products";
   const registrations = data.registrations.map(({ month, count }) => ({
     label: formatMonth(month),
@@ -51,35 +54,47 @@ export function AdminOverview() {
   }));
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className={`grid grid-cols-1 ${cardGapClass}`}>
+      <div className={`grid grid-cols-2 xl:grid-cols-4 ${cardGapClass}`}>
+        <div className="col-span-2">
+          <ReviewQueue
+            queues={[
+              {
+                label: "Products to review",
+                count: data.pendingProducts,
+                href: products,
+              },
+              {
+                label: "Applications to review",
+                count: data.pendingApplications,
+                href: "/dashboard/admin/sellers",
+              },
+            ]}
+          />
+        </div>
         <StatCard
-          label="Applications to review"
-          value={data.pendingApplications}
-          href="/dashboard/admin/sellers"
-        />
-        <StatCard
-          label="Products to review"
-          value={data.pendingProducts}
-          href={products}
+          label="Gross revenue"
+          value={formatPrice(data.revenue)}
+          note="Before sellers get their 90%"
+          href="/dashboard/admin/payments"
         />
         <StatCard
           label="Orders"
           value={data.orders}
           href="/dashboard/admin/orders"
         />
-        <StatCard
-          label="Gross revenue"
-          value={formatPrice(data.revenue)}
-          href="/dashboard/admin/payments"
-        />
-        <StatCard label="All products" value={data.products} href={products} />
-        <StatCard label="All users" value={data.users} href={users} />
-        <StatCard label="Buyers" value={data.buyers} href={users} />
-        <StatCard label="Sellers" value={data.sellers} href={users} />
       </div>
+      <StatList
+        isRow
+        stats={[
+          { label: "All products", value: data.products, href: `${products}?status=all` },
+          { label: "All users", value: data.users, href: users },
+          { label: "Buyers", value: data.buyers, href: `${users}?role=buyer` },
+          { label: "Sellers", value: data.sellers, href: `${users}?role=seller` },
+        ]}
+      />
 
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className={`grid xl:grid-cols-2 ${cardGapClass}`}>
         <ChartCard
           title="Paid orders"
           description="Per month, last 12 months"
@@ -120,6 +135,30 @@ export function AdminOverview() {
         >
           <CategoryChart data={perCategory} unit="Products" />
         </ChartCard>
+      </div>
+    </div>
+  );
+}
+
+/** Same shape as the page, so nothing jumps when it loads. */
+function OverviewSkeleton() {
+  return (
+    <div className={`grid grid-cols-1 ${cardGapClass}`}>
+      <div className={`grid grid-cols-2 xl:grid-cols-4 ${cardGapClass}`}>
+        <Skeleton
+          className={`col-span-2 h-44.5 sm:h-40.5 ${cardCornerClass}`}
+        />
+        <Skeleton className={`h-36.5 xl:h-40.5 ${cardCornerClass}`} />
+        <Skeleton className={`h-36.5 xl:h-40.5 ${cardCornerClass}`} />
+      </div>
+      <Skeleton className={`h-53.5 sm:h-18.5 xl:h-13.5 ${cardCornerClass}`} />
+      <div className={`grid xl:grid-cols-2 ${cardGapClass}`}>
+        {["orders", "revenue", "accounts", "categories"].map((chart) => (
+          <Skeleton
+            key={chart}
+            className={`h-90.5 sm:h-92.5 ${cardCornerClass}`}
+          />
+        ))}
       </div>
     </div>
   );

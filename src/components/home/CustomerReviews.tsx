@@ -1,17 +1,20 @@
 import { Skeleton } from "@heroui/react";
 import { Suspense } from "react";
-import { ReviewCard } from "@/components/reviews/ReviewCard";
+import { ReviewNote } from "@/components/reviews/ReviewNote";
 import { Container } from "@/components/ui/Container";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getLatestReviews } from "@/lib/reviews";
 
-const gridClass = "grid gap-5 md:grid-cols-2 lg:gap-6";
+/** Notes hang unevenly: left and right on a phone, high and low in a row. */
+const listClass =
+  "grid items-start gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-7";
+const itemClass = "w-[88%] even:ml-auto sm:w-auto sm:even:ml-0 lg:even:mt-10";
 
 export function CustomerReviews() {
   return (
-    <section aria-labelledby="reviews-heading" className="pb-16 sm:pb-24">
+    <section aria-labelledby="reviews-heading" className="pb-20 sm:pb-28 lg:pb-36">
       <Container>
         <SectionHeading
           id="reviews-heading"
@@ -51,10 +54,10 @@ async function Reviews() {
 
   return (
     <Reveal>
-      <ul className={gridClass}>
-        {reviews.map((review) => (
-          <li key={review.id}>
-            <ReviewCard review={review} />
+      <ul className={listClass}>
+        {reviews.map((review, index) => (
+          <li key={review.id} className={itemClass}>
+            <ReviewNote review={review} index={index} />
           </li>
         ))}
       </ul>
@@ -66,9 +69,12 @@ function ReviewsSkeleton() {
   return (
     <div role="status">
       <span className="sr-only">Loading reviews</span>
-      <div aria-hidden className={gridClass}>
+      <div aria-hidden className={listClass}>
         {[1, 2, 3, 4].map((key) => (
-          <Skeleton key={key} className="h-56 rounded-xl" />
+          <Skeleton
+            key={key}
+            className={`aspect-5/4 rounded-md sm:aspect-square ${itemClass}`}
+          />
         ))}
       </div>
     </div>

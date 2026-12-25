@@ -2,7 +2,7 @@
 
 import { Button } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api } from "@/lib/api";
@@ -12,6 +12,9 @@ import { ProductForm } from "./ProductForm";
 export function AddProduct({ categories }: { categories: Category[] }) {
   const queryClient = useQueryClient();
   const [added, setAdded] = useState<string>();
+
+  // Next keeps this page when someone leaves it. They come back to the form.
+  useLayoutEffect(() => () => setAdded(undefined), []);
 
   async function save(input: ProductInput) {
     await api("/products", { method: "POST", body: input });

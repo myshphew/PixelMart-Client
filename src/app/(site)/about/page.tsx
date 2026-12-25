@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ForCreators } from "@/components/about/ForCreators";
+import { Mission } from "@/components/about/Mission";
 import { Totals, TotalsSkeleton } from "@/components/about/Totals";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { SellerCta } from "@/components/home/SellerCta";
@@ -15,27 +16,21 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <Container className="grid items-center gap-10 py-12 sm:py-20 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
-        <div>
-          <h1 className="max-w-2xl text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-balance sm:text-5xl lg:text-6xl">
-            Creativity, made accessible.
-          </h1>
-          <div className="mt-6 max-w-prose space-y-4 text-lg leading-relaxed text-pretty text-muted">
-            <p>
-              PixelMart is a marketplace for digital products made by
-              independent creators: UI kits, templates, fonts, icons, 3D and
-              audio.
-            </p>
-            <p>
-              Our mission is to connect creators with people who value their
-              work. Buyers get useful files they can trust. Creators get a fair
-              share and a place to be found.
-            </p>
-          </div>
+      <Container className="pt-10 pb-20 sm:pt-16 sm:pb-28">
+        <Mission />
+        <div className="mt-8 grid items-center gap-8 border-t border-border pt-8 sm:mt-12 sm:pt-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+          <p className="max-w-prose text-lg leading-relaxed text-pretty text-muted">
+            <strong className="font-semibold text-foreground">
+              Creativity, made accessible.
+            </strong>{" "}
+            PixelMart is a marketplace for UI kits, templates, fonts, icons, 3D
+            and audio. Buyers get useful files they can trust. Creators get a
+            fair share and a place to be found.
+          </p>
+          <Suspense fallback={<TotalsSkeleton />}>
+            <Totals />
+          </Suspense>
         </div>
-        <Suspense fallback={<TotalsSkeleton />}>
-          <Totals />
-        </Suspense>
       </Container>
       <HowItWorks />
       <ForCreators />

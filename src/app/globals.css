@@ -10,10 +10,17 @@
   --color-sunshine: #f5c84c;
   --color-mint: #62bfa1;
   --color-sky: #5da8e8;
+
+  /* Letter spacing: the largest text, page titles, then smaller headings. */
+  --tracking-display: -0.03em;
+  --tracking-title: -0.025em;
+  --tracking-heading: -0.015em;
 }
 
 @theme inline {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  /* HeroUI has no token for information. */
+  --color-info: var(--info);
 }
 
 /* Brand values for HeroUI's theme tokens. */
@@ -33,6 +40,17 @@
   --border: #dedbd4;
   --default: #eae8e2;
   --default-foreground: #171717;
+
+  /* Status colours. Success and warning are a shade darker than the brand's
+     starting values, so they pass WCAG AA as text on the page background. */
+  --success: #1e7a53;
+  --success-foreground: #ffffff;
+  --warning: #96600f;
+  --warning-foreground: #ffffff;
+  --danger: #c64040;
+  --danger-hover: #ad3434;
+  --danger-foreground: #ffffff;
+  --info: #2767a8;
 }
 
 .dark {
@@ -47,12 +65,32 @@
   --border: #3a3a3a;
   --default: #303030;
   --default-foreground: #ffffff;
+
+  /* The same status colours, lighter so they can be read on dark surfaces. */
+  --success: #5cc796;
+  --success-foreground: #171717;
+  --warning: #e3a94a;
+  --warning-foreground: #171717;
+  --danger: #f07878;
+  --danger-hover: #f59595;
+  --danger-foreground: #171717;
+  --info: #7db2ea;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+
+/*
+ * Nested corners stay parallel when the outer corner is the inner corner plus
+ * the padding between them. nest-6 goes with p-6. What is inside has rounded-xl
+ * corners, or name them: nest-2/lg. Large panels stop at 48px.
+ */
+@utility nest-* {
+  border-radius: min(calc(var(--radius-xl) + var(--spacing) * --value(number)), 3rem);
+  border-radius: min(calc(--modifier(--radius-*) + var(--spacing) * --value(number)), 3rem);
 }
 
 /* Modular corners instead of HeroUI's default pills. */

@@ -16,7 +16,7 @@ export function MobileMenu() {
         aria-label="Open menu"
         className="size-11 lg:hidden"
       >
-        <Menu />
+        <Menu className="size-5" />
       </Button>
       <Drawer.Backdrop>
         <Drawer.Content placement="right">
@@ -28,7 +28,8 @@ export function MobileMenu() {
             <Drawer.Body>
               <nav aria-label="Mobile" className="py-6">
                 <NavList
-                  className="flex flex-col gap-3"
+                  className="flex flex-col gap-1"
+                  look="menu"
                   onNavigate={menu.close}
                 />
               </nav>

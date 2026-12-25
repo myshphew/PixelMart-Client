@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cardClass } from "@/components/dashboard/styles";
 import { formatPrice } from "@/lib/format";
 import type { BestSeller } from "@/types/seller";
 
@@ -6,7 +7,7 @@ export function BestSellers({ products }: { products: BestSeller[] }) {
   return (
     <section
       aria-labelledby="best-sellers"
-      className="rounded-xl border border-border bg-surface p-5"
+      className={cardClass}
     >
       <h2 id="best-sellers" className="font-semibold">
         Best sellers
@@ -18,11 +19,11 @@ export function BestSellers({ products }: { products: BestSeller[] }) {
           {products.map(({ id, name, sales, net }) => (
             <li
               key={id}
-              className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3"
+              className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3 last:pb-0"
             >
               <Link
                 href={`/dashboard/seller/products/${id}`}
-                className="min-w-0 underline-offset-4 wrap-anywhere hover:underline"
+                className="min-w-0 text-sm font-semibold underline-offset-4 wrap-anywhere hover:underline"
               >
                 {name}
               </Link>

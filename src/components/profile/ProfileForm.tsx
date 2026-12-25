@@ -3,18 +3,37 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, Skeleton, toast } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
-import { useForm, type FieldPath } from "react-hook-form";
+import { useEffect, useState } from "react";
+import {
+  useForm,
+  useWatch,
+  type Control,
+  type FieldPath,
+} from "react-hook-form";
 import { FormMessage } from "@/components/auth/FormMessage";
 import { StatusChip } from "@/components/dashboard/StatusChip";
+import {
+  cardClass,
+  cardCornerClass,
+  cardGapClass,
+} from "@/components/dashboard/styles";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { Fact } from "@/components/ui/Fact";
 import { FormField } from "@/components/ui/FormField";
 import { profileKey, useProfile } from "@/hooks/useProfile";
 import { api, ApiError } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
-import { profileSchema, type ProfileValues } from "@/lib/profile-schema";
+import {
+  MAX_BIO_LENGTH,
+  profileSchema,
+  type ProfileValues,
+} from "@/lib/profile-schema";
 import { roleLabels } from "@/lib/roles";
 import type { Profile } from "@/types/account";
+import { ProfilePhoto } from "./ProfilePhoto";
+
+/** Who they are beside the form, or above it on a phone. */
+const layoutClass = `grid grid-cols-1 items-start md:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[20rem_minmax(0,1fr)] ${cardGapClass}`;
 
 /** The signed-in user's own details, for every role. */
 export function ProfileForm() {
@@ -30,7 +49,12 @@ export function ProfileForm() {
       />
     );
   }
-  return <Skeleton className="h-96 max-w-xl rounded-xl" />;
+  return (
+    <div className={layoutClass}>
+      <Skeleton className={`h-70 md:h-110 ${cardCornerClass}`} />
+      <Skeleton className={`h-110 ${cardCornerClass}`} />
+    </div>
+  );
 }
 
 const toValues = ({
@@ -83,72 +107,127 @@ function EditProfile({ profile }: { profile: Profile }) {
   const isSeller = profile.storeName !== null;
 
   return (
-    <div className="max-w-xl rounded-xl border border-border bg-surface p-6 sm:p-8">
-      <dl className="mb-6 grid gap-4 border-b border-border pb-6 sm:grid-cols-[2fr_1fr_1fr]">
-        <div className="min-w-0">
-          <dt className="text-sm text-muted">Email</dt>
-          <dd className="break-words">{profile.email}</dd>
+    <div className={layoutClass}>
+      <div className={cardClass}>
+        <div className="flex items-center gap-4 md:block">
+          <div className="relative aspect-square w-20 shrink-0 overflow-hidden rounded-xl bg-default md:w-full">
+            <PhotoPreview
+              control={control}
+              name={profile.storeName ?? profile.name}
+            />
+          </div>
+          <h2 className="text-2xl leading-tight font-bold tracking-title text-balance wrap-anywhere md:mt-5">
+            {profile.storeName ?? profile.name}
+          </h2>
         </div>
-        <div>
-          <dt className="text-sm text-muted">Role</dt>
-          <dd>{roleLabels[profile.role]}</dd>
-        </div>
-        <div>
-          <dt className="text-sm text-muted">Status</dt>
-          <dd>
+        <dl className="mt-3 -mb-2.5 divide-y divide-border">
+          <Fact term="Email">{profile.email}</Fact>
+          <Fact term="Role">{roleLabels[profile.role]}</Fact>
+          <Fact term="Status">
             <StatusChip status={profile.status} />
-          </dd>
-        </div>
-      </dl>
+          </Fact>
+        </dl>
+      </div>
 
       <form
         method="post"
         noValidate
         onSubmit={handleSubmit(onSubmit)}
-        className="space-y-5"
+        className={cardClass}
       >
-        {message && <FormMessage message={message} />}
-        <FormField control={control} name="name" label="Name" autoComplete="name" />
-        {isSeller && (
-          <FormField control={control} name="storeName" label="Store name" />
+        {message && (
+          <div className="mb-5">
+            <FormMessage message={message} />
+          </div>
         )}
-        <FormField
-          control={control}
-          name="image"
-          label="Photo link"
-          isOptional
-          type="url"
-          placeholder="https://"
-        />
-        <FormField
-          control={control}
-          name="phone"
-          label="Phone"
-          isOptional
-          type="tel"
-          autoComplete="tel"
-        >
+        <div className="grid items-start gap-5 sm:grid-cols-2">
+          <FormField
+            control={control}
+            name="name"
+            label="Name"
+            autoComplete="name"
+          />
           {isSeller && (
-            <p className="text-sm text-muted">
-              Buyers never see your phone or email.
-            </p>
+            <FormField control={control} name="storeName" label="Store name" />
           )}
-        </FormField>
-        <FormField
-          control={control}
-          name="bio"
-          label={isSeller ? "Store bio" : "Bio"}
-          isOptional
-          isMultiline
-        />
+          <FormField
+            control={control}
+            name="phone"
+            label="Phone"
+            isOptional
+            type="tel"
+            autoComplete="tel"
+          >
+            {isSeller && (
+              <p className="text-sm text-muted">
+                Buyers never see your phone or email.
+              </p>
+            )}
+          </FormField>
+          <div className={isSeller ? "" : "sm:col-span-2"}>
+            <FormField
+              control={control}
+              name="image"
+              label="Photo link"
+              isOptional
+              type="url"
+              placeholder="https://"
+            >
+              <p className="text-sm text-muted">
+                Your picture changes as soon as the link works.
+              </p>
+            </FormField>
+          </div>
+          <div className="sm:col-span-2">
+            <FormField
+              control={control}
+              name="bio"
+              label={isSeller ? "Store bio" : "Bio"}
+              isOptional
+              isMultiline
+            >
+              <BioLength control={control} />
+            </FormField>
+          </div>
+        </div>
         <Button
           type="submit"
           isDisabled={!formState.isDirty}
           isPending={formState.isSubmitting}
+          className="mt-6"
         >
           {formState.isSubmitting ? "Saving…" : "Save changes"}
         </Button>
       </form>
     </div>
+  );
+}
+
+type WatchProps = { control: Control<ProfileValues> };
+
+/** The photo behind the link in the form, once typing stops. */
+function PhotoPreview({ control, name }: WatchProps & { name: string }) {
+  const link = useWatch({ control, name: "image" });
+  const [settledLink, setSettledLink] = useState(link);
+
+  // Half-typed links would load pictures from the wrong place.
+  useEffect(() => {
+    const timer = setTimeout(() => setSettledLink(link), 500);
+    return () => clearTimeout(timer);
+  }, [link]);
+
+  const { data } = profileSchema.shape.image.safeParse(settledLink);
+  return <ProfilePhoto name={name} photo={data || null} />;
+}
+
+function BioLength({ control }: WatchProps) {
+  const { length } = useWatch({ control, name: "bio" });
+  return (
+    <p
+      className={`text-right text-sm tabular-nums ${length > MAX_BIO_LENGTH ? "text-danger" : "text-muted"}`}
+    >
+      {length}/{MAX_BIO_LENGTH}
+      <span className="sr-only"> characters used</span>
+    </p>
   );
 }

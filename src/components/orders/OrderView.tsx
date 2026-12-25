@@ -1,12 +1,12 @@
 "use client";
 
-import { Button, Skeleton } from "@heroui/react";
+import { Button } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api, ApiError } from "@/lib/api";
 import type { OrderDetails } from "@/types/order";
-import { OrderCard } from "./OrderCard";
+import { OrderCard, OrderCardSkeleton } from "./OrderCard";
 
 type OrderViewProps = {
   orderId: string;
@@ -24,26 +24,21 @@ export function OrderView({
   const { data, error, refetch } = useQuery({
     queryKey: ["buyer", "order", orderId],
     queryFn: () => api<OrderDetails>(`/orders/me/${orderId}`),
-    // A wrong ID won't start working.
-    retry: (count, error) =>
-      count < 2 && !(error instanceof ApiError && error.status < 500),
   });
 
-  const back = (
-    <ButtonLink href={backHref} variant="outline">
-      Back to purchases
-    </ButtonLink>
-  );
-
   if (!data) {
-    if (!error) return <Skeleton className="h-96 rounded-xl" />;
+    if (!error) return <OrderCardSkeleton />;
     const isMissing =
       error instanceof ApiError && [400, 404].includes(error.status);
     return isMissing ? (
       <EmptyState
         title="We couldn’t find this purchase"
         description="Check the link, or open it from your purchases."
-        action={back}
+        action={
+          <ButtonLink href={backHref} variant="outline">
+            Back to purchases
+          </ButtonLink>
+        }
       />
     ) : (
       <EmptyState
@@ -54,10 +49,5 @@ export function OrderView({
     );
   }
 
-  return (
-    <div className="space-y-6">
-      <OrderCard order={data} canReview={canReview} />
-      {back}
-    </div>
-  );
+  return <OrderCard order={data} canReview={canReview} />;
 }

@@ -4,10 +4,12 @@ import { Button } from "@heroui/react";
 import { useMutation } from "@tanstack/react-query";
 import { X } from "lucide-react";
 import Image from "next/image";
-import { useId } from "react";
+import { useEffect, useId, useRef } from "react";
 import { IMAGE_ACCEPT, uploadImage } from "@/lib/uploads";
 import { FilePicker } from "./FilePicker";
 import { UploadField } from "./UploadField";
+
+const columns = "grid grid-cols-2 gap-3 sm:grid-cols-3";
 
 type ImagesFieldProps = {
   label: string;
@@ -35,6 +37,16 @@ export function ImagesField({
 }: ImagesFieldProps) {
   const messageId = useId();
   const room = max - images.length;
+  const isEmpty = images.length === 0;
+  const isSingle = max === 1;
+  const list = useRef<HTMLUListElement>(null);
+  const focused = useRef<Element>(null);
+
+  // The last image takes the upload button's place, so the list gets its focus.
+  useEffect(() => {
+    if (focused.current && !focused.current.isConnected) list.current?.focus();
+    focused.current = null;
+  }, [images.length]);
 
   const upload = useMutation({
     mutationFn: async (files: File[]) => {
@@ -44,12 +56,23 @@ export function ImagesField({
       // One after another, so they keep the order they were picked in.
       for (const file of files) {
         const url = await uploadImage(file);
+        focused.current = document.activeElement;
         onChange((current) => (max === 1 ? [url] : [...current, url]));
       }
     },
     onMutate: () => onUploading(true),
     onSettled: () => onUploading(false),
   });
+
+  const picker = {
+    label,
+    accept: IMAGE_ACCEPT,
+    isMultiple: !isSingle,
+    isPending: upload.isPending,
+    buttonRef,
+    describedBy: messageId,
+    onPick: upload.mutate,
+  };
 
   return (
     <UploadField
@@ -58,8 +81,12 @@ export function ImagesField({
       messageId={messageId}
       error={upload.error?.message ?? error}
     >
-      {images.length > 0 && (
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {!(isSingle && isEmpty) && (
+        <ul
+          ref={list}
+          tabIndex={-1}
+          className={`rounded-xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-focus ${columns}`}
+        >
           {images.map((src, index) => (
             <li key={src} className="relative">
               <Image
@@ -67,7 +94,7 @@ export function ImagesField({
                 alt={`${label}, image ${index + 1}`}
                 width={320}
                 height={240}
-                className="aspect-4/3 w-full rounded-lg bg-default object-cover"
+                className="aspect-4/3 w-full rounded-xl bg-default object-cover"
               />
               <Button
                 isIconOnly
@@ -77,25 +104,32 @@ export function ImagesField({
                 onPress={() =>
                   onChange((current) => current.filter((url) => url !== src))
                 }
-                className="absolute top-2 right-2 bg-surface text-foreground"
+                className="absolute top-1 right-1 rounded-lg bg-surface text-foreground"
               >
                 <X aria-hidden />
               </Button>
             </li>
           ))}
+          {!isSingle && room > 0 && (
+            <li>
+              <FilePicker
+                {...picker}
+                action={isEmpty ? "Upload" : "Add more"}
+                area="image"
+              />
+            </li>
+          )}
         </ul>
       )}
-      {(room > 0 || max === 1) && (
-        <FilePicker
-          label={label}
-          action={images.length === 0 ? "Upload" : max === 1 ? "Replace" : "Add more"}
-          accept={IMAGE_ACCEPT}
-          isMultiple={max > 1}
-          isPending={upload.isPending}
-          buttonRef={buttonRef}
-          describedBy={messageId}
-          onPick={upload.mutate}
-        />
+      {/* One button for both states, so it keeps the focus after an upload. */}
+      {isSingle && (
+        <div className={isEmpty ? columns : undefined}>
+          <FilePicker
+            {...picker}
+            action={isEmpty ? "Upload" : "Replace"}
+            area={isEmpty ? "image" : undefined}
+          />
+        </div>
       )}
     </UploadField>
   );

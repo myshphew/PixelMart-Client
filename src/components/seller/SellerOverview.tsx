@@ -4,13 +4,15 @@ import { Button, Skeleton } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
 import { ChartCard } from "@/components/dashboard/ChartCard";
 import { MonthlyBarChart, TrendChart } from "@/components/dashboard/charts";
-import { StatCard } from "@/components/dashboard/StatCard";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { StatCard, StatList } from "@/components/dashboard/StatCard";
+import { cardCornerClass, cardGapClass } from "@/components/dashboard/styles";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api } from "@/lib/api";
 import { formatMonth, formatPrice } from "@/lib/format";
 import type { SellerStatsData } from "@/types/seller";
 import { BestSellers } from "./BestSellers";
+import { FirstSaleSteps } from "./FirstSaleSteps";
+import { ProductStatusBar } from "./ProductStatusBar";
 
 export function SellerOverview() {
   const { data, error, refetch } = useQuery({
@@ -19,7 +21,7 @@ export function SellerOverview() {
   });
 
   if (!data) {
-    if (!error) return <Skeleton className="h-96 rounded-xl" />;
+    if (!error) return <OverviewSkeleton />;
     return (
       <EmptyState
         title="We couldn’t load this"
@@ -30,20 +32,9 @@ export function SellerOverview() {
   }
 
   if (data.products === 0) {
-    return (
-      <EmptyState
-        title="No products yet"
-        description="Your products, sales and earnings will appear here."
-        action={
-          <ButtonLink href="/dashboard/seller/products/add">
-            Add a product
-          </ButtonLink>
-        }
-      />
-    );
+    return <FirstSaleSteps products={0} approvedProducts={0} />;
   }
 
-  const products = "/dashboard/seller/products";
   const sales = data.monthly.map(({ month, sales }) => ({
     label: formatMonth(month),
     value: sales,
@@ -54,44 +45,47 @@ export function SellerOverview() {
   }));
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard
-          label="Total sales"
-          value={data.sales}
-          href="/dashboard/seller/sales"
+    <div className={`grid grid-cols-1 ${cardGapClass}`}>
+      {data.sales === 0 && (
+        <FirstSaleSteps
+          products={data.products}
+          approvedProducts={data.approvedProducts}
         />
+      )}
+      <div className={`grid sm:grid-cols-2 ${cardGapClass}`}>
         <StatCard
+          isLead
           label="Estimated earnings"
           value={formatPrice(data.net)}
+          note="After PixelMart’s 10% commission"
           href="/dashboard/seller/earnings"
         />
-        <StatCard
-          label="Average rating"
-          value={data.ratingCount ? data.ratingAverage.toFixed(1) : "None yet"}
-          href="/dashboard/seller/reviews"
+        <StatList
+          stats={[
+            {
+              label: "Total sales",
+              value: data.sales,
+              href: "/dashboard/seller/sales",
+            },
+            {
+              label: "Average rating",
+              value: data.ratingCount
+                ? data.ratingAverage.toFixed(1)
+                : "None yet",
+              href: "/dashboard/seller/reviews",
+            },
+          ]}
         />
       </div>
-      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <StatCard label="All products" value={data.products} href={products} />
-        <StatCard
-          label="Approved"
-          value={data.approvedProducts}
-          href={products}
-        />
-        <StatCard
-          label="Pending"
-          value={data.pendingProducts}
-          href={products}
-        />
-        <StatCard
-          label="Rejected"
-          value={data.rejectedProducts}
-          href={products}
-        />
-      </div>
+      <ProductStatusBar
+        products={data.products}
+        approvedProducts={data.approvedProducts}
+        pendingProducts={data.pendingProducts}
+        rejectedProducts={data.rejectedProducts}
+        href="/dashboard/seller/products"
+      />
 
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className={`grid xl:grid-cols-2 ${cardGapClass}`}>
         <ChartCard
           title="Sales"
           description="Per month, last 12 months"
@@ -115,6 +109,24 @@ export function SellerOverview() {
       </div>
 
       <BestSellers products={data.bestSellers} />
+    </div>
+  );
+}
+
+/** Same shape as the page, so nothing jumps when it loads. */
+function OverviewSkeleton() {
+  return (
+    <div className={`grid grid-cols-1 ${cardGapClass}`}>
+      <div className={`grid sm:grid-cols-2 ${cardGapClass}`}>
+        <Skeleton className={`h-38.5 sm:h-40.5 ${cardCornerClass}`} />
+        <Skeleton className={`h-27 sm:h-40.5 ${cardCornerClass}`} />
+      </div>
+      <Skeleton className={`h-45.5 sm:h-39.5 ${cardCornerClass}`} />
+      <div className={`grid xl:grid-cols-2 ${cardGapClass}`}>
+        <Skeleton className={`h-90.5 sm:h-92.5 ${cardCornerClass}`} />
+        <Skeleton className={`h-90.5 sm:h-92.5 ${cardCornerClass}`} />
+      </div>
+      <Skeleton className={`h-73.5 ${cardCornerClass}`} />
     </div>
   );
 }

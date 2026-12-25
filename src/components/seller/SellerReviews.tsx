@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { FilterSelect } from "@/components/dashboard/FilterSelect";
 import { PageControls } from "@/components/dashboard/PageControls";
+import { cardCornerClass, cardListClass } from "@/components/dashboard/styles";
 import { RatingStars } from "@/components/reviews/RatingStars";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { usePagedList } from "@/hooks/usePagedList";
@@ -18,6 +19,7 @@ export function SellerReviews() {
   const { query, filters, setFilter, setPage } = usePagedList<SellerReview>(
     "seller",
     "/reviews/seller",
+    { productId: undefined, rating: undefined },
   );
   const { data: products = [] } = useQuery({
     queryKey: ["seller", "reviewed-products"],
@@ -33,7 +35,7 @@ export function SellerReviews() {
           value={filters.productId}
           onChange={(id) => setFilter("productId", id)}
           options={products.map(({ id, name }) => ({ value: id, label: name }))}
-          className="w-full sm:w-72"
+          className="sm:w-72"
         />
         <FilterSelect
           label="Rating"
@@ -61,7 +63,7 @@ function ReviewList({ query, isFiltered, onPageChange }: ReviewListProps) {
   const { data, error, isPlaceholderData, refetch } = query;
 
   if (!data) {
-    if (!error) return <Skeleton className="h-80 rounded-xl" />;
+    if (!error) return <Skeleton className={`h-80 ${cardCornerClass}`} />;
     return (
       <EmptyState
         title="We couldn’t load your reviews"
@@ -87,17 +89,19 @@ function ReviewList({ query, isFiltered, onPageChange }: ReviewListProps) {
 
   return (
     <div className={isPlaceholderData ? "opacity-60" : undefined}>
-      <ul className="divide-y divide-border rounded-xl border border-border bg-surface px-5 sm:px-6">
+      <ul className={`divide-y divide-border ${cardListClass}`}>
         {data.items.map(
           ({ id, product, rating, comment, reviewerName, createdAt }) => (
             <li key={id} className="py-5">
-              <Link
-                href={`/dashboard/seller/products/${product.id}`}
-                className="font-semibold underline-offset-4 wrap-anywhere hover:underline"
-              >
-                {product.name}
-              </Link>
-              <div className="mt-2">
+              <p className="leading-snug font-semibold text-pretty wrap-anywhere">
+                <Link
+                  href={`/dashboard/seller/products/${product.id}`}
+                  className="rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus"
+                >
+                  {product.name}
+                </Link>
+              </p>
+              <div className="mt-1.5">
                 <RatingStars rating={rating} />
               </div>
               <p className="mt-3 max-w-prose text-pretty whitespace-pre-line wrap-anywhere">

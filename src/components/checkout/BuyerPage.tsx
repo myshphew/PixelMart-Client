@@ -1,5 +1,6 @@
 import { Skeleton } from "@heroui/react";
 import { Suspense, type ReactNode } from "react";
+import { cardCornerClass } from "@/components/dashboard/styles";
 import { Container } from "@/components/ui/Container";
 import { requireRole } from "@/lib/require-role";
 
@@ -14,11 +15,11 @@ type BuyerPageProps = {
 export function BuyerPage({ title, path, children }: BuyerPageProps) {
   return (
     <Container className="py-10 sm:py-14">
-      <h1 className="text-4xl font-bold tracking-[-0.03em] text-balance">
+      <h1 className="text-3xl font-bold tracking-title text-balance sm:text-4xl">
         {title}
       </h1>
-      <div className="mt-8">
-        <Suspense fallback={<Skeleton className="h-80 rounded-xl" />}>
+      <div className="mt-8 sm:mt-10">
+        <Suspense fallback={<Skeleton className={`h-80 ${cardCornerClass}`} />}>
           <BuyerGate path={path}>{children}</BuyerGate>
         </Suspense>
       </div>

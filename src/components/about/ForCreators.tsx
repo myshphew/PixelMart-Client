@@ -19,7 +19,7 @@ const steps = [
 
 export function ForCreators() {
   return (
-    <section aria-labelledby="creators-heading" className="pb-16 sm:pb-24">
+    <section aria-labelledby="creators-heading" className="pb-20 sm:pb-28 lg:pb-36">
       <Container className="grid items-start gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <SectionHeading
           id="creators-heading"
@@ -33,7 +33,7 @@ export function ForCreators() {
                 key={title}
                 className="grid gap-x-8 gap-y-1.5 border-t border-border py-6 sm:grid-cols-[10rem_1fr]"
               >
-                <h3 className="text-xl font-bold tracking-[-0.015em]">
+                <h3 className="text-lg font-semibold">
                   {index + 1}. {title}
                 </h3>
                 <p className="max-w-prose text-pretty text-muted">{text}</p>

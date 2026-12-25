@@ -9,7 +9,7 @@ import { getFeaturedSellers } from "@/lib/sellers";
 
 export function FeaturedCreators() {
   return (
-    <section aria-labelledby="creators-heading" className="pb-16 sm:pb-24">
+    <section aria-labelledby="creators-heading" className="pb-20 sm:pb-28 lg:pb-36">
       <Container>
         <SectionHeading
           id="creators-heading"

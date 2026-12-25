@@ -26,6 +26,7 @@ export function OrdersTable({
       label="Purchases"
       query={query}
       getId={(order) => order.id}
+      getHref={({ id }) => `${basePath}/${id}`}
       emptyTitle="No purchases yet"
       emptyAction={emptyAction}
       onPageChange={setPage}
@@ -35,31 +36,68 @@ export function OrdersTable({
           render: ({ id }) => (
             <span className="font-semibold">{formatOrderId(id)}</span>
           ),
+          onPhones: {
+            label: "Products",
+            render: ({ id, productNames, createdAt }) => (
+              <>
+                <span className="block font-semibold text-pretty wrap-anywhere">
+                  {nameProducts(productNames)}
+                </span>
+                <span className="mt-1 block text-muted">
+                  {formatOrderId(id)}
+                </span>
+                <span className="block text-muted">
+                  {formatLocalDate(createdAt)}
+                </span>
+              </>
+            ),
+          },
         },
         {
           label: "Purchase date",
-          render: ({ createdAt }) => formatLocalDate(createdAt),
-        },
-        {
-          label: "Products",
-          render: ({ productNames: [first, ...others] }) => (
-            <span className="line-clamp-2 max-w-64 min-w-40">
-              {first}
-              {others.length > 0 && ` and ${others.length} more`}
+          onPhones: "hidden",
+          render: ({ createdAt }) => (
+            <span className="whitespace-nowrap">
+              {formatLocalDate(createdAt)}
             </span>
           ),
         },
-        { label: "Total", render: ({ total }) => formatPrice(total) },
+        {
+          label: "Products",
+          onPhones: "hidden",
+          render: ({ productNames }) => (
+            <span className="line-clamp-2 max-w-64 min-w-40">
+              {nameProducts(productNames)}
+            </span>
+          ),
+        },
+        {
+          label: "Total",
+          isNumber: true,
+          render: ({ total }) => formatPrice(total),
+          onPhones: {
+            label: "Total",
+            render: ({ total, paymentStatus }) => (
+              <div className="flex flex-col items-end gap-1.5">
+                <span className="font-semibold">{formatPrice(total)}</span>
+                <StatusChip status={paymentStatus} />
+              </div>
+            ),
+          },
+        },
         {
           label: "Payment",
+          onPhones: "hidden",
           render: ({ paymentStatus }) => <StatusChip status={paymentStatus} />,
         },
         {
           label: "Order",
+          onPhones: "hidden",
           render: ({ orderStatus }) => <StatusChip status={orderStatus} />,
         },
         {
           label: "Actions",
+          onPhones: "hidden",
           render: ({ id }) => (
             <ButtonLink
               href={`${basePath}/${id}`}
@@ -75,3 +113,6 @@ export function OrdersTable({
     />
   );
 }
+
+const nameProducts = ([first, ...others]: string[]) =>
+  others.length > 0 ? `${first} and ${others.length} more` : first;

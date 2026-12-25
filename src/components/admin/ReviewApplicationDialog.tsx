@@ -1,10 +1,11 @@
 "use client";
 
 import { Button, toast } from "@heroui/react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { FormMessage } from "@/components/auth/FormMessage";
 import { api } from "@/lib/api";
 import type { ApplicationRow } from "@/types/account";
+import type { Category } from "@/types/product";
 import { Dialog } from "@/components/ui/Dialog";
 import { ReasonForm } from "./ReasonForm";
 
@@ -28,10 +29,18 @@ export function ReviewApplicationDialog({ row, onClose }: ReviewDialogProps) {
     },
   });
 
+  // The application only stores the category's slug.
+  const { data: categories } = useQuery({
+    queryKey: ["categories"],
+    queryFn: () => api<Category[]>("/categories"),
+    staleTime: Infinity,
+  });
+  const category = categories?.find(({ slug }) => slug === application.category);
+
   const details = [
     ["Applicant", `${row.name}, ${row.email}`],
     ["Phone", application.phone],
-    ["Category", application.category],
+    ["Category", category?.name ?? application.category],
     ["About the store", application.storeDescription],
   ];
 

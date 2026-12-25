@@ -62,10 +62,12 @@ function ReviewItem({ review }: { review: ProductReview }) {
           {formatDate(review.createdAt)}
         </time>
       </div>
-      <p className="mt-3 leading-relaxed text-pretty wrap-anywhere">
+      <p className="mt-3 leading-relaxed text-pretty whitespace-pre-line wrap-anywhere">
         {review.comment}
       </p>
-      <p className="mt-2 text-sm font-semibold">{review.reviewerName}</p>
+      <p className="mt-3 text-sm font-semibold wrap-anywhere">
+        {review.reviewerName}
+      </p>
     </li>
   );
 }

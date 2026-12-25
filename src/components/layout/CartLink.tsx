@@ -22,10 +22,10 @@ export function CartLink() {
       className={buttonVariants({
         variant: "ghost",
         isIconOnly: true,
-        className: "relative size-11 md:size-11",
+        className: "relative size-11 md:size-11 lg:size-10",
       })}
     >
-      <ShoppingCart aria-hidden />
+      <ShoppingCart aria-hidden className="size-5" />
       {count > 0 && (
         <span
           aria-hidden

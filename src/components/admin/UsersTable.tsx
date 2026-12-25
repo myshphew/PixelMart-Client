@@ -13,14 +13,18 @@ import type { UserRow } from "@/types/account";
 import { ManageUserDialog } from "./ManageUserDialog";
 
 export function UsersTable() {
-  const { query, filters, setFilter, setPage } = usePagedList<UserRow>("admin", "/users");
+  const { query, filters, setFilter, setPage } = usePagedList<UserRow>(
+    "admin",
+    "/users",
+    { search: undefined, role: undefined, status: undefined },
+  );
   const [selected, setSelected] = useState<UserRow>();
 
   return (
     <>
       <div className="mb-6 flex flex-wrap items-end gap-4">
         <SearchBox
-          label="Search users by name or email"
+          value={filters.search}
           placeholder="Name or email, then Enter"
           onSearch={(value) => setFilter("search", value)}
         />
@@ -45,25 +49,58 @@ export function UsersTable() {
         label="Users"
         query={query}
         getId={(user) => user.id}
+        onOpen={setSelected}
         emptyTitle="No users match"
         onPageChange={setPage}
         columns={[
           {
             label: "Name",
             render: ({ name }) => <span className="font-semibold">{name}</span>,
+            onPhones: {
+              label: "User",
+              render: ({ name, email, role, createdAt }) => (
+                <>
+                  <span className="block font-semibold wrap-anywhere">
+                    {name}
+                  </span>
+                  <span className="mt-1 block wrap-anywhere text-muted">
+                    {email}
+                  </span>
+                  <span className="block text-muted">
+                    {roleLabels[role]}, {formatLocalDate(createdAt)}
+                  </span>
+                </>
+              ),
+            },
           },
-          { label: "Email", render: ({ email }) => email },
-          { label: "Role", render: ({ role }) => roleLabels[role] },
+          {
+            label: "Email",
+            onPhones: "hidden",
+            render: ({ email }) => (
+              <span className="whitespace-nowrap">{email}</span>
+            ),
+          },
+          {
+            label: "Role",
+            onPhones: "hidden",
+            render: ({ role }) => roleLabels[role],
+          },
           {
             label: "Status",
             render: ({ status }) => <StatusChip status={status} />,
           },
           {
             label: "Registered",
-            render: ({ createdAt }) => formatLocalDate(createdAt),
+            onPhones: "hidden",
+            render: ({ createdAt }) => (
+              <span className="whitespace-nowrap">
+                {formatLocalDate(createdAt)}
+              </span>
+            ),
           },
           {
             label: "Actions",
+            onPhones: "hidden",
             render: (user) => (
               <Button
                 size="sm"

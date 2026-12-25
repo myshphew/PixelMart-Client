@@ -31,8 +31,10 @@ export async function getTrendingProducts(): Promise<ProductSummary[]> {
   return (await getPublic<ProductSummary[]>("/products/trending")) ?? [];
 }
 
-export async function getNewestProducts(): Promise<ProductSummary[]> {
-  const page = await getPublic<ProductPage>("/products?sort=newest&limit=6");
+export async function getNewestProducts(count = 6): Promise<ProductSummary[]> {
+  const page = await getPublic<ProductPage>(
+    `/products?sort=newest&limit=${count}`,
+  );
   return page?.items ?? [];
 }
 
@@ -45,6 +47,19 @@ export async function getSellerProducts(
     `/products?seller=${sellerId}&page=${page}`,
   );
   return products ?? emptyPage;
+}
+
+/** The most the API returns at once. */
+const MAX_LIMIT = 50;
+
+/** What a seller sells, cheapest first, for a summary of the whole shop. */
+export async function getSellerCatalogue(
+  sellerId: string,
+): Promise<ProductSummary[]> {
+  const page = await getPublic<ProductPage>(
+    `/products?seller=${encodeURIComponent(sellerId)}&sort=price-asc&limit=${MAX_LIMIT}`,
+  );
+  return page?.items ?? [];
 }
 
 /**

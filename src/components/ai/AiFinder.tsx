@@ -6,8 +6,12 @@ import { recommendProducts } from "@/lib/recommendations";
 import { AiFinderForm } from "./AiFinderForm";
 import { AiFinderResults } from "./AiFinderResults";
 
+type AiFinderProps = {
+  resultsClassName?: string;
+};
+
 /** Describe a need, get matching products. Used on Home and Explore Products. */
-export function AiFinder() {
+export function AiFinder({ resultsClassName }: AiFinderProps) {
   const finder = useMutation({ mutationFn: recommendProducts });
   const resultsRef = useRef<HTMLDivElement>(null);
 
@@ -31,6 +35,7 @@ export function AiFinder() {
           need={finder.variables ?? ""}
           status={finder.status}
           result={finder.data}
+          className={resultsClassName}
           errorMessage={finder.error?.message}
           onRetry={finder.mutate}
         />

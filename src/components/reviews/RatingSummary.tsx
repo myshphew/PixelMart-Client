@@ -16,7 +16,7 @@ export function RatingSummary({
   return (
     <div>
       <div className="flex items-center gap-4">
-        <p className="text-5xl font-bold tracking-[-0.03em] tabular-nums">
+        <p className="text-5xl font-bold tracking-display tabular-nums">
           {average.toFixed(1)}
         </p>
         <div>

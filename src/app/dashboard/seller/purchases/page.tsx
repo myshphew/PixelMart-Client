@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DashboardPage } from "@/components/dashboard/DashboardPage";
 import { OrdersTable } from "@/components/orders/OrdersTable";
 
-export const metadata: Metadata = { title: "Your purchases" };
+export const metadata: Metadata = { title: "My purchases" };
 
 export default function SellerPurchasesPage() {
   return (

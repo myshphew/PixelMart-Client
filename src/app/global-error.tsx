@@ -13,7 +13,7 @@ export default function GlobalError({ retry }: { retry: () => void }) {
       </head>
       <body className="grid min-h-dvh place-items-center bg-background p-6 text-center text-foreground">
         <main role="alert">
-          <h1 className="text-3xl font-bold tracking-[-0.025em] text-balance">
+          <h1 className="text-3xl font-bold tracking-title text-balance">
             Something went wrong
           </h1>
           <p className="mt-2 text-muted">

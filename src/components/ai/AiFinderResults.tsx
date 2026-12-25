@@ -14,6 +14,7 @@ type AiFinderResultsProps = {
   result?: Recommendations;
   errorMessage?: string;
   onRetry: (need: string) => void;
+  className?: string;
 };
 
 export function AiFinderResults(props: AiFinderResultsProps) {
@@ -21,7 +22,7 @@ export function AiFinderResults(props: AiFinderResultsProps) {
   return (
     <div aria-live="polite">
       {props.status !== "idle" && (
-        <div className="mt-8 sm:mt-10">
+        <div className={`mt-8 sm:mt-10 ${props.className ?? ""}`}>
           <ResultsContent {...props} />
         </div>
       )}
@@ -75,7 +76,7 @@ function ResultsContent({
 
   return (
     <>
-      <h3 className="mb-5 text-xl font-bold tracking-[-0.015em] wrap-anywhere">
+      <h3 className="mb-5 text-xl font-bold tracking-heading wrap-anywhere">
         {items.length === 1 ? "1 product" : `${items.length} products`} for “
         {need}”
       </h3>

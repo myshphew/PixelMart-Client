@@ -88,7 +88,7 @@ export function PaymentResult({ sessionId }: { sessionId: string }) {
     return (
       <div
         role="status"
-        className="flex flex-col items-center rounded-xl border border-dashed border-border px-6 py-16 text-center"
+        className="flex flex-col items-center nest-6 border border-dashed border-border px-6 py-16 text-center"
       >
         <Spinner />
         <p className="mt-5 text-lg font-semibold">Confirming your payment</p>

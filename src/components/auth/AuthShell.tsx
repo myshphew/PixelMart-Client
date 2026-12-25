@@ -1,11 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
-import { ModulePattern } from "@/components/ui/ModulePattern";
+import { AuthBlocks } from "./AuthBlocks";
 
 type AuthShellProps = {
   title: string;
   description: string;
+  /** What the blocks say. */
+  greeting: string;
   /** Link to the other auth page. */
   switchTo: { question: string; label: string; href: string };
   children: ReactNode;
@@ -15,19 +17,23 @@ type AuthShellProps = {
 export function AuthShell({
   title,
   description,
+  greeting,
   switchTo,
   children,
 }: AuthShellProps) {
   return (
-    <Container className="py-8 sm:py-14">
-      <div className="mx-auto grid max-w-5xl overflow-hidden rounded-xl bg-surface shadow-surface lg:grid-cols-[1.15fr_1fr]">
-        <div className="p-6 sm:p-10 lg:p-12">
-          <h1 className="text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
+    <Container className="py-8">
+      <div
+        data-auth-card
+        className="mx-auto grid max-w-5xl grid-cols-1 nest-6 overflow-hidden bg-surface shadow-surface sm:nest-10 lg:grid-cols-[1.15fr_1fr]"
+      >
+        <div className="p-6 sm:p-10">
+          <h1 className="text-3xl font-bold tracking-title sm:text-4xl">
             {title}
           </h1>
-          <p className="mt-2 text-pretty text-muted">{description}</p>
-          <div className="mt-8">{children}</div>
-          <p className="mt-8 text-muted">
+          <p className="mt-1.5 text-pretty text-muted">{description}</p>
+          <div className="mt-6">{children}</div>
+          <p className="mt-6 text-muted">
             {switchTo.question}{" "}
             <Link
               href={switchTo.href}
@@ -37,8 +43,9 @@ export function AuthShell({
             </Link>
           </p>
         </div>
-        <div className="hidden bg-accent lg:block">
-          <ModulePattern className="size-full" />
+        {/* Above the form on phones and tablets, beside it on computers. */}
+        <div className="flex flex-col justify-end overflow-hidden bg-accent max-lg:order-first">
+          <AuthBlocks greeting={greeting} />
         </div>
       </div>
     </Container>

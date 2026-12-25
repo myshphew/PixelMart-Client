@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { useLogout } from "@/hooks/useLogout";
 import { authClient } from "@/lib/auth-client";
+import { AccountMenu } from "./AccountMenu";
+import { ProfileSummary } from "./ProfileSummary";
 
 type AccountActionsProps = {
   /** Full-width buttons, for the mobile menu. */
@@ -12,7 +14,7 @@ type AccountActionsProps = {
   onNavigate?: () => void;
 };
 
-/** Login and Register for guests, Dashboard and Logout for everyone else. */
+/** Login and Register for guests, the profile and Log out for everyone else. */
 export function AccountActions({
   isStacked = false,
   onNavigate,
@@ -21,24 +23,20 @@ export function AccountActions({
   const { logout, isLoggingOut } = useLogout(onNavigate);
   const layout = isStacked ? ({ size: "lg", fullWidth: true } as const) : {};
 
+  if (session && !isStacked) return <AccountMenu user={session.user} />;
+
   if (session) {
     return (
       <>
         <Link
           href="/profile"
-          title="Your profile"
           onClick={onNavigate}
-          className="max-w-40 truncate rounded-sm px-2 py-2 text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus"
+          className="flex w-full items-center gap-3 rounded-xl p-2 transition-colors hover:bg-default focus-visible:outline-2 focus-visible:outline-focus"
         >
           <span className="sr-only">Your profile: </span>
-          {session.user.name}
+          <ProfileSummary user={session.user} />
         </Link>
-        <ButtonLink
-          {...layout}
-          href="/dashboard"
-          variant={isStacked ? "primary" : "ghost"}
-          onClick={onNavigate}
-        >
+        <ButtonLink {...layout} href="/dashboard" onClick={onNavigate}>
           Dashboard
         </ButtonLink>
         <Button
@@ -54,7 +52,7 @@ export function AccountActions({
   }
 
   // Hidden until we know, so signed-in people don't see "Login" flash by.
-  const visibility = isPending ? "invisible" : "";
+  const guestClass = `${isStacked ? "" : "md:h-10"} ${isPending ? "invisible" : ""}`;
 
   return (
     <>
@@ -63,7 +61,7 @@ export function AccountActions({
         href="/login"
         variant={isStacked ? "outline" : "ghost"}
         onClick={onNavigate}
-        className={visibility}
+        className={guestClass}
       >
         Login
       </ButtonLink>
@@ -71,7 +69,7 @@ export function AccountActions({
         {...layout}
         href="/register"
         onClick={onNavigate}
-        className={visibility}
+        className={guestClass}
       >
         Register
       </ButtonLink>

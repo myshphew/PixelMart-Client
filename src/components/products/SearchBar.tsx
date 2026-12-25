@@ -36,13 +36,13 @@ export function SearchBar({
         defaultValue={defaultValue}
         fullWidth
       >
-        <SearchField.Group className="h-15 rounded-2xl pr-28">
+        <SearchField.Group className="h-15 nest-2 pr-28">
           <SearchField.SearchIcon className="ms-5 size-5" />
           <SearchField.Input
             placeholder="Try “dashboard”"
             className="min-w-0 ps-3 text-base sm:text-base"
           />
-          <SearchField.ClearButton />
+          <SearchField.ClearButton className="size-7" />
         </SearchField.Group>
       </SearchField>
       {/* Outside SearchField, which would treat it as its clear button. */}

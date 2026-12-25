@@ -8,14 +8,22 @@ import { AuthShell } from "./AuthShell";
 
 const pages = {
   login: {
-    title: "Welcome back",
-    description: "Log in to buy, download and sell on PixelMart.",
+    shell: {
+      title: "Welcome back",
+      description: "Log in to buy, download and sell on PixelMart.",
+      greeting: "Hi again!",
+    },
+    skeletonHeight: "h-84",
     switchTo: { question: "New to PixelMart?", label: "Create an account" },
     otherPath: "/register",
   },
   register: {
-    title: "Create your account",
-    description: "One account to buy, download and sell.",
+    shell: {
+      title: "Create your account",
+      description: "One account to buy, download and sell.",
+      greeting: "Welcome!",
+    },
+    skeletonHeight: "h-121 sm:h-114",
     switchTo: { question: "Already have an account?", label: "Log in" },
     otherPath: "/login",
   },
@@ -35,17 +43,13 @@ type AuthPageProps = {
 
 /** Sends signed-in visitors away, and remembers where guests were going. */
 export function AuthPage(props: AuthPageProps) {
-  const { title, description, switchTo, otherPath } = pages[props.page];
+  const { shell, skeletonHeight, switchTo, otherPath } = pages[props.page];
 
   return (
     <Suspense
       fallback={
-        <AuthShell
-          title={title}
-          description={description}
-          switchTo={{ ...switchTo, href: otherPath }}
-        >
-          <Skeleton className="h-80 rounded-xl" />
+        <AuthShell {...shell} switchTo={{ ...switchTo, href: otherPath }}>
+          <Skeleton className={`rounded-xl ${skeletonHeight}`} />
         </AuthShell>
       }
     >
@@ -59,18 +63,14 @@ async function AuthContent({ page, searchParams, renderForm }: AuthPageProps) {
   const redirectTo = getSafeRedirect(target);
   if (await getSession()) redirect(redirectTo);
 
-  const { title, description, switchTo, otherPath } = pages[page];
+  const { shell, switchTo, otherPath } = pages[page];
   const query =
     redirectTo === DEFAULT_PATH
       ? ""
       : `?redirect=${encodeURIComponent(redirectTo)}`;
 
   return (
-    <AuthShell
-      title={title}
-      description={description}
-      switchTo={{ ...switchTo, href: otherPath + query }}
-    >
+    <AuthShell {...shell} switchTo={{ ...switchTo, href: otherPath + query }}>
       {renderForm({
         redirectTo,
         hasGoogle: isGoogleReady,

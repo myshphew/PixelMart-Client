@@ -69,7 +69,7 @@ function Details({ product }: { product: SellerProduct }) {
           </div>
           <RejectionNote reason={product.rejectionReason} />
           <div>
-            <h2 className="text-2xl font-bold tracking-[-0.02em] text-balance wrap-anywhere">
+            <h2 className="text-xl font-bold text-balance wrap-anywhere">
               {product.name}
             </h2>
             <p className="mt-2 text-pretty wrap-anywhere text-muted">
@@ -103,6 +103,7 @@ function Details({ product }: { product: SellerProduct }) {
         </div>
       </div>
       <ProductDescription
+        isCompact
         description={product.description}
         tags={product.tags}
       />

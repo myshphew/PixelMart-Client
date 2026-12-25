@@ -6,6 +6,7 @@ import { Logo } from "@/components/ui/Logo";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import type { NavItem } from "@/lib/navigation";
 import { contact, footerNav, legalNav } from "@/lib/site";
+import { FooterFamily } from "./FooterFamily";
 
 const linkClass =
   "rounded-sm text-muted outline-offset-4 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus";
@@ -14,7 +15,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border">
       <Container>
-        <div className="grid gap-10 py-12 sm:grid-cols-2 sm:py-16 lg:grid-cols-[2fr_1fr_1fr]">
+        <div className="grid gap-10 pt-12 sm:grid-cols-2 sm:pt-16 lg:grid-cols-[2fr_1fr_1fr] lg:pt-20">
           <div className="sm:col-span-2 lg:col-span-1">
             <Logo />
             <p className="mt-4 max-w-xs text-pretty text-muted">
@@ -41,13 +42,14 @@ export function Footer() {
           </FooterColumn>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-border py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 pt-10 pb-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:pt-14 sm:pb-11">
           <p>
             © <CurrentYear /> PixelMart
           </p>
           <FooterLinks label="Legal" items={legalNav} isInline />
         </div>
       </Container>
+      <FooterFamily />
     </footer>
   );
 }
@@ -55,7 +57,7 @@ export function Footer() {
 function FooterColumn({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <h2 className="mb-4 font-semibold">{title}</h2>
+      <h2 className="mb-4 text-lg font-bold">{title}</h2>
       {children}
     </div>
   );

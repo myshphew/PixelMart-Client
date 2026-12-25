@@ -1,12 +1,21 @@
 "use client";
 
+import { Skeleton } from "@heroui/react";
 import { StatusChip } from "@/components/dashboard/StatusChip";
+import {
+  cardClass,
+  cardCornerClass,
+  cardGapClass,
+  cardListClass,
+} from "@/components/dashboard/styles";
 import { ReviewButton } from "@/components/reviews/ReviewButton";
 import { formatFileSize, formatLocalDate, formatOrderId } from "@/lib/format";
 import type { OrderDetails } from "@/types/order";
 import { DownloadButton } from "./DownloadButton";
 import { OrderItemRow } from "./OrderItemRow";
 import { OrderTotals } from "./OrderTotals";
+
+const layoutClass = `grid items-start xl:grid-cols-[1fr_20rem] ${cardGapClass}`;
 
 type OrderCardProps = {
   order: OrderDetails;
@@ -26,11 +35,8 @@ export function OrderCard({ order, canReview = true }: OrderCardProps) {
   ].filter(([, value]) => value);
 
   return (
-    <div className="grid items-start gap-6 xl:grid-cols-[1fr_20rem]">
-      <section
-        aria-label="Products"
-        className="rounded-xl border border-border bg-surface px-5 sm:px-6"
-      >
+    <div className={layoutClass}>
+      <section aria-label="Products" className={cardListClass}>
         <ul className="divide-y divide-border">
           {order.items.map((item) => (
             <OrderItemRow
@@ -50,6 +56,8 @@ export function OrderCard({ order, canReview = true }: OrderCardProps) {
                       <ReviewButton
                         product={{ id: item.productId, name: item.name }}
                         review={item.review}
+                        // As wide for both labels, so prices line up.
+                        className="sm:w-32"
                       />
                     )}
                   </>
@@ -60,12 +68,9 @@ export function OrderCard({ order, canReview = true }: OrderCardProps) {
         </ul>
       </section>
 
-      <section
-        aria-label="Payment"
-        className="space-y-6 rounded-xl border border-border bg-surface p-5 sm:p-6"
-      >
+      <section aria-label="Payment" className={`space-y-6 ${cardClass}`}>
         <OrderTotals {...order} />
-        <dl className="space-y-3 text-sm">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
           <div>
             <dt className="text-muted">Payment</dt>
             <dd className="mt-1">
@@ -73,7 +78,10 @@ export function OrderCard({ order, canReview = true }: OrderCardProps) {
             </dd>
           </div>
           {facts.map(([label, value]) => (
-            <div key={label}>
+            <div
+              key={label}
+              className={label === "Transaction ID" ? "col-span-2" : undefined}
+            >
               <dt className="text-muted">{label}</dt>
               <dd className="font-semibold wrap-anywhere">{value}</dd>
             </div>
@@ -87,6 +95,15 @@ export function OrderCard({ order, canReview = true }: OrderCardProps) {
           </p>
         )}
       </section>
+    </div>
+  );
+}
+
+export function OrderCardSkeleton() {
+  return (
+    <div className={layoutClass}>
+      <Skeleton className={`h-80 ${cardCornerClass}`} />
+      <Skeleton className={`h-80 ${cardCornerClass}`} />
     </div>
   );
 }

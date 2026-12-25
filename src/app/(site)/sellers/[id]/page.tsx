@@ -6,21 +6,32 @@ import {
   ProductGridSkeleton,
 } from "@/components/products/ProductGrid";
 import {
-  SellerHeader,
-  SellerHeaderSkeleton,
-} from "@/components/sellers/SellerHeader";
+  SellerPanel,
+  SellerPanelSkeleton,
+} from "@/components/sellers/SellerPanel";
+import {
+  SellerReviews,
+  SellerReviewsSkeleton,
+} from "@/components/sellers/SellerReviews";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Pagination } from "@/components/ui/Pagination";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { getSellerProducts } from "@/lib/products";
+import { getSellerCatalogue, getSellerProducts } from "@/lib/products";
 import { getSeller } from "@/lib/sellers";
 import type { SellerProfile } from "@/types/seller";
 
 type Props = PageProps<"/sellers/[id]">;
 
 const PRODUCTS_ID = "products";
+
+const layoutClass =
+  "grid items-start gap-14 sm:gap-20 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[20rem_minmax(0,1fr)] xl:gap-16";
+/** Stays in view while the products scroll, on screens tall enough for all of it. */
+const stickyClass = "lg:[@media(min-height:52rem)]:sticky lg:top-28";
+/** A longer bio could make the panel taller than the screen. */
+const MAX_STICKY_BIO = 100;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const seller = await getSeller((await params).id);
@@ -33,15 +44,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default function SellerPage(props: Props) {
   return (
-    <Container className="py-10 sm:py-14">
+    <Container className="pt-10 pb-20 sm:pt-14 sm:pb-28 lg:pb-36">
       <Suspense
         fallback={
-          <>
-            <SellerHeaderSkeleton />
-            <div className="mt-24">
-              <ProductGridSkeleton count={3} />
+          <div className={layoutClass}>
+            <SellerPanelSkeleton />
+            <div className="lg:pt-20">
+              <ProductGridSkeleton count={4} layout="half" />
             </div>
-          </>
+          </div>
         }
       >
         <Seller {...props} />
@@ -51,25 +62,51 @@ export default function SellerPage(props: Props) {
 }
 
 async function Seller({ params, searchParams }: Props) {
-  const seller = await getSeller((await params).id);
+  const { id } = await params;
+  const [seller, catalogue] = await Promise.all([
+    getSeller(id),
+    // The page works without the details this adds.
+    getSellerCatalogue(id).catch(() => []),
+  ]);
   if (!seller) notFound();
 
   return (
-    <>
-      <SellerHeader seller={seller} />
-      <section
-        id={PRODUCTS_ID}
-        aria-labelledby="products-heading"
-        className="mt-12 scroll-mt-24 sm:mt-16"
-      >
-        <SectionHeading id="products-heading" title="Products" />
-        <div className="mt-8">
-          <Suspense fallback={<ProductGridSkeleton count={3} />}>
-            <Products seller={seller} searchParams={searchParams} />
-          </Suspense>
-        </div>
-      </section>
-    </>
+    <div className={layoutClass}>
+      <div className={seller.bio.length <= MAX_STICKY_BIO ? stickyClass : ""}>
+        <SellerPanel seller={seller} catalogue={catalogue} />
+      </div>
+      <div className="min-w-0">
+        <section
+          id={PRODUCTS_ID}
+          aria-labelledby="products-heading"
+          className="scroll-mt-28"
+        >
+          <SectionHeading id="products-heading" title="Products" />
+          <div className="mt-8 sm:mt-10">
+            <Suspense fallback={<ProductGridSkeleton count={4} layout="half" />}>
+              <Products seller={seller} searchParams={searchParams} />
+            </Suspense>
+          </div>
+        </section>
+        {catalogue.some(({ ratingCount }) => ratingCount > 0) && (
+          <section
+            aria-labelledby="reviews-heading"
+            className="mt-20 sm:mt-28 lg:mt-36"
+          >
+            <SectionHeading
+              id="reviews-heading"
+              title="What buyers say"
+              description={`Reviews of products by ${seller.name}.`}
+            />
+            <div className="mt-8 sm:mt-10">
+              <Suspense fallback={<SellerReviewsSkeleton />}>
+                <SellerReviews products={catalogue} />
+              </Suspense>
+            </div>
+          </section>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -95,7 +132,7 @@ async function Products({
 
   return (
     <>
-      <ProductGrid products={items} />
+      <ProductGrid products={items} layout="half" />
       <Pagination
         pathname={`/sellers/${seller.id}`}
         page={page}

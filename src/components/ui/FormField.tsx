@@ -75,7 +75,7 @@ export function FormField<T extends FieldValues>({
               />
             )}
             {suffix && (
-              <InputGroup.Suffix className="pe-1.5">{suffix}</InputGroup.Suffix>
+              <InputGroup.Suffix className="pe-1">{suffix}</InputGroup.Suffix>
             )}
           </InputGroup>
           <FieldError className="text-sm">{fieldState.error?.message}</FieldError>

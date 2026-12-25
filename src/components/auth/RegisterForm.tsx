@@ -22,16 +22,13 @@ export function RegisterForm({ redirectTo, hasGoogle }: RegisterFormProps) {
   const { control, handleSubmit, setError, formState } =
     useForm<RegisterValues>({
       resolver: zodResolver(registerSchema),
-      defaultValues: { name: "", email: "", image: "", password: "" },
+      defaultValues: { name: "", email: "", password: "" },
     });
   const password = useWatch({ control, name: "password" });
 
-  async function onSubmit({ image, ...values }: RegisterValues) {
+  async function onSubmit(values: RegisterValues) {
     setMessage(undefined);
-    const { error } = await authClient.signUp.email({
-      ...values,
-      image: image || undefined,
-    });
+    const { error } = await authClient.signUp.email(values);
     if (error?.code === EMAIL_TAKEN) {
       setError(
         "email",
@@ -58,7 +55,7 @@ export function RegisterForm({ redirectTo, hasGoogle }: RegisterFormProps) {
         method="post"
         noValidate
         onSubmit={handleSubmit(onSubmit)}
-        className="space-y-5"
+        className="space-y-4"
       >
         <FormMessage message={message} />
         <FormField
@@ -74,16 +71,6 @@ export function RegisterForm({ redirectTo, hasGoogle }: RegisterFormProps) {
           type="email"
           autoComplete="email"
         />
-        {/* TODO: add an upload option once Express accepts profile photos. */}
-        <FormField
-          control={control}
-          name="image"
-          label="Photo link"
-          isOptional
-          type="url"
-          autoComplete="photo"
-          placeholder="https://"
-        />
         <PasswordField
           control={control}
           name="password"
@@ -96,7 +83,7 @@ export function RegisterForm({ redirectTo, hasGoogle }: RegisterFormProps) {
           size="lg"
           fullWidth
           isPending={formState.isSubmitting}
-          className="h-12 md:h-12"
+          className="mt-1 h-12 md:h-12"
         >
           {formState.isSubmitting ? "Creating account…" : "Create account"}
         </Button>

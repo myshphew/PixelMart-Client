@@ -3,6 +3,7 @@
 import { Button, Skeleton } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
+import { cardCornerClass } from "@/components/dashboard/styles";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api, ApiError } from "@/lib/api";
@@ -21,13 +22,10 @@ export function SellerProductLoader({
   const { data, error, refetch } = useQuery({
     queryKey: ["seller", "product", productId],
     queryFn: () => api<SellerProduct>(`/products/mine/${productId}`),
-    // A wrong ID won't start working.
-    retry: (count, error) =>
-      count < 2 && !(error instanceof ApiError && error.status < 500),
   });
 
   if (data) return children(data);
-  if (!error) return <Skeleton className="h-96 rounded-xl" />;
+  if (!error) return <Skeleton className={`h-96 ${cardCornerClass}`} />;
 
   const isMissing =
     error instanceof ApiError && [400, 404].includes(error.status);

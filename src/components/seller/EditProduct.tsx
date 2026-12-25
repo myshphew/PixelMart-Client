@@ -50,7 +50,7 @@ function Editor({
 
   return (
     <div className="space-y-6">
-      <div className="max-w-2xl">
+      <div className="max-w-2xl xl:max-w-none">
         <RejectionNote reason={product.rejectionReason} />
       </div>
       <ProductForm product={product} categories={categories} onSave={save} />

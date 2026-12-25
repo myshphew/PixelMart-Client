@@ -1,9 +1,9 @@
 "use client";
 
 import { Button, FieldError, Label, TextArea, TextField } from "@heroui/react";
-import { useState, type FormEvent } from "react";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { useRef, useState, type FormEvent } from "react";
 import { MAX_NEED_LENGTH } from "@/lib/recommendations";
+import { FinderCharacter } from "./FinderCharacter";
 
 const examples = [
   "A dashboard UI kit for a finance app",
@@ -16,9 +16,14 @@ type AiFinderFormProps = {
   isPending: boolean;
 };
 
-export function AiFinderForm({ onSubmit, isPending }: AiFinderFormProps) {
+export function AiFinderForm({
+  onSubmit,
+  isPending,
+}: AiFinderFormProps) {
   const [need, setNeed] = useState("");
   const [isInvalid, setIsInvalid] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -41,15 +46,37 @@ export function AiFinderForm({ onSubmit, isPending }: AiFinderFormProps) {
 
   return (
     // The panel is yellow in both themes, so its contents stay light.
-    <div className="light grid items-start gap-8 rounded-xl bg-sunshine p-6 text-ink [--danger:#8f1d1d] [--muted:#403b2c]! sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:p-14">
-      <SectionHeading
-        id="ai-finder-heading"
-        title="Tell us what you’re making"
-        description="Describe it in your own words. Our AI finder picks products from the marketplace that fit."
-      />
+    <div
+      ref={panelRef}
+      className="light grid gap-6 overflow-hidden rounded-[3rem] bg-sunshine p-6 text-ink [--danger:#8f1d1d]! [--muted:#403b2c]! sm:p-10 md:grid-cols-[1fr_1.15fr] md:gap-10 lg:gap-16 lg:p-16"
+    >
+      <div className="flex flex-col">
+        <FinderCharacter
+          text={need}
+          textareaRef={textareaRef}
+          panelRef={panelRef}
+          className="mb-7 w-52 md:order-last md:mt-auto md:-mb-10 md:w-full md:max-w-87.5 lg:-mb-16"
+        />
+        <div className="md:pb-8">
+          <h2
+            id="ai-finder-heading"
+            className="text-4xl leading-[1.08] font-extrabold tracking-display text-balance lg:text-5xl"
+          >
+            Tell us what you’re making
+          </h2>
+          <p className="mt-4 max-w-md text-lg text-pretty text-muted lg:mt-5">
+            Describe it in your own words. Our AI finder picks products from the
+            marketplace that fit.
+          </p>
+        </div>
+      </div>
 
       <div className="min-w-0">
-        <form onSubmit={handleSubmit}>
+        <form
+          onSubmit={handleSubmit}
+          className="relative nest-5 bg-white p-5 sm:nest-7 sm:p-7"
+        >
+          <BubbleTail />
           <TextField
             fullWidth
             value={need}
@@ -58,17 +85,20 @@ export function AiFinderForm({ onSubmit, isPending }: AiFinderFormProps) {
             isInvalid={isInvalid}
             validationBehavior="aria"
           >
-            <Label className="font-semibold">What do you need?</Label>
+            <Label className="mb-2 text-2xl font-extrabold tracking-heading">
+              What do you need?
+            </Label>
             <TextArea
-              rows={4}
+              ref={textareaRef}
+              rows={3}
               placeholder="A minimal portfolio template for a photographer"
-              className="resize-none rounded-2xl p-4 text-base sm:text-base"
+              className="resize-none rounded-xl px-5 py-4 text-lg [--field-background:var(--surface-secondary)] sm:text-lg"
             />
-            <FieldError className="text-sm font-semibold">
+            <FieldError className="text-base font-semibold">
               Describe what you need first.
             </FieldError>
           </TextField>
-          <div className="mt-3 flex items-center justify-between gap-4">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
             <span className="text-sm text-muted tabular-nums">
               {need.length}/{MAX_NEED_LENGTH}
               <span className="sr-only"> characters used</span>
@@ -76,19 +106,19 @@ export function AiFinderForm({ onSubmit, isPending }: AiFinderFormProps) {
             <Button
               type="submit"
               isPending={isPending}
-              className="h-11 px-5 md:h-11"
+              className="ml-auto h-12 px-6 text-base md:h-12"
             >
               {isPending ? "Finding products…" : "Find products"}
             </Button>
           </div>
         </form>
 
-        <p id="ai-finder-examples" className="mt-6 text-sm font-semibold">
+        <p id="ai-finder-examples" className="mt-7 font-bold">
           Or try one of these
         </p>
         <ul
           aria-labelledby="ai-finder-examples"
-          className="mt-2 flex flex-wrap gap-2"
+          className="mt-3 flex flex-wrap gap-2.5"
         >
           {examples.map((example) => (
             <li key={example}>
@@ -96,7 +126,7 @@ export function AiFinderForm({ onSubmit, isPending }: AiFinderFormProps) {
                 variant="outline"
                 isDisabled={isPending}
                 onPress={() => handleExample(example)}
-                className="h-auto min-h-10 border-ink/30 py-2 text-left font-medium whitespace-normal hover:bg-ink/10 md:h-auto"
+                className="h-auto min-h-11 border-ink/30 py-2 text-left text-[0.9375rem] font-medium whitespace-normal hover:bg-ink/10 md:h-auto"
               >
                 {example}
               </Button>
@@ -105,5 +135,18 @@ export function AiFinderForm({ onSubmit, isPending }: AiFinderFormProps) {
         </ul>
       </div>
     </div>
+  );
+}
+
+/** Points from the speech bubble to the character. */
+function BubbleTail() {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 46 46"
+      className="absolute right-full bottom-10 -mr-px hidden size-9 fill-white md:block lg:size-11.5"
+    >
+      <path d="M46 0V46H0C26 44 44 26 46 0Z" />
+    </svg>
   );
 }

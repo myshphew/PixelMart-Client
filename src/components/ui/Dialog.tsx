@@ -14,7 +14,7 @@ export function Dialog({ title, onClose, children }: DialogProps) {
   return (
     <Modal.Backdrop isOpen onOpenChange={(isOpen) => !isOpen && onClose()}>
       <Modal.Container scroll="inside">
-        <Modal.Dialog>
+        <Modal.Dialog className="nest-6">
           <Modal.CloseTrigger aria-label="Close" />
           <Modal.Header>
             <Modal.Heading className="pe-8 text-xl font-bold">

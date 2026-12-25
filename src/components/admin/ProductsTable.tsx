@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { DataTable } from "@/components/dashboard/DataTable";
 import { FilterSelect } from "@/components/dashboard/FilterSelect";
+import { ProductOnPhone } from "@/components/dashboard/ProductOnPhone";
 import { SearchBox } from "@/components/dashboard/SearchBox";
 import { StatusChip } from "@/components/dashboard/StatusChip";
 import { usePagedList } from "@/hooks/usePagedList";
@@ -13,8 +14,10 @@ import type { AdminProductRow } from "@/types/product";
 import { ReviewProductDialog } from "./ReviewProductDialog";
 
 export function ProductsTable() {
-  const { query, filters, setFilter, setPage } = usePagedList<AdminProductRow>("admin", "/products/admin",
-    { status: "pending" },
+  const { query, filters, setFilter, setPage } = usePagedList<AdminProductRow>(
+    "admin",
+    "/products/admin",
+    { search: undefined, status: "pending" },
   );
   const [selected, setSelected] = useState<AdminProductRow>();
 
@@ -22,7 +25,7 @@ export function ProductsTable() {
     <>
       <div className="mb-6 flex flex-wrap items-end gap-4">
         <SearchBox
-          label="Search products by name or seller"
+          value={filters.search}
           placeholder="Name or seller, then Enter"
           onSearch={(value) => setFilter("search", value)}
         />
@@ -43,6 +46,7 @@ export function ProductsTable() {
         label="Products"
         query={query}
         getId={(product) => product.id}
+        onOpen={setSelected}
         emptyTitle={
           filters.status === "pending" && !filters.search
             ? "No products to review"
@@ -61,28 +65,58 @@ export function ProductsTable() {
                   width={56}
                   height={42}
                   unoptimized
-                  className="aspect-4/3 w-14 shrink-0 rounded-md bg-default object-cover"
+                  className="aspect-4/3 w-14 shrink-0 rounded-xl bg-default object-cover"
                 />
                 <span className="line-clamp-2">{name}</span>
               </span>
             ),
+            onPhones: {
+              label: "Product",
+              render: (product) => (
+                <ProductOnPhone product={product} isAnyHost>
+                  <span className="mt-1 block wrap-anywhere text-muted">
+                    {product.sellerName}
+                  </span>
+                  <span className="block text-muted">
+                    {product.category}, {formatLocalDate(product.submittedAt)}
+                  </span>
+                </ProductOnPhone>
+              ),
+            },
           },
-          { label: "Seller", render: ({ sellerName }) => sellerName },
-          { label: "Category", render: ({ category }) => category },
+          {
+            label: "Seller",
+            onPhones: "hidden",
+            render: ({ sellerName }) => sellerName,
+          },
+          {
+            label: "Category",
+            onPhones: "hidden",
+            render: ({ category }) => category,
+          },
           {
             label: "Price",
+            onPhones: "hidden",
+            isNumber: true,
             render: ({ finalPrice }) => formatPrice(finalPrice),
           },
           {
             label: "Status",
+            onPhones: "hidden",
             render: ({ status }) => <StatusChip status={status} />,
           },
           {
             label: "Submitted",
-            render: ({ submittedAt }) => formatLocalDate(submittedAt),
+            onPhones: "hidden",
+            render: ({ submittedAt }) => (
+              <span className="whitespace-nowrap">
+                {formatLocalDate(submittedAt)}
+              </span>
+            ),
           },
           {
             label: "Actions",
+            onPhones: "hidden",
             render: (product) => (
               <Button
                 size="sm"

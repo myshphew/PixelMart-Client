@@ -11,6 +11,7 @@ import {
   type FieldPath,
 } from "react-hook-form";
 import { FormMessage } from "@/components/auth/FormMessage";
+import { cardClass, cardGapClass } from "@/components/dashboard/styles";
 import { FormField } from "@/components/ui/FormField";
 import { SelectField } from "@/components/ui/SelectField";
 import { ApiError } from "@/lib/api";
@@ -25,6 +26,9 @@ import {
 import type { Category, ProductInput, SellerProduct } from "@/types/product";
 import { ImagesField } from "./ImagesField";
 import { ProductFileField } from "./ProductFileField";
+
+/** Cards below each other, with the same gap as beside each other. */
+const columnClass = "space-y-4 sm:space-y-6";
 
 const emptyValues: ProductValues = {
   name: "",
@@ -117,156 +121,159 @@ export function ProductForm({
       method="post"
       noValidate
       onSubmit={handleSubmit(onSubmit)}
-      className="max-w-2xl space-y-6"
+      className={`grid max-w-2xl grid-cols-1 items-start xl:max-w-none xl:grid-cols-[minmax(0,1fr)_22rem] ${cardGapClass}`}
     >
-      <Group title="Basics">
-        <FormField control={control} name="name" label="Product name" />
-        <SelectField
-          control={control}
-          name="category"
-          label="Category"
-          options={categories.map(({ name, slug }) => ({
-            value: slug,
-            label: name,
-          }))}
-        />
-        <FormField
-          control={control}
-          name="shortDescription"
-          label="Short description"
-          placeholder="One sentence, shown at the top of the page"
-        />
-        <FormField
-          control={control}
-          name="description"
-          label="Full description"
-          placeholder="What’s included, and what do buyers need to use it?"
-          isMultiline
-        />
-        <FormField
-          control={control}
-          name="tags"
-          label="Tags"
-          isOptional
-          placeholder="dashboard, dark mode"
-        >
-          <Hint>Separate them with commas. Up to 10.</Hint>
-        </FormField>
-        <FormField
-          control={control}
-          name="software"
-          label="Works with"
-          isOptional
-          placeholder="Figma, Sketch"
-        >
-          <Hint>Software that opens your files, separated with commas.</Hint>
-        </FormField>
-      </Group>
-
-      <Group title="Images">
-        <Controller
-          control={control}
-          name="thumbnail"
-          render={({ field, fieldState }) => (
-            <ImagesField
-              label="Thumbnail"
-              hint="JPG, PNG or WebP, up to 4 MB. Shown at a 4:3 shape."
-              images={field.value ? [field.value] : []}
-              max={1}
-              error={fieldState.error?.message}
-              buttonRef={field.ref}
-              onChange={(update) => field.onChange(update([])[0] ?? "")}
-              onUploading={trackUpload}
-            />
-          )}
-        />
-        <Controller
-          control={control}
-          name="previewImages"
-          render={({ field, fieldState }) => (
-            <ImagesField
-              label="Preview images"
-              hint="1 to 6 images that show what’s inside."
-              images={field.value}
-              max={6}
-              error={fieldState.error?.message}
-              buttonRef={field.ref}
-              onChange={(update) =>
-                setValue("previewImages", update(getValues("previewImages")), {
-                  shouldDirty: true,
-                  shouldValidate: formState.isSubmitted,
-                })
-              }
-              onUploading={trackUpload}
-            />
-          )}
-        />
-      </Group>
-
-      <Group title="File">
-        <Controller
-          control={control}
-          name="uploadId"
-          render={({ field, fieldState }) => (
-            <ProductFileField
-              current={product}
-              error={fieldState.error?.message}
-              buttonRef={field.ref}
-              onChange={field.onChange}
-              onUploading={trackUpload}
-            />
-          )}
-        />
-      </Group>
-
-      <Group title="Price">
-        <div className="grid gap-5 sm:grid-cols-2">
-          <FormField
+      <div className={columnClass}>
+        <Group title="Basics">
+          <FormField control={control} name="name" label="Product name" />
+          <SelectField
             control={control}
-            name="regularPrice"
-            label="Regular price in USD"
-            inputMode="decimal"
-            placeholder="24"
+            name="category"
+            label="Category"
+            options={categories.map(({ name, slug }) => ({
+              value: slug,
+              label: name,
+            }))}
           />
           <FormField
             control={control}
-            name="discountPrice"
-            label="Discount price"
+            name="shortDescription"
+            label="Short description"
+            placeholder="One sentence, shown at the top of the page"
+          />
+          <FormField
+            control={control}
+            name="description"
+            label="Full description"
+            placeholder="What’s included, and what do buyers need to use it?"
+            isMultiline
+          />
+          <FormField
+            control={control}
+            name="tags"
+            label="Tags"
             isOptional
-            inputMode="decimal"
-            placeholder="18"
-          />
-        </div>
-        <Earnings control={control} />
-      </Group>
+            placeholder="dashboard, dark mode"
+          >
+            <Hint>Separate them with commas. Up to 10.</Hint>
+          </FormField>
+          <FormField
+            control={control}
+            name="software"
+            label="Works with"
+            isOptional
+            placeholder="Figma, Sketch"
+          >
+            <Hint>Software that opens your files, separated with commas.</Hint>
+          </FormField>
+        </Group>
 
-      <div role="status">
-        {leavesShop && (
-          <p className="rounded-xl border border-warning/50 bg-warning/10 px-4 py-3 text-sm text-pretty">
-            <span className="font-semibold">
-              Saving takes this product off sale.
-            </span>{" "}
-            These changes need a review. It returns to the shop once an admin
-            approves them.
-          </p>
-        )}
+        <Group title="Images">
+          <Controller
+            control={control}
+            name="thumbnail"
+            render={({ field, fieldState }) => (
+              <ImagesField
+                label="Thumbnail"
+                hint="JPG, PNG or WebP, up to 4 MB. Shown at a 4:3 shape."
+                images={field.value ? [field.value] : []}
+                max={1}
+                error={fieldState.error?.message}
+                buttonRef={field.ref}
+                onChange={(update) => field.onChange(update([])[0] ?? "")}
+                onUploading={trackUpload}
+              />
+            )}
+          />
+          <Controller
+            control={control}
+            name="previewImages"
+            render={({ field, fieldState }) => (
+              <ImagesField
+                label="Preview images"
+                hint="1 to 6 images that show what’s inside."
+                images={field.value}
+                max={6}
+                error={fieldState.error?.message}
+                buttonRef={field.ref}
+                onChange={(update) =>
+                  setValue("previewImages", update(getValues("previewImages")), {
+                    shouldDirty: true,
+                    shouldValidate: formState.isSubmitted,
+                  })
+                }
+                onUploading={trackUpload}
+              />
+            )}
+          />
+        </Group>
       </div>
-      <FormMessage message={message} />
-      <Button
-        type="submit"
-        size="lg"
-        isDisabled={uploads > 0}
-        isPending={formState.isSubmitting}
-        className="h-12 md:h-12"
-      >
-        {uploads > 0
-          ? "Waiting for uploads…"
-          : formState.isSubmitting
-            ? "Saving…"
-            : needsReview
-              ? "Send for review"
-              : "Save changes"}
-      </Button>
+
+      {/* Stays in view on wide screens, so the price and button are always near. */}
+      <div className={`xl:sticky xl:top-10 ${columnClass}`}>
+        <Group title="File">
+          <Controller
+            control={control}
+            name="uploadId"
+            render={({ field, fieldState }) => (
+              <ProductFileField
+                current={product}
+                error={fieldState.error?.message}
+                buttonRef={field.ref}
+                onChange={field.onChange}
+                onUploading={trackUpload}
+              />
+            )}
+          />
+        </Group>
+
+        <Group title="Price">
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-1">
+            <FormField
+              control={control}
+              name="regularPrice"
+              label="Regular price in USD"
+              inputMode="decimal"
+              placeholder="24"
+            />
+            <FormField
+              control={control}
+              name="discountPrice"
+              label="Discount price"
+              isOptional
+              inputMode="decimal"
+              placeholder="18"
+            />
+          </div>
+          <Earnings control={control} />
+        </Group>
+
+        <div role="status">
+          {leavesShop && (
+            <p className="rounded-xl border border-warning/50 bg-warning/10 px-4 py-3 text-sm text-pretty">
+              <span className="font-semibold">
+                Saving takes this product off sale.
+              </span>{" "}
+              These changes need a review. It returns to the shop once an admin
+              approves them.
+            </p>
+          )}
+        </div>
+        <FormMessage message={message} />
+        <Button
+          type="submit"
+          isDisabled={uploads > 0}
+          isPending={formState.isSubmitting}
+        >
+          {uploads > 0
+            ? "Waiting for uploads…"
+            : formState.isSubmitting
+              ? "Saving…"
+              : needsReview
+                ? "Send for review"
+                : "Save changes"}
+        </Button>
+      </div>
     </form>
   );
 }
@@ -275,9 +282,9 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section
       aria-label={title}
-      className="space-y-5 rounded-xl border border-border bg-surface p-5 sm:p-8"
+      className={`space-y-5 ${cardClass}`}
     >
-      <h2 className="text-xl font-bold">{title}</h2>
+      <h2 className="font-semibold">{title}</h2>
       {children}
     </section>
   );

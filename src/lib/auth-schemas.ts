@@ -4,15 +4,15 @@ import { z } from "zod";
 
 export const passwordRules = [
   {
-    label: "6 or more characters",
+    label: "6+ characters",
     test: (password: string) => password.length >= 6,
   },
   {
-    label: "One uppercase letter",
+    label: "1 uppercase",
     test: (password: string) => /[A-Z]/.test(password),
   },
   {
-    label: "One lowercase letter",
+    label: "1 lowercase",
     test: (password: string) => /[a-z]/.test(password),
   },
 ];
@@ -35,6 +35,7 @@ export const registerSchema = z.object({
     .min(1, "Enter your name.")
     .max(60, "Use 60 characters or fewer."),
   email,
+  // Not in the form, but someone can still send one straight to the sign-up route.
   image: z
     .union([
       z.literal(""),

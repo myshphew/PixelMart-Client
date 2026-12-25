@@ -32,7 +32,7 @@ export function LegalPage({
   sections,
 }: LegalPageProps) {
   return (
-    <Container className="py-12 sm:py-16">
+    <Container className="py-10 sm:py-14">
       <SectionHeading
         as="h1"
         id="legal-heading"
@@ -44,7 +44,7 @@ export function LegalPage({
         <time dateTime={updatedAt}>{formatDate(updatedAt)}</time>
       </p>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[16rem_1fr] lg:gap-16">
+      <div className="mt-8 grid gap-10 sm:mt-10 lg:grid-cols-[16rem_1fr] lg:gap-16">
         <nav aria-label="On this page" className="h-fit lg:sticky lg:top-28">
           <ul className="space-y-2.5 rounded-xl border border-border bg-surface p-5">
             {sections.map(({ id, title }) => (
@@ -69,7 +69,7 @@ export function LegalPage({
             >
               <h2
                 id={`${id}-heading`}
-                className="mb-3 text-2xl font-bold tracking-[-0.02em]"
+                className="mb-3 text-2xl font-bold tracking-heading"
               >
                 {title}
               </h2>

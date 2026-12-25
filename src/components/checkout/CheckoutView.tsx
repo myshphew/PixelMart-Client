@@ -4,6 +4,7 @@ import { Button, Skeleton } from "@heroui/react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { FormMessage } from "@/components/auth/FormMessage";
+import { cardCornerClass } from "@/components/dashboard/styles";
 import { OrderItemRow } from "@/components/orders/OrderItemRow";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -65,7 +66,7 @@ export function CheckoutView({ productId }: { productId?: string }) {
     );
   }
 
-  if (!data) return <Skeleton className="h-80 rounded-xl" />;
+  if (!data) return <Skeleton className={`h-80 ${cardCornerClass}`} />;
 
   if (data.items.length === 0) {
     return (

@@ -8,7 +8,7 @@ type FilterSelectProps<T extends string> = {
   value: T | undefined;
   onChange: (value: T | undefined) => void;
   options: { value: T; label: string }[];
-  /** Its width. */
+  /** Its width from tablets up. On phones, filters share a row. */
   className?: string;
 };
 
@@ -19,20 +19,21 @@ export function FilterSelect<T extends string>({
   value,
   onChange,
   options,
-  className = "w-40",
+  className = "sm:w-40",
 }: FilterSelectProps<T>) {
   return (
     <Select
       value={value ?? ALL}
       onChange={(key) => onChange(key === ALL ? undefined : (key as T))}
-      className={className}
+      className={`min-w-0 flex-1 sm:flex-none ${className}`}
     >
       <Label className="text-sm font-semibold">{label}</Label>
       <Select.Trigger className="min-h-11 items-center rounded-xl">
-        <Select.Value />
+        <Select.Value className="truncate" />
         <Select.Indicator />
       </Select.Trigger>
-      <Select.Popover>
+      {/* Long names wrap instead of reaching the edge of a small phone. */}
+      <Select.Popover className="max-w-[calc(100vw-1.5rem)]">
         <ListBox>
           {[{ value: ALL, label: "All" }, ...options].map((option) => (
             <ListBox.Item

@@ -54,7 +54,8 @@ export function CompareTable({ products }: { products: ProductDetails[] }) {
       role="region"
       aria-label="Compared products"
       tabIndex={0}
-      className="overflow-x-auto rounded-xl border border-border bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      // Relative, so hidden labels in the last columns scroll with the table.
+      className="relative overflow-x-auto nest-4/lg border border-border bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
     >
       <table className="w-full table-fixed border-collapse">
         <thead>
@@ -77,7 +78,7 @@ export function CompareTable({ products }: { products: ProductDetails[] }) {
                 </div>
                 <Link
                   href={`/products/${id}`}
-                  className={`mt-3 inline-block text-lg leading-snug font-semibold tracking-[-0.01em] decoration-transparent wrap-anywhere ${linkClass}`}
+                  className={`mt-3 inline-block text-lg leading-snug font-semibold tracking-heading decoration-transparent wrap-anywhere ${linkClass}`}
                 >
                   {name}
                 </Link>

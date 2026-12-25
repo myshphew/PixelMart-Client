@@ -7,10 +7,7 @@ export const metadata: Metadata = {
   description: "What PixelMart knows about you, why, and what you can do.",
 };
 
-/*
- * TODO before launch: name the payment, AI, image and file storage providers
- * once they are connected, and have someone qualified check this text.
- */
+/* TODO before launch: have someone qualified check this text. */
 const sections: LegalSection[] = [
   {
     id: "what-we-collect",
@@ -62,10 +59,9 @@ const sections: LegalSection[] = [
     title: "Payments",
     content: (
       <p>
-        You pay on our payment provider’s page, not on ours. We never see or
-        store your card details. The provider tells us whether the payment
-        worked, the amount and a transaction number, which we keep with your
-        order.
+        You pay on Stripe’s page, not on ours. We never see or store your card
+        details. Stripe tells us whether the payment worked, the amount and a
+        transaction number, which we keep with your order.
       </p>
     ),
   },
@@ -74,7 +70,7 @@ const sections: LegalSection[] = [
     title: "The AI finder",
     content: (
       <p>
-        What you type into the AI finder is sent to an AI provider to find
+        What you type into the AI finder is sent to Google Gemini to find
         matching products. We don’t send your name or email with it, so please
         don’t include personal details in your description.
       </p>
@@ -113,9 +109,10 @@ const sections: LegalSection[] = [
             orders, so they can run the marketplace.
           </li>
           <li>
-            <strong>Companies that work for us</strong> handle hosting, our
-            database, payments, file storage and AI. They get only what their
-            job needs.
+            <strong>Companies that work for us:</strong> Vercel (hosting),
+            MongoDB (our database), Stripe (payments), Supabase (images and
+            files) and Google (the AI finder and Google login). They get only
+            what their job needs.
           </li>
         </ul>
         <p>
@@ -174,7 +171,7 @@ export default function PrivacyPolicyPage() {
     <LegalPage
       title="Privacy Policy"
       description="What we know about you, why, and what you can do about it."
-      updatedAt="2026-12-23"
+      updatedAt="2026-12-25"
       sections={sections}
     />
   );

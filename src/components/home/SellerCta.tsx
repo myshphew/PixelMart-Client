@@ -6,14 +6,14 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function SellerCta() {
   return (
-    <section aria-labelledby="seller-cta-heading" className="pb-16 sm:pb-24">
+    <section aria-labelledby="seller-cta-heading" className="pb-20 sm:pb-28 lg:pb-36">
       <Container>
         <Reveal>
-          <div className="grid overflow-hidden rounded-xl bg-accent text-white md:grid-cols-[1.3fr_1fr]">
+          <div className="grid nest-7 overflow-hidden bg-accent text-white sm:nest-10 md:grid-cols-[1.3fr_1fr]">
             <div className="p-7 sm:p-10 lg:p-16">
               <h2
                 id="seller-cta-heading"
-                className="max-w-lg text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-balance lg:text-5xl"
+                className="max-w-lg text-4xl leading-[1.08] font-extrabold tracking-display text-balance lg:text-5xl"
               >
                 Your work deserves to be discovered.
               </h2>
@@ -30,7 +30,8 @@ export function SellerCta() {
                 <ArrowRight aria-hidden />
               </ButtonLink>
             </div>
-            <ModulePattern className="h-44 w-full md:h-full md:min-h-80" />
+            {/* On phones, only the lower two rows show. */}
+            <ModulePattern className="aspect-480/245 w-full md:aspect-auto md:h-full md:min-h-80" />
           </div>
         </Reveal>
       </Container>
