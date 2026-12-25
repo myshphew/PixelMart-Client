@@ -68,7 +68,7 @@ async function Explorer({
 
   return (
     <>
-      <SearchBar defaultValue={search} keep={keep} className="mt-8" />
+      <SearchBar defaultValue={search} keep={keep} className="mt-8 sm:mt-10" />
       <div className="mt-8 lg:grid lg:grid-cols-[14.5rem_1fr] lg:gap-10">
         <aside aria-label="Filters" className="hidden lg:block">
           {filters}
@@ -159,7 +159,7 @@ async function Results({ query, results }: ResultsProps) {
 
 function ExplorerSkeleton() {
   return (
-    <div className="mt-8 lg:pl-[17rem]">
+    <div className="mt-8 sm:mt-10 lg:pl-[17rem]">
       <ProductGridSkeleton count={12} layout="sidebar" />
     </div>
   );

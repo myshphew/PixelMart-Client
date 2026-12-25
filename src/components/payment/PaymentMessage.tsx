@@ -23,7 +23,7 @@ export function PaymentMessage({
         <span className="grid size-14 place-items-center rounded-xl bg-default">
           <Icon aria-hidden className="size-7" />
         </span>
-        <h1 className="mt-6 text-4xl font-bold tracking-[-0.03em] text-balance">
+        <h1 className="mt-6 text-3xl font-bold tracking-title text-balance sm:text-4xl">
           {title}
         </h1>
         <p className="mt-3 text-lg text-pretty text-muted">{description}</p>

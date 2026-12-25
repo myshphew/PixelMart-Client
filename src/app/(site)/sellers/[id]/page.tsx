@@ -49,7 +49,7 @@ export default function SellerPage(props: Props) {
         fallback={
           <div className={layoutClass}>
             <SellerPanelSkeleton />
-            <div className="lg:pt-17">
+            <div className="lg:pt-20">
               <ProductGridSkeleton count={4} layout="half" />
             </div>
           </div>
@@ -82,7 +82,7 @@ async function Seller({ params, searchParams }: Props) {
           className="scroll-mt-28"
         >
           <SectionHeading id="products-heading" title="Products" />
-          <div className="mt-8">
+          <div className="mt-8 sm:mt-10">
             <Suspense fallback={<ProductGridSkeleton count={4} layout="half" />}>
               <Products seller={seller} searchParams={searchParams} />
             </Suspense>

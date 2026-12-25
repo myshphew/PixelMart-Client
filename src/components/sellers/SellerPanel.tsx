@@ -37,7 +37,7 @@ export function SellerPanel({ seller, catalogue }: SellerPanelProps) {
         />
       </div>
 
-      <h1 className="mt-6 text-3xl leading-tight font-extrabold tracking-[-0.03em] text-balance wrap-anywhere">
+      <h1 className="mt-6 text-3xl leading-tight font-bold tracking-title text-balance wrap-anywhere">
         {seller.name}
       </h1>
       {seller.bio && (
