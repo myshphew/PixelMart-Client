@@ -25,6 +25,8 @@ export type BuyerStatsData = {
   spent: number;
   /** Different products they can download. */
   products: number;
+  /** The ones they haven't downloaded yet. */
+  toDownload: number;
   reviews: number;
   /** In every status, newest first. */
   recentOrders: OrderRow[];

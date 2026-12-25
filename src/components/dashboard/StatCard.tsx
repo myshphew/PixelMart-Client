@@ -50,6 +50,46 @@ export function StatCard({ label, value, href, note, isLead }: StatCardProps) {
   );
 }
 
+/** The four figures a page opens with, in one card. */
+export function StatPanel({ stats }: { stats: Stat[] }) {
+  const itemClass = "flex h-full flex-col p-5 sm:p-6";
+
+  return (
+    <div className={`overflow-hidden ${cardEdgeClass}`}>
+      {/* The gaps show the colour behind them as lines. */}
+      <ul className="grid grid-cols-2 gap-px bg-border xl:grid-cols-4">
+        {stats.map(({ label, value, href }) => {
+          const content = (
+            <>
+              <span className="font-semibold text-balance">{label}</span>
+              <span className="@container mt-auto block pt-2">
+                {/* Shrinks in narrow cards, so an amount stays on one line. */}
+                <span className="block text-[clamp(1rem,17cqw,2.25rem)] leading-[1.2] font-bold tracking-display wrap-anywhere">
+                  {formatValue(value)}
+                </span>
+              </span>
+            </>
+          );
+          return (
+            <li key={label} className="bg-surface">
+              {href ? (
+                <Link
+                  href={href}
+                  className={`${itemClass} transition-colors hover:bg-surface-secondary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus`}
+                >
+                  {content}
+                </Link>
+              ) : (
+                <div className={itemClass}>{content}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
 type StatListProps = {
   stats: Stat[];
   /** Side by side from tablets up. Otherwise one per line. */
