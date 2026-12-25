@@ -2,7 +2,7 @@
 
 import { Button, Drawer, useOverlayState } from "@heroui/react";
 import { Menu } from "lucide-react";
-import type { Role } from "@/lib/roles";
+import { roleLabels, type Role } from "@/lib/roles";
 import { DashboardFooter } from "./DashboardFooter";
 import { DashboardNav } from "./DashboardNav";
 
@@ -25,7 +25,9 @@ export function DashboardMenu({ role }: { role: Role }) {
           <Drawer.Dialog>
             <Drawer.CloseTrigger aria-label="Close menu" />
             <Drawer.Header>
-              <Drawer.Heading className="px-3">Dashboard</Drawer.Heading>
+              <Drawer.Heading className="px-3">
+                {roleLabels[role]} dashboard
+              </Drawer.Heading>
             </Drawer.Header>
             <Drawer.Body className="py-4">
               <DashboardNav role={role} onNavigate={menu.close} />
