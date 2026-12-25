@@ -1,6 +1,8 @@
 "use client";
 
 import { Button, Skeleton } from "@heroui/react";
+import { use } from "react";
+import { browser } from "react-dom";
 import { cardCornerClass } from "@/components/dashboard/styles";
 import { OrderItemRow } from "@/components/orders/OrderItemRow";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -8,7 +10,12 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { useCart, useCartChange } from "@/hooks/useCart";
 import { SummaryLayout } from "./SummaryLayout";
 
+/** Use inside Suspense. */
 export function CartView() {
+  // The navbar may load the cart before this first renders, so what the server
+  // sent would no longer match.
+  use(browser("The navbar loads the cart too."));
+
   const { data: cart, error, refetch } = useCart();
   const change = useCartChange();
 
