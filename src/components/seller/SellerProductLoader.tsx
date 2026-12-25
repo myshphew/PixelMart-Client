@@ -22,9 +22,6 @@ export function SellerProductLoader({
   const { data, error, refetch } = useQuery({
     queryKey: ["seller", "product", productId],
     queryFn: () => api<SellerProduct>(`/products/mine/${productId}`),
-    // A wrong ID won't start working.
-    retry: (count, error) =>
-      count < 2 && !(error instanceof ApiError && error.status < 500),
   });
 
   if (data) return children(data);

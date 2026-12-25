@@ -24,9 +24,6 @@ export function OrderView({
   const { data, error, refetch } = useQuery({
     queryKey: ["buyer", "order", orderId],
     queryFn: () => api<OrderDetails>(`/orders/me/${orderId}`),
-    // A wrong ID won't start working.
-    retry: (count, error) =>
-      count < 2 && !(error instanceof ApiError && error.status < 500),
   });
 
   const back = (
