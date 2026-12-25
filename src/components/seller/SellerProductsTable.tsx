@@ -18,6 +18,7 @@ export function SellerProductsTable() {
   const { query, filters, setFilter, setPage } = usePagedList<SellerProductRow>(
     "seller",
     "/products/mine",
+    { search: undefined, status: undefined },
   );
   const isFiltered = Boolean(filters.search || filters.status);
 
@@ -25,6 +26,7 @@ export function SellerProductsTable() {
     <>
       <div className="mb-6 flex flex-wrap items-end gap-4">
         <SearchBox
+          value={filters.search}
           placeholder="Name, then Enter"
           onSearch={(value) => setFilter("search", value)}
         />

@@ -34,6 +34,7 @@ export function AdminOverview() {
   if (!data) return <Skeleton className="h-96 rounded-xl" />;
 
   const users = "/dashboard/admin/users";
+  // Opens on the ones to review.
   const products = "/dashboard/admin/products";
   const registrations = data.registrations.map(({ month, count }) => ({
     label: formatMonth(month),
@@ -86,10 +87,10 @@ export function AdminOverview() {
       <StatList
         isRow
         stats={[
-          { label: "All products", value: data.products, href: products },
+          { label: "All products", value: data.products, href: `${products}?status=all` },
           { label: "All users", value: data.users, href: users },
-          { label: "Buyers", value: data.buyers, href: users },
-          { label: "Sellers", value: data.sellers, href: users },
+          { label: "Buyers", value: data.buyers, href: `${users}?role=buyer` },
+          { label: "Sellers", value: data.sellers, href: `${users}?role=seller` },
         ]}
       />
 

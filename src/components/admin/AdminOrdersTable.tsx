@@ -16,6 +16,7 @@ export function AdminOrdersTable() {
   const { query, filters, setFilter, setPage } = usePagedList<AdminOrderRow>(
     "admin",
     "/orders",
+    { search: undefined, status: undefined },
   );
   const [selectedId, setSelectedId] = useState<string>();
 
@@ -23,6 +24,7 @@ export function AdminOrdersTable() {
     <>
       <div className="mb-6 flex flex-wrap items-end gap-4">
         <SearchBox
+          value={filters.search}
           placeholder="Order ID or email, then Enter"
           onSearch={(value) => setFilter("search", value)}
         />

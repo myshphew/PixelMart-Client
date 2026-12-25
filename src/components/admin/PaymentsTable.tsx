@@ -19,6 +19,7 @@ export function PaymentsTable() {
   const { query, filters, setFilter, setPage } = usePagedList<PaymentRow>(
     "admin",
     "/payments",
+    { search: undefined, status: undefined },
   );
   const [selectedId, setSelectedId] = useState<string>();
 
@@ -26,6 +27,7 @@ export function PaymentsTable() {
     <>
       <div className="mb-6 flex flex-wrap items-end gap-4">
         <SearchBox
+          value={filters.search}
           placeholder="Transaction ID, then Enter"
           onSearch={(value) => setFilter("search", value)}
         />

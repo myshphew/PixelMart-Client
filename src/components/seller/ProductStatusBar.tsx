@@ -21,18 +21,21 @@ export function ProductStatusBar({
   // Each status has an icon, as red and green look alike to some people.
   const parts = [
     {
+      status: "pending",
       label: "Pending",
       count: pendingProducts,
       Icon: Clock,
       color: "bg-warning text-warning-foreground",
     },
     {
+      status: "approved",
       label: "Approved",
       count: approvedProducts,
       Icon: Check,
       color: "bg-success text-success-foreground",
     },
     {
+      status: "rejected",
       label: "Rejected",
       count: rejectedProducts,
       Icon: X,
@@ -41,6 +44,7 @@ export function ProductStatusBar({
     ...(archived > 0
       ? [
           {
+            status: "archived",
             label: "Archived",
             count: archived,
             Icon: Archive,
@@ -85,20 +89,38 @@ export function ProductStatusBar({
         )}
       </div>
       <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-2">
-        {parts.map(({ label, count, Icon, color }) => (
-          <li key={label} className="flex items-center gap-2">
-            <span
-              aria-hidden
-              className={`grid size-5 shrink-0 place-items-center rounded-[4px] ${color}`}
-            >
-              <Icon className="size-3.5" strokeWidth={2.5} />
-            </span>
-            <span className="text-sm text-muted">{label}</span>
-            <span className="font-semibold tabular-nums">
-              {count.toLocaleString("en-US")}
-            </span>
-          </li>
-        ))}
+        {parts.map(({ status, label, count, Icon, color }) => {
+          const itemClass = "-my-1 flex items-center gap-2 py-1";
+          const content = (
+            <>
+              <span
+                aria-hidden
+                className={`grid size-5 shrink-0 place-items-center rounded-[4px] ${color}`}
+              >
+                <Icon className="size-3.5" strokeWidth={2.5} />
+              </span>
+              <span className="text-sm text-muted">{label}</span>
+              <span className="font-semibold tabular-nums">
+                {count.toLocaleString("en-US")}
+              </span>
+            </>
+          );
+          return (
+            <li key={status}>
+              {count > 0 ? (
+                <Link
+                  href={`${href}?status=${status}`}
+                  className={`${itemClass} rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus`}
+                >
+                  {content}
+                  <span className="sr-only"> products</span>
+                </Link>
+              ) : (
+                <div className={itemClass}>{content}</div>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

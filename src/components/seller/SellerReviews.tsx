@@ -19,6 +19,7 @@ export function SellerReviews() {
   const { query, filters, setFilter, setPage } = usePagedList<SellerReview>(
     "seller",
     "/reviews/seller",
+    { productId: undefined, rating: undefined },
   );
   const { data: products = [] } = useQuery({
     queryKey: ["seller", "reviewed-products"],

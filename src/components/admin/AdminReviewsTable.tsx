@@ -16,6 +16,7 @@ export function AdminReviewsTable() {
   const { query, filters, setFilter, setPage } = usePagedList<AdminReviewRow>(
     "admin",
     "/reviews",
+    { status: undefined, rating: undefined },
   );
   const [selected, setSelected] = useState<AdminReviewRow>();
 

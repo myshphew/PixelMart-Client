@@ -13,13 +13,18 @@ import type { UserRow } from "@/types/account";
 import { ManageUserDialog } from "./ManageUserDialog";
 
 export function UsersTable() {
-  const { query, filters, setFilter, setPage } = usePagedList<UserRow>("admin", "/users");
+  const { query, filters, setFilter, setPage } = usePagedList<UserRow>(
+    "admin",
+    "/users",
+    { search: undefined, role: undefined, status: undefined },
+  );
   const [selected, setSelected] = useState<UserRow>();
 
   return (
     <>
       <div className="mb-6 flex flex-wrap items-end gap-4">
         <SearchBox
+          value={filters.search}
           placeholder="Name or email, then Enter"
           onSearch={(value) => setFilter("search", value)}
         />

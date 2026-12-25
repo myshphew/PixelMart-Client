@@ -13,8 +13,10 @@ import type { AdminProductRow } from "@/types/product";
 import { ReviewProductDialog } from "./ReviewProductDialog";
 
 export function ProductsTable() {
-  const { query, filters, setFilter, setPage } = usePagedList<AdminProductRow>("admin", "/products/admin",
-    { status: "pending" },
+  const { query, filters, setFilter, setPage } = usePagedList<AdminProductRow>(
+    "admin",
+    "/products/admin",
+    { search: undefined, status: "pending" },
   );
   const [selected, setSelected] = useState<AdminProductRow>();
 
@@ -22,6 +24,7 @@ export function ProductsTable() {
     <>
       <div className="mb-6 flex flex-wrap items-end gap-4">
         <SearchBox
+          value={filters.search}
           placeholder="Name or seller, then Enter"
           onSearch={(value) => setFilter("search", value)}
         />
