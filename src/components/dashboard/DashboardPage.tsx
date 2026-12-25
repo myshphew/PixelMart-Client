@@ -2,6 +2,7 @@ import { Skeleton } from "@heroui/react";
 import { Suspense, type ReactNode } from "react";
 import { requireRole } from "@/lib/require-role";
 import type { Role } from "@/lib/roles";
+import { cardCornerClass } from "./styles";
 
 type DashboardPageProps = {
   role: Role;
@@ -24,7 +25,7 @@ export function DashboardPage({
       </h1>
       {description && <p className="mt-2 text-pretty text-muted">{description}</p>}
       <div className="mt-8">
-        <Suspense fallback={<Skeleton className="h-80 rounded-xl" />}>
+        <Suspense fallback={<Skeleton className={`h-80 ${cardCornerClass}`} />}>
           <RoleGate role={role}>{children}</RoleGate>
         </Suspense>
       </div>

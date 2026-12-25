@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { cardClass } from "./styles";
+import { cardClass, cardEdgeClass } from "./styles";
 
 type Stat = {
   label: string;
@@ -62,7 +62,7 @@ export function StatList({ stats, isRow = false }: StatListProps) {
 
   return (
     <ul
-      className={`grid h-full auto-rows-fr divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface ${isRow ? "sm:auto-cols-fr sm:grid-flow-col sm:divide-x sm:divide-y-0" : ""}`}
+      className={`grid h-full auto-rows-fr divide-y divide-border overflow-hidden ${cardEdgeClass} ${isRow ? "sm:auto-cols-fr sm:grid-flow-col sm:divide-x sm:divide-y-0" : ""}`}
     >
       {stats.map(({ label, value, href }) => {
         const content = (

@@ -30,7 +30,7 @@ export default function ComparePage({ searchParams }: PageProps<"/compare">) {
         }
       />
       <div className="mt-8 space-y-12 sm:mt-10">
-        <Suspense fallback={<Skeleton className="h-96 rounded-xl" />}>
+        <Suspense fallback={<Skeleton className="h-96 nest-4/lg" />}>
           <Comparison searchParams={searchParams} />
         </Suspense>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { Button, Skeleton } from "@heroui/react";
+import { cardCornerClass } from "@/components/dashboard/styles";
 import { OrderItemRow } from "@/components/orders/OrderItemRow";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -12,7 +13,7 @@ export function CartView() {
   const change = useCartChange();
 
   if (!cart) {
-    if (!error) return <Skeleton className="h-80 rounded-xl" />;
+    if (!error) return <Skeleton className={`h-80 ${cardCornerClass}`} />;
     return (
       <EmptyState
         title="We couldn’t load your cart"

@@ -83,6 +83,16 @@ body {
   font-family: var(--font-sans);
 }
 
+/*
+ * Nested corners stay parallel when the outer corner is the inner corner plus
+ * the padding between them. nest-6 goes with p-6. What is inside has rounded-xl
+ * corners, or name them: nest-2/lg. Large panels stop at 48px.
+ */
+@utility nest-* {
+  border-radius: min(calc(var(--radius-xl) + var(--spacing) * --value(number)), 3rem);
+  border-radius: min(calc(--modifier(--radius-*) + var(--spacing) * --value(number)), 3rem);
+}
+
 /* Modular corners instead of HeroUI's default pills. */
 @layer components {
   .button {

@@ -54,7 +54,7 @@ export function CompareTable({ products }: { products: ProductDetails[] }) {
       role="region"
       aria-label="Compared products"
       tabIndex={0}
-      className="overflow-x-auto rounded-xl border border-border bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      className="overflow-x-auto nest-4/lg border border-border bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
     >
       <table className="w-full table-fixed border-collapse">
         <thead>

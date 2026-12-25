@@ -101,7 +101,7 @@ export function NavSearch() {
       <nav
         aria-label="Browse by category"
         inert={!isOpen}
-        className="absolute top-full right-0 mt-2 w-full max-w-2xl -translate-y-2 rounded-2xl bg-overlay p-4 opacity-0 shadow-overlay transition-[opacity,translate] duration-200 sm:min-w-76 group-data-[search=open]/search:translate-y-0 group-data-[search=open]/search:opacity-100 group-data-[search=open]/search:delay-300 motion-reduce:transition-none"
+        className="absolute top-full right-0 mt-2 w-full max-w-2xl -translate-y-2 nest-4/lg bg-overlay p-4 opacity-0 shadow-overlay transition-[opacity,translate] duration-200 sm:min-w-76 group-data-[search=open]/search:translate-y-0 group-data-[search=open]/search:opacity-100 group-data-[search=open]/search:delay-300 motion-reduce:transition-none"
       >
         <p aria-hidden className="text-sm font-semibold text-muted">
           Browse by category

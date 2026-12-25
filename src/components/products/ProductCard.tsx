@@ -4,8 +4,8 @@ import type { ProductSummary } from "@/types/product";
 import { ProductPrice } from "./ProductPrice";
 import { ProductRating } from "./ProductRating";
 
-const cardImage = "aspect-4/3 rounded-3xl group-hover:rounded-[3rem]";
-const cardBadge = "top-3.5 right-3.5 h-8 px-3 text-sm";
+const cardImage = "aspect-4/3 nest-3/2xl group-hover:rounded-[3rem]";
+const cardBadge = "top-3 right-3 h-8 px-3 text-sm";
 
 const layouts = {
   card: {
@@ -31,7 +31,7 @@ const layouts = {
   row: {
     article: "items-center gap-4 sm:gap-5",
     image:
-      "aspect-4/3 w-32 shrink-0 rounded-2xl group-hover:rounded-[2rem] lg:w-28 xl:w-34 2xl:w-40",
+      "aspect-4/3 w-32 shrink-0 nest-1.5 group-hover:rounded-[2rem] lg:w-28 xl:w-34 2xl:w-40",
     imageSizes: "160px",
     badge: "top-1.5 right-1.5 h-6 px-2 text-xs",
     body: "min-w-0 flex-1 gap-x-5 gap-y-1.5 max-sm:flex-col sm:items-center",

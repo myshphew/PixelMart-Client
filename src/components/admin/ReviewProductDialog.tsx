@@ -80,7 +80,7 @@ export function ReviewProductDialog({
               width={800}
               height={600}
               unoptimized
-              className="aspect-4/3 w-full rounded-lg bg-default object-cover"
+              className="aspect-4/3 w-full rounded-xl bg-default object-cover"
             />
           </li>
         ))}

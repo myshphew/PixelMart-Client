@@ -2,11 +2,11 @@ import { Skeleton } from "@heroui/react";
 import type { ProductCardLayout } from "./ProductCard";
 
 const layouts: Record<ProductCardLayout, Record<string, string>> = {
-  card: { card: "flex-col", image: "rounded-3xl", body: "pt-3.5" },
-  lead: { card: "flex-col", image: "grow rounded-3xl", body: "pt-3.5" },
+  card: { card: "flex-col", image: "nest-3/2xl", body: "pt-3.5" },
+  lead: { card: "flex-col", image: "grow nest-3/2xl", body: "pt-3.5" },
   row: {
     card: "items-center gap-4 sm:gap-5",
-    image: "w-32 shrink-0 rounded-2xl lg:w-28 xl:w-34 2xl:w-40",
+    image: "w-32 shrink-0 nest-1.5 lg:w-28 xl:w-34 2xl:w-40",
     body: "flex-1 max-sm:flex-col sm:items-center",
   },
 };

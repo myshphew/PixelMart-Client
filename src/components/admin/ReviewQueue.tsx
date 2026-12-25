@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cardEdgeClass } from "@/components/dashboard/styles";
 
 type ReviewQueueProps = {
   queues: { label: string; count: number; href: string }[];
@@ -7,7 +8,7 @@ type ReviewQueueProps = {
 /** What is waiting for an admin's decision. */
 export function ReviewQueue({ queues }: ReviewQueueProps) {
   return (
-    <ul className="grid h-full grid-cols-2 divide-x divide-border overflow-hidden rounded-xl border border-border bg-surface">
+    <ul className={`grid h-full grid-cols-2 divide-x divide-border overflow-hidden ${cardEdgeClass}`}>
       {queues.map(({ label, count, href }) => (
         <li key={label}>
           <Link

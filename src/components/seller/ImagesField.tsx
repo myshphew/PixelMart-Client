@@ -85,7 +85,7 @@ export function ImagesField({
         <ul
           ref={list}
           tabIndex={-1}
-          className={`rounded-lg outline-offset-4 focus-visible:outline-2 focus-visible:outline-focus ${columns}`}
+          className={`rounded-xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-focus ${columns}`}
         >
           {images.map((src, index) => (
             <li key={src} className="relative">
@@ -94,7 +94,7 @@ export function ImagesField({
                 alt={`${label}, image ${index + 1}`}
                 width={320}
                 height={240}
-                className="aspect-4/3 w-full rounded-lg bg-default object-cover"
+                className="aspect-4/3 w-full rounded-xl bg-default object-cover"
               />
               <Button
                 isIconOnly
@@ -104,7 +104,7 @@ export function ImagesField({
                 onPress={() =>
                   onChange((current) => current.filter((url) => url !== src))
                 }
-                className="absolute top-2 right-2 bg-surface text-foreground"
+                className="absolute top-1 right-1 rounded-lg bg-surface text-foreground"
               >
                 <X aria-hidden />
               </Button>

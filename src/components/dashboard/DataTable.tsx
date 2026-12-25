@@ -74,7 +74,7 @@ export function DataTable<T extends object>({
       />
     );
   }
-  if (!data) return <Skeleton className="h-80 rounded-xl" />;
+  if (!data) return <Skeleton className="h-80 nest-1/3xl" />;
   if (data.items.length === 0) {
     return <EmptyState title={emptyTitle} action={emptyAction} />;
   }
@@ -110,7 +110,7 @@ function Rows<T extends object>({
   const pinnedClass = hasMore ? `${pinned} ${pinnedShade}` : pinned;
 
   return (
-    <Table className="rounded-xl">
+    <Table className="nest-1/3xl">
       <Table.ScrollContainer ref={scrollRef}>
         <Table.Content aria-label={label} className="min-w-2xl">
           <Table.Header>
@@ -120,7 +120,7 @@ function Rows<T extends object>({
                 isRowHeader={index === 0}
                 className={
                   column.label === ACTIONS
-                    ? `${pinnedClass} bg-surface-secondary`
+                    ? `${pinnedClass} w-px bg-surface-secondary pe-3`
                     : `whitespace-nowrap ${column.isNumber ? "text-end" : ""}`
                 }
               >
@@ -128,7 +128,9 @@ function Rows<T extends object>({
               </Table.Column>
             ))}
           </Table.Header>
-          <Table.Body>
+          {/* The corner cells read this. Actions stays narrow, with 12px on every
+              side of its buttons, so their 12px corners add up to 24px. */}
+          <Table.Body className="[--radius-2xl:var(--radius-3xl)]">
             {items.map((row) => (
               <Table.Row key={getId(row)} id={getId(row)}>
                 {columns.map((column, index) => (
@@ -136,7 +138,7 @@ function Rows<T extends object>({
                     key={column.label}
                     className={
                       column.label === ACTIONS
-                        ? `${pinnedClass} bg-surface!`
+                        ? `${pinnedClass} bg-surface! pe-3`
                         : column.isNumber
                           ? "text-end"
                           : undefined

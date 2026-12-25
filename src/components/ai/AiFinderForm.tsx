@@ -50,7 +50,7 @@ export function AiFinderForm({
     // The panel is yellow in both themes, so its contents stay light.
     <div
       ref={panelRef}
-      className="light grid gap-6 overflow-hidden rounded-xl bg-sunshine p-6 text-ink [--danger:#8f1d1d]! [--muted:#403b2c]! sm:p-10 md:grid-cols-[1fr_1.15fr] md:gap-10 lg:gap-16 lg:p-16"
+      className="light grid gap-6 overflow-hidden rounded-[3rem] bg-sunshine p-6 text-ink [--danger:#8f1d1d]! [--muted:#403b2c]! sm:p-10 md:grid-cols-[1fr_1.15fr] md:gap-10 lg:gap-16 lg:p-16"
     >
       <div className="flex flex-col">
         {hasCharacter && (

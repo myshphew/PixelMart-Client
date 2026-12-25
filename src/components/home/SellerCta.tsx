@@ -9,7 +9,7 @@ export function SellerCta() {
     <section aria-labelledby="seller-cta-heading" className="pb-20 sm:pb-28 lg:pb-36">
       <Container>
         <Reveal>
-          <div className="grid overflow-hidden rounded-xl bg-accent text-white md:grid-cols-[1.3fr_1fr]">
+          <div className="grid nest-7 overflow-hidden bg-accent text-white sm:nest-10 md:grid-cols-[1.3fr_1fr]">
             <div className="p-7 sm:p-10 lg:p-16">
               <h2
                 id="seller-cta-heading"

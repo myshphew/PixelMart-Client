@@ -62,7 +62,7 @@ export function ProductsTable() {
                   width={56}
                   height={42}
                   unoptimized
-                  className="aspect-4/3 w-14 shrink-0 rounded-md bg-default object-cover"
+                  className="aspect-4/3 w-14 shrink-0 rounded-xl bg-default object-cover"
                 />
                 <span className="line-clamp-2">{name}</span>
               </span>

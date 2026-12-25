@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { FilterSelect } from "@/components/dashboard/FilterSelect";
 import { PageControls } from "@/components/dashboard/PageControls";
+import { cardCornerClass, cardListClass } from "@/components/dashboard/styles";
 import { RatingStars } from "@/components/reviews/RatingStars";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { usePagedList } from "@/hooks/usePagedList";
@@ -61,7 +62,7 @@ function ReviewList({ query, isFiltered, onPageChange }: ReviewListProps) {
   const { data, error, isPlaceholderData, refetch } = query;
 
   if (!data) {
-    if (!error) return <Skeleton className="h-80 rounded-xl" />;
+    if (!error) return <Skeleton className={`h-80 ${cardCornerClass}`} />;
     return (
       <EmptyState
         title="We couldn’t load your reviews"
@@ -87,7 +88,7 @@ function ReviewList({ query, isFiltered, onPageChange }: ReviewListProps) {
 
   return (
     <div className={isPlaceholderData ? "opacity-60" : undefined}>
-      <ul className="divide-y divide-border rounded-xl border border-border bg-surface px-5 sm:px-6">
+      <ul className={`divide-y divide-border ${cardListClass}`}>
         {data.items.map(
           ({ id, product, rating, comment, reviewerName, createdAt }) => (
             <li key={id} className="py-5">

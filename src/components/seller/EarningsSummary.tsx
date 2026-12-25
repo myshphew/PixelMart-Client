@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ChartCard } from "@/components/dashboard/ChartCard";
 import { TrendChart } from "@/components/dashboard/charts";
 import { StatCard } from "@/components/dashboard/StatCard";
-import { cardGapClass } from "@/components/dashboard/styles";
+import { cardCornerClass, cardGapClass } from "@/components/dashboard/styles";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api } from "@/lib/api";
 import { formatMonth, formatPrice } from "@/lib/format";
@@ -18,7 +18,7 @@ export function EarningsSummary() {
   });
 
   if (!data) {
-    if (!error) return <Skeleton className="h-96 rounded-xl" />;
+    if (!error) return <Skeleton className={`h-96 ${cardCornerClass}`} />;
     return (
       <EmptyState
         title="We couldn’t load your earnings"
