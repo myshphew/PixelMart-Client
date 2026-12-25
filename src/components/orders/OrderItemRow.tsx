@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ProductPrice } from "@/components/products/ProductPrice";
+import { RowPicture } from "@/components/products/RowPicture";
 
 type OrderItemRowProps = {
   item: {
@@ -28,30 +28,27 @@ export function OrderItemRow({
 }: OrderItemRowProps) {
   return (
     <li className="flex flex-wrap items-center gap-4 py-5">
-      <Image
-        src={item.thumbnail}
-        alt=""
-        width={96}
-        height={72}
-        className="aspect-4/3 w-20 shrink-0 rounded-lg bg-default object-cover sm:w-24"
-      />
-      <div className="min-w-40 flex-1">
-        <p className="leading-snug font-semibold wrap-anywhere">
-          {href ? (
-            <Link
-              href={href}
-              className="rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus"
-            >
-              {item.name}
-            </Link>
-          ) : (
-            item.name
-          )}
-        </p>
-        <p className="mt-1 text-sm text-muted">by {item.sellerName}</p>
-        {details && <p className="mt-1 text-sm text-muted">{details}</p>}
+      <RowPicture isLarge src={item.thumbnail} />
+      {/* The price goes under the name on phones, and beside it otherwise. */}
+      <div className="flex min-w-32 flex-1 flex-col gap-2 sm:min-w-64 sm:flex-row sm:items-center sm:gap-4">
+        <div className="min-w-0 sm:flex-1">
+          <p className="leading-snug font-semibold text-pretty wrap-anywhere">
+            {href ? (
+              <Link
+                href={href}
+                className="rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus"
+              >
+                {item.name}
+              </Link>
+            ) : (
+              item.name
+            )}
+          </p>
+          <p className="mt-1 text-sm text-muted">by {item.sellerName}</p>
+          {details && <p className="mt-1 text-sm text-muted">{details}</p>}
+        </div>
+        <ProductPrice regularPrice={item.regularPrice} finalPrice={price} />
       </div>
-      <ProductPrice regularPrice={item.regularPrice} finalPrice={price} />
       {actions && (
         <div className="flex w-full flex-wrap gap-2 sm:w-auto">{actions}</div>
       )}

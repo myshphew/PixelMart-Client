@@ -1,12 +1,12 @@
 "use client";
 
-import { Button, Skeleton } from "@heroui/react";
+import { Button } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api, ApiError } from "@/lib/api";
 import type { OrderDetails } from "@/types/order";
-import { OrderCard } from "./OrderCard";
+import { OrderCard, OrderCardSkeleton } from "./OrderCard";
 
 type OrderViewProps = {
   orderId: string;
@@ -27,7 +27,7 @@ export function OrderView({
   });
 
   if (!data) {
-    if (!error) return <Skeleton className="h-96 rounded-xl" />;
+    if (!error) return <OrderCardSkeleton />;
     const isMissing =
       error instanceof ApiError && [400, 404].includes(error.status);
     return isMissing ? (
