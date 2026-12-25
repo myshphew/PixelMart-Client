@@ -26,12 +26,6 @@ export function OrderView({
     queryFn: () => api<OrderDetails>(`/orders/me/${orderId}`),
   });
 
-  const back = (
-    <ButtonLink href={backHref} variant="outline">
-      Back to purchases
-    </ButtonLink>
-  );
-
   if (!data) {
     if (!error) return <Skeleton className="h-96 rounded-xl" />;
     const isMissing =
@@ -40,7 +34,11 @@ export function OrderView({
       <EmptyState
         title="We couldn’t find this purchase"
         description="Check the link, or open it from your purchases."
-        action={back}
+        action={
+          <ButtonLink href={backHref} variant="outline">
+            Back to purchases
+          </ButtonLink>
+        }
       />
     ) : (
       <EmptyState
@@ -51,10 +49,5 @@ export function OrderView({
     );
   }
 
-  return (
-    <div className="space-y-6">
-      <OrderCard order={data} canReview={canReview} />
-      {back}
-    </div>
-  );
+  return <OrderCard order={data} canReview={canReview} />;
 }
