@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SkipLink } from "@/components/layout/SkipLink";
 import { Logo } from "@/components/ui/Logo";
 import { roleLabels, type Role } from "@/lib/roles";
 import { DashboardFooter } from "./DashboardFooter";
@@ -10,6 +11,7 @@ type DashboardShellProps = { role: Role; children: ReactNode };
 export function DashboardShell({ role, children }: DashboardShellProps) {
   return (
     <div className="flex flex-1 flex-col lg:flex-row">
+      <SkipLink />
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-border bg-surface px-4 pt-5 pb-3 lg:flex">
         <div className="px-3">
           <Logo />
