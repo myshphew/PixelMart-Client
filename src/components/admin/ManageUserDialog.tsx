@@ -3,7 +3,7 @@
 import { Button, Label, ListBox, Select, Skeleton, toast } from "@heroui/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FormMessage } from "@/components/auth/FormMessage";
 import { StatusChip } from "@/components/dashboard/StatusChip";
 import { api } from "@/lib/api";
@@ -16,6 +16,11 @@ import { Facts } from "./DetailsDialog";
 
 type ManageUserDialogProps = { user: UserRow; onClose: () => void };
 type Change = { role: Role } | { status: UserRow["status"] };
+
+/** On phones, as wide and as tall as the Role box. */
+const actionClass = "max-sm:h-11 max-sm:w-full";
+/** On phones, the two answers share the row equally. */
+const answerClass = "max-sm:h-11 max-sm:flex-1 max-sm:px-2";
 
 const aRole: Record<Role, string> = {
   buyer: "a buyer",
@@ -102,6 +107,7 @@ export function ManageUserDialog({ user, onClose }: ManageUserDialogProps) {
             />
           ) : (
             <Button
+              className={actionClass}
               isDisabled={role === user.role || update.isPending}
               onPress={() => setAsking("role")}
             >
@@ -132,6 +138,7 @@ export function ManageUserDialog({ user, onClose }: ManageUserDialogProps) {
             />
           ) : (
             <Button
+              className={actionClass}
               variant={isBlocked ? "outline" : "danger"}
               isDisabled={update.isPending}
               onPress={() =>
@@ -169,6 +176,16 @@ function Confirm({
   onYes,
   onNo,
 }: ConfirmProps) {
+  // On phones, Yes sits where the button before was. It waits half a second, so
+  // the second tap of a double tap can't confirm.
+  const isReady = useRef(false);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      isReady.current = true;
+    }, 500);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div
       ref={(node) => node?.scrollIntoView({ block: "nearest" })}
@@ -178,13 +195,19 @@ function Confirm({
       <p className="mb-3 font-semibold text-pretty wrap-anywhere">{question}</p>
       {/* At the far end, a double click on the button before can't confirm. */}
       <div className="flex justify-between gap-2">
-        <Button autoFocus variant="outline" onPress={onNo}>
+        <Button
+          autoFocus
+          variant="outline"
+          className={answerClass}
+          onPress={onNo}
+        >
           Cancel
         </Button>
         <Button
           variant={isDanger ? "danger" : "primary"}
+          className={answerClass}
           isDisabled={isPending}
-          onPress={onYes}
+          onPress={() => isReady.current && onYes()}
         >
           {answer}
         </Button>
