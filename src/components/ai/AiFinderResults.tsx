@@ -14,6 +14,7 @@ type AiFinderResultsProps = {
   result?: Recommendations;
   errorMessage?: string;
   onRetry: (need: string) => void;
+  className?: string;
 };
 
 export function AiFinderResults(props: AiFinderResultsProps) {
@@ -21,7 +22,7 @@ export function AiFinderResults(props: AiFinderResultsProps) {
   return (
     <div aria-live="polite">
       {props.status !== "idle" && (
-        <div className="mt-8 sm:mt-10">
+        <div className={`mt-8 sm:mt-10 ${props.className ?? ""}`}>
           <ResultsContent {...props} />
         </div>
       )}
