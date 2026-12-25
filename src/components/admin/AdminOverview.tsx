@@ -9,7 +9,7 @@ import {
   TrendChart,
 } from "@/components/dashboard/charts";
 import { StatCard, StatList } from "@/components/dashboard/StatCard";
-import { cardGapClass } from "@/components/dashboard/styles";
+import { cardCornerClass, cardGapClass } from "@/components/dashboard/styles";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api } from "@/lib/api";
 import { formatMonth, formatPrice } from "@/lib/format";
@@ -31,7 +31,7 @@ export function AdminOverview() {
       />
     );
   }
-  if (!data) return <Skeleton className="h-96 rounded-xl" />;
+  if (!data) return <OverviewSkeleton />;
 
   const users = "/dashboard/admin/users";
   // Opens on the ones to review.
@@ -135,6 +135,30 @@ export function AdminOverview() {
         >
           <CategoryChart data={perCategory} unit="Products" />
         </ChartCard>
+      </div>
+    </div>
+  );
+}
+
+/** Same shape as the page, so nothing jumps when it loads. */
+function OverviewSkeleton() {
+  return (
+    <div className={`grid grid-cols-1 ${cardGapClass}`}>
+      <div className={`grid grid-cols-2 xl:grid-cols-4 ${cardGapClass}`}>
+        <Skeleton
+          className={`col-span-2 h-44.5 sm:h-40.5 ${cardCornerClass}`}
+        />
+        <Skeleton className={`h-36.5 xl:h-40.5 ${cardCornerClass}`} />
+        <Skeleton className={`h-36.5 xl:h-40.5 ${cardCornerClass}`} />
+      </div>
+      <Skeleton className={`h-53.5 sm:h-18.5 xl:h-13.5 ${cardCornerClass}`} />
+      <div className={`grid xl:grid-cols-2 ${cardGapClass}`}>
+        {["orders", "revenue", "accounts", "categories"].map((chart) => (
+          <Skeleton
+            key={chart}
+            className={`h-90.5 sm:h-92.5 ${cardCornerClass}`}
+          />
+        ))}
       </div>
     </div>
   );

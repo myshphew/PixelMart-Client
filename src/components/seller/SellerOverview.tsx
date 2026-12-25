@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ChartCard } from "@/components/dashboard/ChartCard";
 import { MonthlyBarChart, TrendChart } from "@/components/dashboard/charts";
 import { StatCard, StatList } from "@/components/dashboard/StatCard";
-import { cardGapClass } from "@/components/dashboard/styles";
+import { cardCornerClass, cardGapClass } from "@/components/dashboard/styles";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api } from "@/lib/api";
 import { formatMonth, formatPrice } from "@/lib/format";
@@ -21,7 +21,7 @@ export function SellerOverview() {
   });
 
   if (!data) {
-    if (!error) return <Skeleton className="h-96 rounded-xl" />;
+    if (!error) return <OverviewSkeleton />;
     return (
       <EmptyState
         title="We couldn’t load this"
@@ -109,6 +109,24 @@ export function SellerOverview() {
       </div>
 
       <BestSellers products={data.bestSellers} />
+    </div>
+  );
+}
+
+/** Same shape as the page, so nothing jumps when it loads. */
+function OverviewSkeleton() {
+  return (
+    <div className={`grid grid-cols-1 ${cardGapClass}`}>
+      <div className={`grid sm:grid-cols-2 ${cardGapClass}`}>
+        <Skeleton className={`h-38.5 sm:h-40.5 ${cardCornerClass}`} />
+        <Skeleton className={`h-27 sm:h-40.5 ${cardCornerClass}`} />
+      </div>
+      <Skeleton className={`h-45.5 sm:h-39.5 ${cardCornerClass}`} />
+      <div className={`grid xl:grid-cols-2 ${cardGapClass}`}>
+        <Skeleton className={`h-90.5 sm:h-92.5 ${cardCornerClass}`} />
+        <Skeleton className={`h-90.5 sm:h-92.5 ${cardCornerClass}`} />
+      </div>
+      <Skeleton className={`h-73.5 ${cardCornerClass}`} />
     </div>
   );
 }
