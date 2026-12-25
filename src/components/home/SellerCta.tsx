@@ -30,7 +30,8 @@ export function SellerCta() {
                 <ArrowRight aria-hidden />
               </ButtonLink>
             </div>
-            <ModulePattern className="h-44 w-full md:h-full md:min-h-80" />
+            {/* On phones, only the lower two rows show. */}
+            <ModulePattern className="aspect-480/245 w-full md:aspect-auto md:h-full md:min-h-80" />
           </div>
         </Reveal>
       </Container>
