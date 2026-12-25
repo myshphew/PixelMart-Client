@@ -6,7 +6,7 @@ import { Logo } from "@/components/ui/Logo";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import type { NavItem } from "@/lib/navigation";
 import { contact, footerNav, legalNav } from "@/lib/site";
-import { BlockFamily } from "./BlockFamily";
+import { FooterFamily } from "./FooterFamily";
 
 const linkClass =
   "rounded-sm text-muted outline-offset-4 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus";
@@ -49,7 +49,7 @@ export function Footer() {
           <FooterLinks label="Legal" items={legalNav} isInline />
         </div>
       </Container>
-      <BlockFamily />
+      <FooterFamily />
     </footer>
   );
 }
