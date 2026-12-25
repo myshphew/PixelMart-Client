@@ -140,14 +140,8 @@ export function ReviewProductDialog({
               <p className="mb-3 font-semibold">
                 Delete this product for good? This can’t be undone.
               </p>
-              <div className="flex gap-2">
-                <Button
-                  variant="danger"
-                  isDisabled={update.isPending}
-                  onPress={() => update.mutate("delete")}
-                >
-                  Yes, delete
-                </Button>
+              {/* At the far end, so a double click on Delete can't confirm. */}
+              <div className="flex justify-between gap-2">
                 <Button
                   autoFocus
                   variant="outline"
@@ -155,10 +149,21 @@ export function ReviewProductDialog({
                 >
                   Keep it
                 </Button>
+                <Button
+                  variant="danger"
+                  isDisabled={update.isPending}
+                  onPress={() => update.mutate("delete")}
+                >
+                  Yes, delete
+                </Button>
               </div>
             </div>
           ) : (
-            <Button variant="ghost" onPress={() => setIsDeleting(true)}>
+            <Button
+              variant="ghost"
+              className="px-3"
+              onPress={() => setIsDeleting(true)}
+            >
               Delete product
             </Button>
           ))}
